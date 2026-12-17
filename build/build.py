@@ -179,6 +179,7 @@ page = f"""<!doctype html>
 </head>
 <body>
 <canvas id="gl" aria-hidden="true"></canvas>
+<div class="edge" id="edge" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
 
 <header class="folio" aria-label="Profile">
   <span class="folio-l">{logo("brand/dbest.svg", "lg-dbest", "DBEST Tools")}</span>

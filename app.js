@@ -34,7 +34,9 @@ let scene = null;
   } catch { document.documentElement.classList.add('gl-off'); }
 })();
 
-const band = { knoll: null, dept: null };
+// one full turn per department; at each stop the object faces you at a three-quarter angle
+const turn = p => -0.65 + Math.PI * 2 * ((clamp(p * 1.04 - .01)) * 18 - .5);
+const band = { knoll: null, dept: null, cover: null };
 function measureBands() {
   const B = (a, b) => { if (!a || !b) return null; const o = a.closest('.stick').getBoundingClientRect().top;
     const t = a.getBoundingClientRect().bottom - o, u = b.getBoundingClientRect().top - o, h = innerHeight / 2;
@@ -42,23 +44,30 @@ function measureBands() {
   const kn = $('[data-scene="knoll"]');
   band.knoll = kn ? B(kn.querySelector('.scrub'), kn.querySelector('.stats')) : null;
   band.dept = B($('#d-t'), $('#d-i'));
+  const cv = $('.ch-cover .cv'), cs = cv && cv.closest('.stick');
+  if (cv) { const o = cs.getBoundingClientRect().top, t = 58, u = cv.getBoundingClientRect().top - o, h = innerHeight / 2;
+    band.cover = { y: (h - (t + u) / 2) / h, g: Math.max(0, u - t) / innerHeight }; }
 }
 function stage(kind, p, phone) {
   const X = (d, m) => (phone ? m : d), W = Math.min(1, 1.75 / (innerWidth / innerHeight));
+  if (phone && kind === 'cover' && band.cover) {
+    const b = band.cover;
+    return { kit: { x: 0, y: b.y + .03, s: Math.min(.8 * Math.min(1, innerWidth / innerHeight / .46), b.g * 1.35), knoll: 0, vis: 1, cols: 4 }, piece: { vis: 0 } };
+  }
   if (phone && kind === 'knoll' && band.knoll) {
     const b = band.knoll;
     return { kit: { x: 0, y: b.y - .02, s: Math.min(.7, b.g * 1.55), knoll: sm(map(p, 0, .4)), vis: 1 - map(p, .84, 1), cols: 2 }, piece: { vis: 0 } };
   }
   if (phone && kind === 'dept' && band.dept) {
     const b = band.dept, i = Math.min(17, Math.floor(clamp(p * 1.04 - .01) * 18));
-    return { kit: { vis: 0, knoll: 1 }, piece: { id: depts[i].m, x: 0, y: b.y - b.g * .32, s: Math.min(1.4, b.g * 2.35), ry: p * 18 - .5, vis: 1, center: true } };
+    return { kit: { vis: 0, knoll: 1 }, piece: { id: depts[i].m, x: 0, y: b.y - b.g * .32, s: Math.min(1.4, b.g * 2.35), ry: turn(p), vis: 1, center: true } };
   }
   switch (kind) {
-    case 'cover': return { kit: { x: X(.46, .02), y: X(.04, .6), s: X(1.4, .54), knoll: 0, vis: 1, cols: 4 }, piece: { vis: 0 } };
+    case 'cover': return { kit: { x: X(.46, .02), y: X(.1, .6), s: X(1.28, .54), knoll: 0, vis: 1, cols: 4 }, piece: { vis: 0 } };
     case 'knoll': return { kit: { x: X(-.5, 0), y: X(.05, .62), s: X(.64, .62), knoll: sm(map(p, 0, .4)), vis: 1 - map(p, .84, 1), cols: phone ? 2 : 4 }, piece: { vis: 0 } };
     case 'dept': {
       const i = Math.min(17, Math.floor(clamp(p * 1.04 - .01) * 18));
-      return { kit: { vis: 0, knoll: 1 }, piece: { id: depts[i].m, x: X(.24, 0), y: X(-.02, .5), s: X(3.6 * W, 1.25), ry: p * 18 - .5, vis: 1, center: false } };
+      return { kit: { vis: 0, knoll: 1 }, piece: { id: depts[i].m, x: X(.24, 0), y: X(-.02, .5), s: X(3.2 * W, 1.25), ry: turn(p), vis: 1, center: false } };
     }
     case 'deliver': return { kit: { vis: 0 }, piece: { id: 'hand_truck', x: X(-.4, 0), y: X(0, .52), s: X(3.4, 1.5), ry: -0.6 + p * 2.4, vis: 1, center: false } };
     default: return { kit: { vis: 0 }, piece: { vis: 0 } };
@@ -268,25 +277,31 @@ function buildBeats() {
 /* ---------- guided scroll: one gesture = one stop, whatever its size ----------
    A flick, a long trackpad swipe or a single notch all move the story exactly one stop.
    Between stops the page glides at a set pace, so every animation plays out in full. */
-let gliding = false, restAt = performance.now(), cur = -1, lastWheel = 0, lastAbs = 0, gestStart = 0, freeAt = 0;
+let queued = 0, gliding = false, restAt = performance.now(), cur = -1, lastWheel = 0, lastAbs = 0, gestStart = 0, freeAt = 0;
 const D = document.documentElement;
 const nearest = y => { let b = 0; for (let i = 1; i < beats.length; i++) if (Math.abs(beats[i] - y) < Math.abs(beats[b] - y)) b = i; return b; };
 const ease = t => -(Math.cos(Math.PI * t) - 1) / 2;
 function glide(to) {
   const y0 = scrollY, y1 = beats[to], dist = Math.abs(y1 - y0);
-  cur = to; nudge.classList.remove('on');
+  cur = to; nudge.classList.remove('on'); story = 0;
   if (dist < 2) { restAt = performance.now(); return; }
   if (calm) { scrollTo(0, y1); restAt = performance.now(); return; }
   // pace: long enough to read the motion, never a wait
-  const dur = Math.min(2600, Math.max(1300, 1050 + dist / innerHeight * 520));
+  const up = y1 < y0;
+  const dur = up ? Math.min(750, Math.max(420, 380 + dist / innerHeight * 160)) : Math.min(1600, Math.max(900, 780 + dist / innerHeight * 320));
   const t0 = performance.now(); gliding = true;
   const step = now => {
     const t = Math.min(1, (now - t0) / dur);
     scrollTo(0, y0 + (y1 - y0) * ease(t));
-    if (t < 1) requestAnimationFrame(step); else { gliding = false; restAt = performance.now(); }
+    if (t < 1) requestAnimationFrame(step); else { gliding = false; restAt = performance.now() - (up ? 300 : 0); flush(); }
   };
   requestAnimationFrame(step);
 }
+// a scroll made mid-glide is never lost: it waits, then moves exactly one more stop
+const HOLD = 320;
+const busy = () => gliding || performance.now() - restAt < HOLD;
+function flush() { if (!queued) return; const q = queued; queued = 0; setTimeout(() => go(q), HOLD); }
+function ask(d) { if (busy()) queued = d; else go(d); }
 const lastBeat = () => beats[beats.length - 1];
 // inside the free zone (the back cover, past the last stop) the page scrolls normally
 const free = d => scrollY > lastBeat() + 2 || (d > 0 && scrollY >= lastBeat() - 2 && D.scrollHeight - innerHeight > lastBeat() + 4);
@@ -305,8 +320,8 @@ addEventListener('wheel', ev => {
   // a new gesture starts after a pause, or when a trackpad swipe re-accelerates past its own momentum
   const fresh = now - lastWheel > 180 || (a > lastAbs * 2.2 && a > 24 && now - gestStart > 350);
   lastWheel = now; lastAbs = a;
-  if (!fresh || gliding || a < 2 || now - restAt < 420) return;
-  gestStart = now; go(d);
+  if (!fresh || a < 2) return;
+  gestStart = now; ask(d);
 }, { passive: false });
 let ty = 0, tx = 0, tMoved = false;
 addEventListener('touchstart', ev => { ty = ev.touches[0].clientY; tx = ev.touches[0].clientX; tMoved = false; }, { passive: true });
@@ -318,8 +333,8 @@ addEventListener('touchmove', ev => {
 }, { passive: false });
 addEventListener('touchend', ev => {
   const t = ev.changedTouches[0], dy = ty - t.clientY, dx = tx - t.clientX;
-  if (!tMoved || Math.abs(dy) < 28 || Math.abs(dy) < Math.abs(dx) || gliding || performance.now() - restAt < 420) return;
-  go(Math.sign(dy));
+  if (!tMoved || Math.abs(dy) < 24 || Math.abs(dy) < Math.abs(dx)) return;
+  ask(Math.sign(dy));
 }, { passive: true });
 addEventListener('keydown', ev => {
   if (ev.target.closest && ev.target.closest('input,textarea,select,[contenteditable]')) return;
@@ -327,15 +342,29 @@ addEventListener('keydown', ev => {
     : (k === 'ArrowUp' || k === 'PageUp' || (k === ' ' && ev.shiftKey)) ? -1 : 0;
   if (k === 'Home' || k === 'End') { ev.preventDefault(); glide(k === 'Home' ? 0 : beats.length - 1); return; }
   if (!d || free(d)) return;
-  ev.preventDefault(); if (!gliding && performance.now() - restAt > 420) go(d);
+  ev.preventDefault(); if (!ev.repeat) ask(d);
 });
 // anything that moves the page without a gesture (scrollbar drag, find-in-page, a link) settles on the nearest stop
 let movedAt = 0, lastSY = scrollY;
+// story timer: after STORY ms at a stop the profile moves on by itself; press and hold anywhere to pause it
+const STORY = 3500, edge = $('#edge');
+let story = 0, held = false, lastPace = performance.now();
+addEventListener('pointerdown', () => { held = true; }, true);
+addEventListener('pointerup', () => { held = false; }, true);
+addEventListener('pointercancel', () => { held = false; }, true);
+addEventListener('blur', () => { held = false; });
 function pace(now) {
+  const dt = Math.min(100, now - lastPace); lastPace = now;
+  const live = cur >= 0 && cur < beats.length - 1 && !gliding && !queued && !free(1) && !document.hidden && now - restAt > HOLD;
+  if (live && !held) story += dt;
+  if (edge) {
+    edge.style.setProperty('--t', live ? Math.min(1, story / STORY).toFixed(4) : 0);
+    edge.classList.toggle('held', held && live); edge.classList.toggle('gone', !live);
+  }
+  if (live && story >= STORY) { story = 0; go(1); }
   if (scrollY !== lastSY) { lastSY = scrollY; if (!gliding) { movedAt = now; cur = -1; nudge.classList.remove('on'); } }
   if (gliding || !beats.length) return;
   if (cur < 0 && now - movedAt > 260 && !free(1)) glide(nearest(scrollY));
-  if (cur >= 0 && cur < beats.length - 1 && now - restAt > 2600) nudge.classList.add('on');
 }
 /* ---------- brand wall: endless rows, tiles that keep changing shape ---------- */
 const rail = sel => {

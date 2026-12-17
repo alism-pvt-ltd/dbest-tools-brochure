@@ -466,3 +466,13 @@ h2{font-size:clamp(30px,3.3vw,52px);line-height:1.06;font-weight:680;font-stretc
   .mq-r,.mq-t,.ml,.rg li,.bg-g li,.pz-meta>*,.pz-side>*,.vg{transition:none}
   .vg *,.fo-nudge::after{animation:none!important}
 }
+
+/* story timer: red lines run down and up both side edges and meet in the middle, then the page moves on */
+.edge{position:fixed;inset:0;z-index:40;pointer-events:none;--t:0}
+.edge i{position:absolute;width:3px;height:50%;background:var(--red);transform:scaleY(var(--t));will-change:transform}
+.edge i:nth-child(1){left:0;top:0;transform-origin:top}
+.edge i:nth-child(2){left:0;bottom:0;transform-origin:bottom}
+.edge i:nth-child(3){right:0;top:0;transform-origin:top}
+.edge i:nth-child(4){right:0;bottom:0;transform-origin:bottom}
+.edge.held i{opacity:.45}
+.edge.gone i{opacity:0;transition:opacity .25s}

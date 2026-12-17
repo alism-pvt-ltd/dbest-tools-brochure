@@ -103,6 +103,7 @@ export async function createScene(canvas) {
 
   /* ---------- interaction: drag to turn, pointer tilts ---------- */
   let down = false, lastX = 0, mx = 0, my = 0;
+  canvas.style.touchAction = 'none';
   canvas.addEventListener('pointerdown', e => { down = true; lastX = e.clientX; C.dragV = 0; });
   addEventListener('pointerup', () => { down = false; });
   addEventListener('pointercancel', () => { down = false; });
@@ -135,7 +136,9 @@ export async function createScene(canvas) {
 
     const kn = C.kit.knoll, sm = kn * kn * (3 - 2 * kn);
     // camera: front view while the kit floats, rising to a bench-top view for the flat-lay
-    const pitch = 0.06 + sm * 1.0, ty = ease(0, FLOOR, sm);
+    // a single object on stage gets a low three-quarter view, so its shape reads clearly
+    C.pv = ease(C.pv || 0, T.kit.vis === 0 && T.piece.vis > 0.5 ? 1 : 0, k);
+    const pitch = ease(0.06 + sm * 1.0, 0.2, C.pv), ty = ease(ease(0, FLOOR, sm), 0, C.pv);
     camera.position.set(0, ty + Math.sin(pitch) * D, Math.cos(pitch) * D);
     camera.lookAt(0, ty, 0);
 
