@@ -6,7 +6,7 @@
 
 :root{
   --page:#ffffff; --ink:#0f1720; --red:#e1251b; --red-d:#c21d14; --yellow:#ffd400;
-  --mute:color-mix(in srgb,var(--ink) 55%,var(--page));
+  --mute:color-mix(in srgb,var(--ink) 61%,var(--page)); /* 61% keeps small grey text above 4.5:1 */
   --quiet:color-mix(in srgb,var(--ink) 68%,var(--page));
   --body:color-mix(in srgb,var(--ink) 80%,var(--page));
   --line:color-mix(in srgb,var(--ink) 13%,transparent);

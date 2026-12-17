@@ -16,12 +16,13 @@ BRIEF
   LAYOUT   proof first (sentence + 4 numbers), then the directory, the projects, the method,
            and one designed ending with the Group Director's direct lines.
 """
-import html, json, re, unicodedata, pathlib
+import html, json, re, unicodedata, pathlib, hashlib
 from content import NAMES, REGIONS, REGION_OF, DEPTS, BRANDS, STEPS
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 RAW = json.loads((ROOT / "build/projects_raw.json").read_text(encoding="utf-8"))
 e = html.escape
+V = hashlib.md5((ROOT / "style.css").read_bytes() + (ROOT / "app.js").read_bytes()).hexdigest()[:8]
 
 def slug(s):
     s = unicodedata.normalize("NFKD", s).encode("ascii", "ignore").decode()
@@ -188,7 +189,7 @@ page = f"""<!doctype html>
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v={V}">
 <script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
@@ -369,7 +370,7 @@ page = f"""<!doctype html>
 </dialog>
 
 <script id="data" type="application/json">{json.dumps(data, ensure_ascii=False)}</script>
-<script src="app.js" defer></script>
+<script src="app.js?v={V}" defer></script>
 </body>
 </html>
 """
