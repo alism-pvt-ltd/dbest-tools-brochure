@@ -1,176 +1,142 @@
-/* DBEST brochure interactions. Everything works without this file; it adds motion and the lift. */
-(() => {
-  const $ = (s, r = document) => r.querySelector(s);
-  const $$ = (s, r = document) => [...r.querySelectorAll(s)];
-  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const store = {
-    get(k) { try { return localStorage.getItem(k); } catch { return null; } },
-    set(k, v) { try { localStorage.setItem(k, v); } catch {} }
-  };
+// The profile turns its own pages: each chapter is a pinned stage, scroll is the timeline.
+// No navigation to click. Progress p (0..1) of each chapter drives text, 3D and the folio.
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+const map = (v, a, b) => clamp((v - a) / (b - a));
+const sm = v => v * v * (3 - 2 * v);
 
-  /* top bar hairline + active section */
-  const top = $('#top');
-  const onScroll = () => top.classList.toggle('scrolled', scrollY > 8);
-  addEventListener('scroll', onScroll, { passive: true }); onScroll();
-  const navLinks = $$('.top-nav a');
-  const secObs = new IntersectionObserver(es => es.forEach(en => {
-    if (en.isIntersecting) navLinks.forEach(a => a.classList.toggle('on', a.getAttribute('href') === '#' + en.target.id));
-  }), { rootMargin: '-45% 0px -50% 0px' });
-  ['directory', 'projects', 'method', 'contact'].forEach(id => { const el = document.getElementById(id); el && secObs.observe(el); });
+const chapters = $$('.ch');
+const names = JSON.parse($('#chapters').textContent);
+const floors = JSON.parse($('#floors').textContent);
 
-  /* reveal on scroll (only new things move) */
-  const rvObs = new IntersectionObserver(es => es.forEach(en => {
-    if (en.isIntersecting) { en.target.classList.add('in'); rvObs.unobserve(en.target); }
-  }), { rootMargin: '0px 0px -8% 0px' });
-  $$('.rv').forEach(el => calm ? el.classList.add('in') : rvObs.observe(el));
+/* ---------- smooth, inertial scroll (off for reduced motion) ---------- */
+let lenis = null;
+if (!calm && window.Lenis) lenis = new window.Lenis({ lerp: 0.085, wheelMultiplier: 0.9, touchMultiplier: 1.4 });
 
-  /* ---------- the lift ---------- */
-  const btns = $$('.fl'), floors = $$('.floor'), doors = $('#doors'), led = $('#led'), lift = $('.lift');
-  const ptop = $('.panel-top');
-  let cur = 0, busy = null;
-  const names = btns.map(b => b.querySelector('.fl-l').textContent);
-  function show(i, opts = {}) {
-    i = (i + btns.length) % btns.length;
-    const n = btns[i].dataset.n;
-    btns.forEach((b, k) => { b.setAttribute('aria-selected', k === i); b.tabIndex = k === i ? 0 : -1; });
-    led.textContent = n; ptop.dataset.name = names[i];
-    if (!calm) { led.classList.remove('tick'); void led.offsetWidth; led.classList.add('tick'); }
-    const swap = () => {
-      floors.forEach((f, k) => { f.hidden = k !== i; f.classList.toggle('open', k === i && !opts.quiet); });
-      doors.classList.remove('shut'); lift.classList.remove('moving');
-    };
-    cur = i; store.set('dbest-floor', i);
-    if (opts.quiet || calm) return swap();
-    clearTimeout(busy); doors.classList.add('shut'); lift.classList.add('moving');
-    busy = setTimeout(swap, 300);
-    if (opts.focus) btns[i].focus({ preventScroll: true });
-    btns[i].scrollIntoView({ block: 'nearest', inline: 'nearest', behavior: calm ? 'auto' : 'smooth' });
-    hideHint();
-  }
-  btns.forEach((b, i) => b.addEventListener('click', () => { if (i !== cur) show(i); }));
-  $('.buttons').addEventListener('keydown', e => {
-    const k = e.key;
-    if (k === 'ArrowRight' || k === 'ArrowDown') { e.preventDefault(); show(cur + 1, { focus: true }); }
-    else if (k === 'ArrowLeft' || k === 'ArrowUp') { e.preventDefault(); show(cur - 1, { focus: true }); }
-    else if (k === 'Home') { e.preventDefault(); show(0, { focus: true }); }
-    else if (k === 'End') { e.preventDefault(); show(btns.length - 1, { focus: true }); }
-  });
-  // swipe between floors on the doors (phones)
-  let sx = null, sy = null;
-  doors.addEventListener('touchstart', e => { sx = e.touches[0].clientX; sy = e.touches[0].clientY; }, { passive: true });
-  doors.addEventListener('touchend', e => {
-    if (sx == null) return;
-    const dx = e.changedTouches[0].clientX - sx, dy = e.changedTouches[0].clientY - sy;
-    if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) * 1.5) show(cur + (dx < 0 ? 1 : -1));
-    sx = null;
-  }, { passive: true });
-  const hint = $('#hint');
-  let hintGone = false;
-  function hideHint() { if (hintGone) return; hintGone = true; setTimeout(() => hint.classList.add('gone'), 1600); }
-  const saved = parseInt(store.get('dbest-floor'), 10);
-  show(Number.isInteger(saved) && saved >= 0 && saved < btns.length ? saved : 0, { quiet: true });
+/* ---------- scrub text: words fill from grey to ink as you read ---------- */
+$$('.scrub').forEach(el => {
+  const words = el.textContent.trim().split(/\s+/);
+  el.innerHTML = words.map(w => `<span class="wd">${w}</span>`).join(' ');
+  el.setAttribute('aria-label', words.join(' '));
+});
 
-  /* ---------- projects filter ---------- */
-  const chips = $$('.chip'), cards = $$('.card'), live = $('#live'), grid = $('#grid'), more = $('#more');
-  // show 12 first; the rest one click away
-  grid.classList.add('short'); more.hidden = false;
-  $('#morebtn').addEventListener('click', () => {
-    grid.classList.remove('short'); more.hidden = true;
-    if (!calm) cards.slice(12).forEach((c, k) => { c.style.setProperty('--k', Math.min(k, 12)); c.classList.add('deal'); });
-    cards[12].querySelector('a').focus({ preventScroll: true });
-  });
-  chips.forEach(c => c.addEventListener('click', () => {
-    const f = c.dataset.f;
-    if (f !== 'all') { grid.classList.remove('short'); more.hidden = true; }
-    chips.forEach(x => x.setAttribute('aria-pressed', x === c));
-    let k = 0, n = 0;
-    cards.forEach(card => {
-      const on = f === 'all' || card.dataset.region === f;
-      const was = !card.classList.contains('hide');
-      card.classList.toggle('hide', !on);
-      card.classList.remove('deal');
-      if (on) { n++; if (!was && !calm) { void card.offsetWidth; card.style.setProperty('--k', k++); card.classList.add('deal'); } }
-    });
-    live.textContent = `${n} projects shown`;
-  }));
+/* ---------- horizontal project strip: section length follows the track ---------- */
+const strip = $('.ch-strip'), track = $('#track');
+function sizeStrip() {
+  const over = Math.max(0, track.scrollWidth - innerWidth + 48);
+  strip.style.setProperty('--len', `${over + innerHeight * 1.15}px`);
+}
 
-  /* ---------- project sheet with a link per project ---------- */
-  const data = JSON.parse($('#data').textContent);
-  const idx = Object.fromEntries(data.map((p, i) => [p.id, i]));
-  const sheet = $('#sheet');
-  let at = -1, opener = null;
-  const visible = () => data.filter(p => { const c = $(`.card-a[data-open="${p.id}"]`); return c && !c.closest('.card').classList.contains('hide'); });
-  function fill(i) {
-    const p = data[i]; at = i;
-    const ph = $('#sh-ph');
-    if (p.img) {
-      const ss = p.img.sizes.map(w => `${p.img.base}-${w}.webp ${Math.min(w, p.img.w)}w`).join(', ');
-      ph.innerHTML = `<img src="${p.img.base}-480.webp" srcset="${ss}" sizes="(max-width:700px) 100vw, 540px" alt="${p.name.replace(/"/g, '&quot;')}">`;
-    } else ph.innerHTML = `<span class="noimg"><span>${p.name}</span><small>No photograph in the profile</small></span>`;
-    $('#sh-type').innerHTML = `<i aria-hidden="true"></i>${p.type}`; $('#sh-type').className = 'tag';
-    $('#sh-name').textContent = p.name;
-    $('#sh-loc').textContent = p.loc;
-    $('#sh-bg').textContent = p.bg;
-    $('#sh-scope').innerHTML = p.scope.map(s => `<li>${s}</li>`).join('');
-    const list = visible(), pos = list.findIndex(x => x.id === p.id);
-    $('#sh-count').textContent = `${pos + 1} of ${list.length}`;
-    if (location.hash !== '#' + p.id) history.replaceState(null, '', '#' + p.id);
-  }
-  function open(id, from) {
-    if (!(id in idx)) return;
-    opener = from || document.activeElement;
-    fill(idx[id]);
-    if (!sheet.open) { sheet.showModal(); document.body.classList.add('locked'); }
-    $('#sh-x').focus();
-  }
-  function step(d) {
-    const list = visible(); if (!list.length) return;
-    const pos = list.findIndex(x => x.id === data[at].id);
-    fill(idx[list[(pos + d + list.length) % list.length].id]);
-  }
-  function close() { sheet.close(); }
-  sheet.addEventListener('close', () => {
-    document.body.classList.remove('locked');
-    history.replaceState(null, '', location.pathname + location.search);
-    opener && opener.focus && opener.focus({ preventScroll: true });
-  });
-  document.addEventListener('click', e => {
-    const a = e.target.closest('[data-open]');
-    if (!a) return;
-    e.preventDefault(); open(a.dataset.open, a);
-  });
-  $('#sh-x').addEventListener('click', close);
-  $('#sh-prev').addEventListener('click', () => step(-1));
-  $('#sh-next').addEventListener('click', () => step(1));
-  sheet.addEventListener('click', e => { if (e.target === sheet) close(); });
-  sheet.addEventListener('keydown', e => {
-    if (e.key === 'ArrowRight') step(1); else if (e.key === 'ArrowLeft') step(-1);
-  });
-  const fromHash = () => { const id = decodeURIComponent(location.hash.slice(1)); if (id in idx) open(id); };
-  addEventListener('hashchange', fromHash); fromHash();
-
-  /* ---------- method rail fills as you read ---------- */
-  const steps = $('#steps'), fillEl = $('#railfill'), stEls = $$('.st');
-  function rail() {
-    const r = steps.getBoundingClientRect(), mid = innerHeight * 0.6;
-    const p = Math.min(1, Math.max(0, (mid - r.top) / r.height));
-    fillEl.style.setProperty('--p', p.toFixed(3));
-    stEls.forEach(s => s.classList.toggle('lit', s.getBoundingClientRect().top < mid));
-  }
-  let raf = 0;
-  addEventListener('scroll', () => { if (!raf) raf = requestAnimationFrame(() => { raf = 0; rail(); }); }, { passive: true });
-  rail();
-
-  /* ---------- copy that confirms ---------- */
-  $$('.copy').forEach(b => b.addEventListener('click', async () => {
-    try { await navigator.clipboard.writeText(b.dataset.copy); b.textContent = 'Copied'; b.classList.add('ok'); }
-    catch { b.textContent = 'Select it'; }
-    setTimeout(() => { b.textContent = 'Copy'; b.classList.remove('ok'); }, 1800);
-  }));
-
-  /* ---------- Dubai local time ---------- */
-  const clock = $('#clock');
-  const fmt = new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Dubai', hour: 'numeric', minute: '2-digit', hour12: true });
-  const tickClock = () => { clock.textContent = `It's ${fmt.format(new Date()).replace(' ', ' ')} in Dubai`; };
-  tickClock(); setInterval(tickClock, 30000);
+/* ---------- 3D ---------- */
+let scene = null;
+const canvas = $('#gl');
+(async () => {
+  try {
+    const t = document.createElement('canvas');
+    if (!(t.getContext('webgl2') || t.getContext('webgl'))) throw 0;
+    const { createScene } = await import('./scene.js');
+    scene = await createScene(canvas);
+    document.documentElement.classList.add('gl-on');
+  } catch { document.documentElement.classList.add('gl-off'); }
 })();
+
+/* ---------- the choreography: chapter progress -> scene targets ---------- */
+function choreograph(c, p, phone) {
+  // x, y in fractions of half the viewport; phones stack object above text
+  const X = (d, m) => (phone ? m : d);
+  switch (c) {
+    case 0: return { lock: { x: X(.42, 0), y: X(.02, .36), s: X(1.25, 1.05) - p * .1, ry: -0.55 + p * 1.2, rx: .1, unlock: 0 },
+                     dia: { s: 0, a: 0 }, tower: { s: 0 } };
+    case 1: return { lock: { x: X(-.45, 0), y: X(0, .62), s: X(1.15, .62), ry: 0.6 + p * 0.9, rx: .05, unlock: sm(map(p, .05, .45)) },
+                     dia: { s: 0, a: 0, x: X(.45, 0), y: X(0, .4) }, tower: { s: 0 } };
+    case 2: {
+      const lotoHalf = p > .5;
+      return { lock: { x: X(.42, .28), y: X(lotoHalf ? 0 : -1.6, lotoHalf ? .62 : 1.6), s: lotoHalf ? X(1.1, .55) : 0, ry: -0.4 + p, unlock: 0 },
+               dia: { x: X(.42, 0), y: X(lotoHalf ? 1.6 : 0, lotoHalf ? 1.6 : .62), s: lotoHalf ? 0 : X(1, .55), a: map(p, 0, .32), ry: -0.25 + p * 0.6 },
+               tower: { s: 0 } };
+    }
+    case 3: return { lock: { s: 0, y: -1.5 }, dia: { s: 0 },
+                     tower: { x: X(.3, 0), y: X(-.02, .6), s: X(.62, .4), f: clamp(p * 1.06 - .02, 0, 1) * 17 } };
+    case 4: return { lock: { x: X(-.44, 0), y: X(0, .64), s: X(1.2, .6), ry: -0.3 + p * 2.4, rx: .12, unlock: p > .2 && p < .9 ? 1 : 0 },
+                     dia: { s: 0 }, tower: { s: 0, f: 17 } };
+    case 5: return { lock: { s: 0, y: -2.2 }, dia: { s: 0 }, tower: { s: 0 } };
+    case 6: return { lock: { s: 0 }, dia: { s: 0 }, tower: { s: 0 } };
+    case 7: return { lock: { x: X(-.44, 0), y: X(0, .6), s: X(1.15, .5), ry: 0.3 + p * 1.1, rx: .06, unlock: p < .62 ? 1 : 0 },
+                     dia: { s: 0 }, tower: { s: 0 } };
+    case 8: return { lock: { x: X(.62, .55), y: X(.45, .72), s: X(.55, .35), ry: 0.8, unlock: 0 }, dia: { s: 0 }, tower: { s: 0 } };
+  }
+}
+
+/* ---------- per-frame: progress, reveals, folio, 3D ---------- */
+const foN = $('#fo-n'), foT = $('#fo-t'), foBar = $('#fo-bar');
+const flN = $('#fl-n'), flT = $('#fl-t'), flI = $('#fl-i'), flIdx = $$('.fl-idx li');
+const steps = $$('#steps li');
+let lastFloor = -1, lastCh = -1;
+
+function showFloor(i) {
+  if (i === lastFloor) return; lastFloor = i;
+  const f = floors[i];
+  flN.textContent = f.n; flT.textContent = f.t;
+  const show = f.items.slice(0, 6);
+  flI.innerHTML = show.map((x, k) => `<li style="--i:${k}">${x}</li>`).join('') +
+    (f.items.length > 6 ? `<li class="more" style="--i:6">+ ${f.items.length - 6} more lines</li>` : '');
+  flIdx.forEach((li, k) => li.classList.toggle('on', k === i));
+  const fl = $('.floor'); fl.classList.remove('flip'); void fl.offsetWidth; fl.classList.add('flip');
+}
+
+function tick() {
+  const vh = innerHeight, phone = innerWidth < 700;
+  let active = 0, activeP = 0;
+  for (const sec of chapters) {
+    const r = sec.getBoundingClientRect();
+    const len = Math.max(1, r.height - vh);
+    const p = clamp(-r.top / len);
+    const c = +sec.dataset.ch;
+    if (r.top <= vh * 0.5 && r.bottom > vh * 0.5) { active = c; activeP = p; }
+    if (r.bottom < -vh || r.top > vh * 2) continue;
+    sec.style.setProperty('--p', p.toFixed(4));
+    for (const el of sec.querySelectorAll('[data-in]')) {
+      const a = +el.dataset.in, b = el.dataset.out ? +el.dataset.out : 2;
+      el.classList.toggle('on', p >= a && p < b && r.top < vh * 0.6);
+    }
+    for (const el of sec.querySelectorAll('[data-out]:not([data-in])')) el.classList.toggle('off', p >= +el.dataset.out);
+    for (const el of sec.querySelectorAll('.scrub')) {
+      const [a, b] = el.dataset.scrub.split(',').map(Number);
+      const words = el.children, n = words.length, q = map(p, a, b) * n;
+      for (let i = 0; i < n; i++) words[i].style.opacity = (0.16 + 0.84 * clamp(q - i)).toFixed(3);
+    }
+    if (c === 3) showFloor(Math.round(clamp(p * 1.06 - .02, 0, 1) * 17));
+    if (c === 5) track.style.transform = `translate3d(${-p * Math.max(0, track.scrollWidth - innerWidth + 48)}px,0,0)`;
+    if (c === 6) $$('.mq-in', sec).forEach((m, i) => {
+      const dir = i === 1 ? 1 : -1, w = m.scrollWidth / 2;
+      m.style.transform = `translate3d(${(dir < 0 ? -p * w * .55 : -w * .55 + p * w * .55)}px,0,0)`;
+    });
+    if (c === 7) {
+      const s = Math.min(5, Math.floor(map(p, .08, .8) * 6));
+      steps.forEach((li, i) => { li.classList.toggle('done', i < s); li.classList.toggle('now', i === s && p > .06); });
+      sec.querySelector('.steps').style.setProperty('--sp', map(p, .08, .8).toFixed(3));
+    }
+  }
+  if (active !== lastCh) {
+    lastCh = active;
+    foN.textContent = String(active).padStart(2, '0'); foT.textContent = names[active];
+    document.body.dataset.ch = active;
+  }
+  const doc = document.documentElement;
+  foBar.style.transform = `scaleX(${clamp(scrollY / (doc.scrollHeight - vh)).toFixed(4)})`;
+  if (scene) { scene.set(choreograph(active, activeP, phone)); scene.frame(); }
+}
+
+function raf(t) { lenis && lenis.raf(t); tick(); requestAnimationFrame(raf); }
+addEventListener('resize', sizeStrip);
+addEventListener('load', sizeStrip);
+sizeStrip();
+requestAnimationFrame(raf);
+
+/* ---------- Dubai time on the back cover ---------- */
+const clock = $('#clock');
+const fmt = new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Dubai', hour: 'numeric', minute: '2-digit', hour12: true });
+const tc = () => { clock.textContent = `It's ${fmt.format(new Date())} in Dubai.`; };
+tc(); setInterval(tc, 30000);

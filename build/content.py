@@ -231,3 +231,16 @@ STEPS = [
     ("Site handover", "We present each item for client inspection and record acceptance."),
     ("Supply support", "We follow through on open points, product queries and supplier coordination."),
 ]
+
+# ---- added 17 Dec 2026 from lotosafetyproducts.com (home page and footer, read 17 Dec 2026) ----
+LOTO_RANGE = ["Safety padlocks", "Hasps", "Electrical lockouts", "Valve lockouts", "Cable lockouts",
+              "Group lock boxes", "LOTO stations & cabinets", "Key cabinets", "Key safe boxes", "LOTO kits",
+              "Danger & warning tags", "Car seals"]
+LOTO_ELECTRICAL = ["Arc flash PPE kits, 12 to 65 cal", "Insulated linesmen gloves", "Insulated matting",
+                   "Electric shock rescue equipment", "Voltage detectors", "Earthing kits"]
+LOTO_MARKS = ["LOTO-LOK™", "KAB-O-LOK™", "TEAM-LOK™", "LOK-FORCE™"]
+# "Customers who trust LOTO Safety" logo wall, names read from the logo file names.
+LOTO_CLIENTS = ["ADNOC", "ENOC", "DP World", "EGA", "Takreer", "ABB", "Bechtel", "TechnipFMC", "Air Liquide",
+                "Alstom", "Bilfinger", "Hyundai", "Johnson Controls", "KONE", "Equinix", "Gazprom", "Lukoil",
+                "Jotun", "Nestlé Waters", "DAMAC", "Ducab", "Danway", "Adyard", "Exterran", "Farnek", "Hatch",
+                "Oman Aluminium", "Outotec", "Serco", "TAV", "Midfield Terminal Project"]
