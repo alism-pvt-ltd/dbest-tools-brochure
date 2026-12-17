@@ -306,7 +306,10 @@ h2{font-size:clamp(30px,3.3vw,52px);line-height:1.06;font-weight:680;font-stretc
 .ch-sign .stick{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(24px,5vh,48px)}
 .frag{position:absolute;inset:0;width:100%;height:100%}
 .sign-logo{position:relative;width:min(72vw,980px);height:auto;opacity:0;transition:opacity .5s var(--ease)}
-.ch-sign.done .sign-logo{opacity:1}
+.ch-sign.done .sign-logo{opacity:1;animation:thud 1.3s cubic-bezier(.16,.84,.24,1) both}
+@keyframes thud{0%{transform:scale(1.045)}18%{transform:scale(.992);filter:drop-shadow(0 22px 36px rgba(20,20,20,.22))}100%{transform:scale(1);filter:drop-shadow(0 0 0 rgba(20,20,20,0))}}
+.ch-sign .sign-t{opacity:0;transform:translateY(14px);transition:opacity .8s var(--ease) .5s,transform .8s var(--ease) .5s}
+.ch-sign.done .sign-t{opacity:1;transform:none}
 .ch-sign.done .frag{opacity:0;transition:opacity .5s var(--ease) .15s}
 .sign-t{position:relative;display:flex;gap:14px;flex-wrap:wrap;justify-content:center;font-size:clamp(18px,1.8vw,26px);font-weight:700}
 .sign-t em{font-style:normal;color:var(--red)}
@@ -485,3 +488,5 @@ h2{font-size:clamp(30px,3.3vw,52px);line-height:1.06;font-weight:680;font-stretc
 .edge i:nth-child(4){right:0;bottom:0;transform-origin:bottom}
 .edge.held i{opacity:.45}
 .edge.gone i{opacity:0;transition:opacity .25s}
+
+@media (prefers-reduced-motion:reduce){.ch-sign.done .sign-logo{animation:none}}

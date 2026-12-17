@@ -117,7 +117,8 @@ function deliver(P) {
 /* ---------- 07 sign-off: hundreds of square fragments fly in and lock into the DBEST mark ---------- */
 const frag = (() => {
   const cv = $('#frag'), ctx = cv.getContext('2d'), img = new Image();
-  let parts = [], W = 0, H = 0, dpr = 1, ready = false, built = '';
+  let parts = [], W = 0, H = 0, dpr = 1, ready = false, built = '', t0 = 0;
+  const SIGN = 4800;   // the build plays in real time once the page arrives: slow, heavy, never rushed by the scroll
   img.src = 'brand/dbest.svg';
   img.onload = () => { ready = true; };
   function build(force) {
@@ -135,25 +136,37 @@ const frag = (() => {
       if (d[k + 3] < 110) continue;
       const ang = rnd() * Math.PI * 2, rad = (.55 + rnd() * .8) * Math.max(W, H);
       parts.push({ tx: x, ty: y, sx: W / 2 + Math.cos(ang) * rad, sy: H / 2 + Math.sin(ang) * rad,
-        r0: (rnd() - .5) * 7, s0: 1.4 + rnd() * 2.6, dl: (x / lw) * .32 + rnd() * .22, c: `rgb(${d[k]},${d[k + 1]},${d[k + 2]})`, cell });
+        r0: (rnd() - .5) * 7, s0: 2.2 + rnd() * 3.4, dl: ((x / lw) * .32 + rnd() * .22) * .8, c: `rgb(${d[k]},${d[k + 1]},${d[k + 2]})`, cell });
     }
     built = `${W}x${H}`;
   }
   function draw(p, r, sec) {
     if (!ready || r.bottom < 0 || r.top > innerHeight) return;
     if (built !== `${innerWidth}x${innerHeight}`) build();
-    const P = calm ? 1 : map(p, .02, .6);
+    const now = performance.now();
+    if (p < .3) t0 = 0; else if (p >= .45 && !t0) t0 = now;
+    const P = calm ? 1 : t0 ? (now - t0) / SIGN : 0;
     sec.classList.toggle('done', P >= 1);
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, W, H);
     if (P >= 1) return;
     // the fragments land exactly where the real logo sits, so the hand-off is seamless
     const ref = $('.sign-logo').getBoundingClientRect(), ox = ref.left, oy = ref.top;
+    // each fragment comes in from in front of the screen, large and blurred by its own speed, and slows hard into place
+    const pos = (q, t) => { const e = 1 - Math.pow(1 - clamp(t), 4);
+      return [q.sx + (ox + q.tx - q.sx) * e, q.sy + (oy + q.ty - q.sy) * e, q.cell * (1 + (q.s0 - 1) * (1 - e)), e]; };
     for (const q of parts) {
-      const t = clamp((P - q.dl) / .46), e = 1 - Math.pow(1 - t, 3);
+      const t = clamp((P - q.dl) / .55);
       if (t <= 0) continue;
-      const x = q.sx + (ox + q.tx - q.sx) * e, y = q.sy + (oy + q.ty - q.sy) * e, sz = q.cell * (1 + (q.s0 - 1) * (1 - e)) - (t < 1 ? 1 : 0);
-      ctx.globalAlpha = Math.min(1, t * 2.5);
       ctx.fillStyle = q.c;
+      // motion trail: fading copies along the path while the piece is still travelling
+      if (t < .85) for (let g = 3; g >= 1; g--) {
+        const [gx, gy, gs, ge] = pos(q, t - g * .03); if (t - g * .03 <= 0) continue;
+        ctx.globalAlpha = Math.min(1, t * 2) * .16 / g;
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.translate(gx + q.cell / 2, gy + q.cell / 2); ctx.rotate(q.r0 * (1 - ge));
+        ctx.fillRect(-gs / 2, -gs / 2, gs, gs);
+      }
+      const [x, y, sz0, e] = pos(q, t), sz = sz0 - (t < 1 ? 1 : 0);
+      ctx.globalAlpha = Math.min(1, t * 2);
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       ctx.translate(x + q.cell / 2, y + q.cell / 2); ctx.rotate(q.r0 * (1 - e));
       ctx.fillRect(-sz / 2, -sz / 2, sz, sz);
@@ -381,7 +394,7 @@ function pace(now) {
   const dt = Math.min(250, now - lastPace); lastPace = now;
   if (queued && !busy()) { const q = queued; queued = 0; go(q); }   // a scroll made during the hold after a stop
   const live = cur >= 0 && cur < beats.length - 1 && !gliding && !queued && !free(1) && !document.hidden && now - restAt > HOLD;
-  const lim = heroBeats.has(beats[cur]) ? 4500 : STORY;
+  const lim = heroBeats.has(beats[cur]) ? 7800 : STORY;
   if (live && !held) story += dt;
   if (edge) {
     edge.style.setProperty('--t', live ? Math.min(1, story / lim).toFixed(4) : 0);

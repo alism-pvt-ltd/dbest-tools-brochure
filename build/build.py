@@ -297,7 +297,7 @@ page = f"""<!doctype html>
   <div class="stick">
     <canvas class="frag" id="frag" aria-hidden="true"></canvas>
     <img class="sign-logo" src="brand/dbest.svg" alt="DBEST Tools" width="2088" height="632">
-    <p class="sign-t" data-in=".62"><b>One supplier.</b> <b>One order.</b> <b><em>One handover.</em></b></p>
+    <p class="sign-t"><b>One supplier.</b> <b>One order.</b> <b><em>One handover.</em></b></p>
   </div>
 </section>
 
