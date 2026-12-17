@@ -28,20 +28,39 @@ let scene = null;
     scene = await createScene($('#gl'));
     document.documentElement.classList.add('gl-on');
     const idle = window.requestIdleCallback || (f => setTimeout(f, 1500));
-    idle(() => scene.preload([...new Set(depts.map(d => d.m))].slice(0, 6)));
+    const all = [...new Set(depts.map(d => d.m))];
+    idle(() => scene.preload(all.slice(0, 6)));
+    setTimeout(() => idle(() => scene.preload(all.slice(6))), 3500);
   } catch { document.documentElement.classList.add('gl-off'); }
 })();
 
+const band = { knoll: null, dept: null };
+function measureBands() {
+  const B = (a, b) => { if (!a || !b) return null; const o = a.closest('.stick').getBoundingClientRect().top;
+    const t = a.getBoundingClientRect().bottom - o, u = b.getBoundingClientRect().top - o, h = innerHeight / 2;
+    return { y: (h - (t + u) / 2) / h, g: Math.max(0, u - t) / innerHeight }; };
+  const kn = $('[data-scene="knoll"]');
+  band.knoll = kn ? B(kn.querySelector('.scrub'), kn.querySelector('.stats')) : null;
+  band.dept = B($('#d-t'), $('#d-i'));
+}
 function stage(kind, p, phone) {
   const X = (d, m) => (phone ? m : d), W = Math.min(1, 1.75 / (innerWidth / innerHeight));
+  if (phone && kind === 'knoll' && band.knoll) {
+    const b = band.knoll;
+    return { kit: { x: 0, y: b.y - .02, s: Math.min(.7, b.g * 1.55), knoll: sm(map(p, 0, .4)), vis: 1 - map(p, .84, 1), cols: 2 }, piece: { vis: 0 } };
+  }
+  if (phone && kind === 'dept' && band.dept) {
+    const b = band.dept, i = Math.min(17, Math.floor(clamp(p * 1.04 - .01) * 18));
+    return { kit: { vis: 0, knoll: 1 }, piece: { id: depts[i].m, x: 0, y: b.y, s: Math.min(1.6, b.g * 2.7), ry: p * 18 - .5, vis: 1, center: true } };
+  }
   switch (kind) {
     case 'cover': return { kit: { x: X(.46, .02), y: X(.04, .6), s: X(1.4, .54), knoll: 0, vis: 1, cols: 4 }, piece: { vis: 0 } };
     case 'knoll': return { kit: { x: X(-.5, 0), y: X(.05, .62), s: X(.64, .62), knoll: sm(map(p, 0, .4)), vis: 1 - map(p, .84, 1), cols: phone ? 2 : 4 }, piece: { vis: 0 } };
     case 'dept': {
       const i = Math.min(17, Math.floor(clamp(p * 1.04 - .01) * 18));
-      return { kit: { vis: 0, knoll: 1 }, piece: { id: depts[i].m, x: X(.24, 0), y: X(-.02, .5), s: X(3.6 * W, 1.25), ry: p * 18 - .5, vis: 1 } };
+      return { kit: { vis: 0, knoll: 1 }, piece: { id: depts[i].m, x: X(.24, 0), y: X(-.02, .5), s: X(3.6 * W, 1.25), ry: p * 18 - .5, vis: 1, center: false } };
     }
-    case 'deliver': return { kit: { vis: 0 }, piece: { id: 'hand_truck', x: X(-.4, 0), y: X(0, .52), s: X(3.4, 1.5), ry: -0.6 + p * 2.4, vis: 1 } };
+    case 'deliver': return { kit: { vis: 0 }, piece: { id: 'hand_truck', x: X(-.4, 0), y: X(0, .52), s: X(3.4, 1.5), ry: -0.6 + p * 2.4, vis: 1, center: false } };
     default: return { kit: { vis: 0 }, piece: { vis: 0 } };
   }
 }
@@ -55,9 +74,10 @@ function showDept(i) {
   dN.textContent = d.n; dT.textContent = d.t;
   dI.innerHTML = d.items.slice(0, 5).map((x, k) => `<li style="--i:${k}">${x}</li>`).join('') +
     (d.items.length > 5 ? `<li class="more" style="--i:5">+ ${d.items.length - 5} more lines</li>` : '');
+  if (scene) scene.preload([depts[Math.min(17, i + 1)].m, depts[Math.min(17, i + 2)].m]);
   dIdx.forEach((li, k) => li.classList.toggle('on', k === i));
   dPanel.classList.remove('flip'); void dPanel.offsetWidth; dPanel.classList.add('flip');
-  fitAll();
+  fitAll(); measureBands();
 }
 
 /* ---------- 06 how we deliver: six drawn scenes, each scrubbed by its own share of the scroll ---------- */
@@ -89,7 +109,7 @@ const frag = (() => {
   let parts = [], W = 0, H = 0, dpr = 1, ready = false, built = '';
   img.src = 'brand/dbest.svg';
   img.onload = () => { ready = true; };
-  function build() {
+  function build(force) {
     dpr = Math.min(2, devicePixelRatio || 1);
     W = innerWidth; H = innerHeight; cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     const lw = Math.min(W * (W < 700 || W / H <= .8 ? .86 : .72), 980), lh = lw * 632 / 2088;
@@ -138,6 +158,7 @@ const steps = $$('#steps li');
 const counter = $('.ct');
 let lastSec = null;
 
+const glEl = $('#gl');
 function tick() {
   const vh = innerHeight, phone = innerWidth < 700 || (innerWidth < 1200 && innerWidth / innerHeight <= .8);
   let active = secs[0], activeP = 0, activeZ = 0;
@@ -167,7 +188,11 @@ function tick() {
       cl.toggle('meta-on', p > .3); cl.toggle('side-on', p > .45);
       if (isActive) activeZ = z;
     }
-    if (cl.contains('ch-work') && counter) counter.textContent = Math.round(+counter.dataset.to * sm(map(p, 0, .28)));
+    if (cl.contains('ch-work') && counter) {
+      // counts up once, then holds: it never runs backwards as you leave
+      if (p >= .28) counter.dataset.done = '1';
+      counter.textContent = counter.dataset.done ? counter.dataset.to : Math.round(+counter.dataset.to * sm(map(p, 0, .28)));
+    }
     if (cl.contains('ch-wall')) cl.toggle('lit', p > .02);
     if (cl.contains('ch-brands')) cl.toggle('lit', p > .04);
     if (cl.contains('ch-del')) deliver(p);
@@ -176,7 +201,22 @@ function tick() {
   if (active !== lastSec) { lastSec = active; foN.textContent = active.dataset.n; foT.textContent = active.dataset.t; }
   document.body.classList.toggle('dark', activeZ > .6);
   foBar.style.transform = `scaleX(${clamp(scrollY / (document.documentElement.scrollHeight - vh)).toFixed(4)})`;
-  if (scene) { scene.set(stage(active.dataset.scene || 'none', activeP, phone)); scene.frame(); }
+  let sSec = active, sP = activeP, lift = 0;
+  if ((active.dataset.scene || 'none') === 'none') {
+    lift = -vh * 1.2;   // no 3D chapter on screen: keep the layer parked above the fold
+    for (const sec of secs) {
+      if ((sec.dataset.scene || 'none') === 'none') continue;
+      const r = sec.getBoundingClientRect();
+      if (r.bottom > 0 && r.top < vh) { sSec = sec; sP = r.top > 0 ? 0 : 1; lift = r.top > 0 ? r.top : Math.min(0, r.bottom - vh); break; }
+    }
+  }
+  if (sSec === active && (active.dataset.scene || 'none') !== 'none') {
+    // the 3D chapter is still the active one but already scrolling away: the model leaves with it
+    const r = active.getBoundingClientRect(), nx = active.nextElementSibling;
+    if (r.bottom < vh && nx && (nx.dataset.scene || 'none') === 'none') lift = r.bottom - vh;
+  }
+  if (glEl) glEl.style.transform = lift ? `translate3d(0,${lift.toFixed(1)}px,0)` : '';
+  if (scene) { scene.set(stage(sSec.dataset.scene || 'none', sP, phone)); scene.frame(); }
 }
 
 /* ---------- fit: every text block shrinks to fit the screen it is on, never overflowing or overlapping ---------- */
@@ -231,14 +271,14 @@ function buildBeats() {
 let gliding = false, restAt = performance.now(), cur = -1, lastWheel = 0, lastAbs = 0, gestStart = 0, freeAt = 0;
 const D = document.documentElement;
 const nearest = y => { let b = 0; for (let i = 1; i < beats.length; i++) if (Math.abs(beats[i] - y) < Math.abs(beats[b] - y)) b = i; return b; };
-const ease = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+const ease = t => -(Math.cos(Math.PI * t) - 1) / 2;
 function glide(to) {
   const y0 = scrollY, y1 = beats[to], dist = Math.abs(y1 - y0);
   cur = to; nudge.classList.remove('on');
   if (dist < 2) { restAt = performance.now(); return; }
   if (calm) { scrollTo(0, y1); restAt = performance.now(); return; }
   // pace: long enough to read the motion, never a wait
-  const dur = Math.min(1700, Math.max(750, 620 + dist / innerHeight * 420));
+  const dur = Math.min(2600, Math.max(1300, 1050 + dist / innerHeight * 520));
   const t0 = performance.now(); gliding = true;
   const step = now => {
     const t = Math.min(1, (now - t0) / dur);
@@ -265,7 +305,7 @@ addEventListener('wheel', ev => {
   // a new gesture starts after a pause, or when a trackpad swipe re-accelerates past its own momentum
   const fresh = now - lastWheel > 180 || (a > lastAbs * 2.2 && a > 24 && now - gestStart > 350);
   lastWheel = now; lastAbs = a;
-  if (!fresh || gliding || a < 2) return;
+  if (!fresh || gliding || a < 2 || now - restAt < 420) return;
   gestStart = now; go(d);
 }, { passive: false });
 let ty = 0, tx = 0, tMoved = false;
@@ -278,7 +318,7 @@ addEventListener('touchmove', ev => {
 }, { passive: false });
 addEventListener('touchend', ev => {
   const t = ev.changedTouches[0], dy = ty - t.clientY, dx = tx - t.clientX;
-  if (!tMoved || Math.abs(dy) < 28 || Math.abs(dy) < Math.abs(dx) || gliding) return;
+  if (!tMoved || Math.abs(dy) < 28 || Math.abs(dy) < Math.abs(dx) || gliding || performance.now() - restAt < 420) return;
   go(Math.sign(dy));
 }, { passive: true });
 addEventListener('keydown', ev => {
@@ -287,7 +327,7 @@ addEventListener('keydown', ev => {
     : (k === 'ArrowUp' || k === 'PageUp' || (k === ' ' && ev.shiftKey)) ? -1 : 0;
   if (k === 'Home' || k === 'End') { ev.preventDefault(); glide(k === 'Home' ? 0 : beats.length - 1); return; }
   if (!d || free(d)) return;
-  ev.preventDefault(); if (!gliding) go(d);
+  ev.preventDefault(); if (!gliding && performance.now() - restAt > 420) go(d);
 });
 // anything that moves the page without a gesture (scrollbar drag, find-in-page, a link) settles on the nearest stop
 let movedAt = 0, lastSY = scrollY;
@@ -300,24 +340,47 @@ function pace(now) {
 /* ---------- brand wall: endless rows, tiles that keep changing shape ---------- */
 const rail = sel => {
   const sec = $(sel); if (!sec) return () => {};
+  const box = sec.querySelector('.mq'), isP = box.classList.contains('pq');
   const SH = ['s-sq', 's-round', 's-pill', 's-card', 's-wide'];
   const fits = t => t.classList.contains('pq-t') ? ['s-sq', 's-card', 's-wide', 's-wide']
     : t.classList.contains('pq-h') ? ['s-sq', 's-card']
-    : t.classList.contains('mq-n') ? ['s-sq', 's-round', 's-card']
-    : t.classList.contains('mq-x') ? ['s-pill', 's-card', 's-wide', 's-sq']
+    : t.classList.contains('mq-n') ? ['s-sq', 's-card']
+    : t.classList.contains('mq-x') ? (t.textContent.length > 14 ? ['s-pill', 's-wide', 's-card'] : ['s-pill', 's-card', 's-wide', 's-sq'])
     : (+t.dataset.ar || 3) > 3.2 ? ['s-pill', 's-card', 's-wide'] : SH;
   const pick = (a, not) => { const b = a.filter(x => x !== not); return b[(Math.random() * b.length) | 0]; };
-  const rows = [...sec.querySelectorAll('.mq-r')].map((r, ri) => {
-    const ul = r.querySelector('.mq-u'), base = [...ul.children];
-    base.forEach((t, i) => { t.dataset.i = i; const sh = pick(fits(t)); t.classList.add(sh); t.dataset.s = sh;
-      if (!t.classList.contains('dk') && t.classList.contains('mq-b') && (i + ri) % 3 === 0) t.classList.add('paper'); });
-    // enough copies to cover the widest screen twice over
-    const copies = Math.max(2, Math.ceil(innerWidth * 2.2 / Math.max(1, ul.scrollWidth)));
-    for (let c = 0; c < copies; c++) base.forEach(t => { const n = t.cloneNode(true); n.setAttribute('aria-hidden', 'true'); n.querySelectorAll('img').forEach(im => im.alt = ''); ul.appendChild(n); });
-    return { ul, n: base.length, k: copies + 1, dir: +r.dataset.dir, sp: 20 + ri * 7, x: -Math.random() * 400 };
-  });
+  // the source order: projects read market by market, brands stay mixed
+  const src = [...box.querySelectorAll('.mq-r')].map(r => [...r.querySelector('.mq-u').children]);
+  let tiles = [];
+  if (isP) tiles = src.flat();
+  else { const L = Math.max(...src.map(r => r.length)); for (let i = 0; i < L; i++) src.forEach(r => r[i] && tiles.push(r[i])); }
+  tiles.forEach((t, i) => { t.dataset.i = i; const sh = pick(fits(t)); t.classList.add(sh); t.dataset.s = sh;
+    if (!t.classList.contains('dk') && t.classList.contains('mq-b') && i % 3 === 0) t.classList.add('paper'); });
+  let rows = [], key = '';
+  // rows fill the whole stage: as many as the screen holds, each one endless
+  function build(force) {
+    const k = innerWidth + 'x' + innerHeight; if (!force && k === key) return; key = k;
+    const phone = innerWidth < 700 || (innerWidth < 1200 && innerWidth / innerHeight <= .8);
+    box.replaceChildren();
+    const gap = parseFloat(getComputedStyle(box).rowGap) || 10, avail = box.clientHeight;
+    const target = isP ? (phone ? 132 : 210) : (phone ? 82 : 112);
+    const n = Math.max(isP ? 3 : 4, Math.min(isP ? 7 : 9, Math.round((avail + gap) / (target + gap))));
+    const th = Math.max(46, Math.min(isP ? 260 : 140, (avail - gap * (n - 1)) / n));
+    box.style.setProperty('--th', th.toFixed(1) + 'px');
+    const b = Array.from({ length: n }, () => []);
+    if (isP) { const per = Math.ceil(tiles.length / n); tiles.forEach((t, i) => b[Math.min(n - 1, Math.floor(i / per))].push(t)); }
+    else tiles.forEach((t, i) => b[i % n].push(t));
+    rows = b.filter(x => x.length).map((base, ri) => {
+      const r = document.createElement('div'); r.className = 'mq-r'; r.style.setProperty('--rd', ri * 70 + 'ms');
+      const ul = document.createElement('ul'); ul.className = 'mq-u'; base.forEach(t => ul.appendChild(t));
+      r.appendChild(ul); box.appendChild(r);
+      const copies = Math.max(2, Math.ceil(innerWidth * 2.4 / Math.max(1, ul.scrollWidth)));
+      for (let c = 0; c < copies; c++) base.forEach(t => { const m = t.cloneNode(true); m.setAttribute('aria-hidden', 'true'); m.querySelectorAll('img').forEach(im => im.alt = ''); ul.appendChild(m); });
+      return { ul, base, k: copies + 1, dir: ri % 2 ? 1 : -1, sp: 18 + (ri % 4) * 6, x: -Math.random() * 400 };
+    });
+  }
+  build();
   let last = 0, morphAt = 0, lastY = scrollY;
-  return now => {
+  const run = now => {
     const rc = sec.getBoundingClientRect();
     if (calm || rc.bottom < 0 || rc.top > innerHeight) { last = now; lastY = scrollY; return; }
     const dt = Math.min(.05, (now - last) / 1000 || 0); last = now;
@@ -325,22 +388,24 @@ const rail = sel => {
     for (const r of rows) {
       const w = r.ul.scrollWidth / r.k;
       // the rows drift on their own; your scroll pushes them along
-      r.x += r.dir * (r.sp * dt + Math.abs(sv) * .35);
+      r.x += r.dir * (r.sp * dt + Math.abs(sv) * .3);
       if (r.x <= -w) r.x += w; if (r.x > 0) r.x -= w;
       r.ul.style.transform = `translate3d(${r.x.toFixed(1)}px,0,0)`;
     }
-    if (now > morphAt) {
+    if (now > morphAt && rows.length) {
       morphAt = now + 700;
-      const r = rows[(Math.random() * rows.length) | 0], i = (Math.random() * r.n) | 0;
-      const ts = r.ul.querySelectorAll(`[data-i="${i}"]`), sh = pick(fits(ts[0]), ts[0].dataset.s);
+      const r = rows[(Math.random() * rows.length) | 0], t0 = r.base[(Math.random() * r.base.length) | 0];
+      const ts = r.ul.querySelectorAll(`[data-i="${t0.dataset.i}"]`), sh = pick(fits(t0), t0.dataset.s);
       ts.forEach(t => { t.classList.remove(t.dataset.s); t.classList.add(sh); t.dataset.s = sh; });
     }
   };
+  run.build = build;
+  return run;
 };
 const rails = [rail('.ch-brands'), rail('.ch-wall')];
 const wall = now => rails.forEach(f => f(now));
 
-function layout() { fitAll(); buildBeats(); }
+function layout() { fitAll(); buildBeats(); measureBands(); rails.forEach(f => f.build && f.build(true)); }
 addEventListener('resize', () => { clearTimeout(layout.t); layout.t = setTimeout(layout, 150); });
 addEventListener('load', layout);
 document.fonts && document.fonts.ready.then(layout);

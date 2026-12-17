@@ -79,7 +79,7 @@ def mark(key, name, cls):
 # DEPARTMENTS: one real object each
 DEPT_MODEL = ["Drill_01", "pot_enamel_01", "garden_sprinkler_01", "lifebuoy", "WetFloorSign_01", "vintage_electric_kettle",
               "CoffeeCart_01", "vintage_suitcase", "wicker_basket_01", "wooden_bucket_01", "watering_can_metal_01", "hand_truck",
-              "korean_fire_extinguisher_01", "metal_trash_can", "caged_hanging_light", "Megaphone_01", "industrial_microscope", "bench_vice_01"]
+              "korean_fire_extinguisher_01", "metal_trash_can", "caged_hanging_light", "Megaphone_01", "industrial_microscope", "cross_pein_hammer"]
 depts_json = [{"n": f"{i+1:02d}", "t": t, "s": s, "items": it, "m": DEPT_MODEL[i]} for i, (t, s, it, _) in enumerate(DEPTS)]
 dept_index = "".join(f'<li><span>{i+1:02d}</span>{e(s)}</li>' for i, (t, s, it, _) in enumerate(DEPTS))
 
@@ -121,7 +121,7 @@ def wall():
             cells.append(f'<li class="mq-t pq-h"><b>{len(items):02d}</b><span>{e(labels[k])}</span></li>')
             for p in items:
                 bg = f' style="--img:url(img/{p["slug"]}-480.webp)"' if p["img"] else ''
-                cells.append(f'<li class="mq-t pq-t{"" if p["img"] else " pq-no"}"{bg}><span class="pq-c"><b>{e(p["name"])}</b>{e(p["loc"])}</span></li>')
+                cells.append(f'<li class="mq-t pq-t{"" if p["img"] else " pq-no"}"{bg}><span class="pq-c"><b>{e(p["name"])}</b><i>{e(p["loc"])}</i></span></li>')
         out.append(f'<div class="mq-r" data-dir="{1 if r % 2 else -1}"><ul class="mq-u">{"".join(cells)}</ul></div>')
     return "".join(out)
 

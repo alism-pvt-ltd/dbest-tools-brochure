@@ -129,7 +129,7 @@ export async function createScene(canvas) {
     const k = 1 - Math.exp(-dt * 5.5), kf = 1 - Math.exp(-dt * 9);
     for (const n of ['x', 'y', 's', 'vis']) C.kit[n] = ease(C.kit[n], T.kit[n], k);
     C.kit.knoll = ease(C.kit.knoll, T.kit.knoll, k * 0.8); C.kit.cols = T.kit.cols;
-    for (const n of ['x', 'y', 's', 'ry', 'vis']) C.piece[n] = ease(C.piece[n], T.piece[n], k);
+    for (const n of ['x', 'y', 's', 'ry', 'vis']) C.piece[n] = ease(C.piece[n], T.piece[n], k); C.piece.center = !!T.piece.center;
     if (!down) { C.drag += C.dragV; C.dragV *= 0.92; }
     C.tiltX = ease(C.tiltX, calm ? 0 : my * 0.08, kf); C.tiltY = ease(C.tiltY, calm ? 0 : mx * 0.12, kf);
 
@@ -173,14 +173,17 @@ export async function createScene(canvas) {
       p.obj.scale.setScalar(Math.max(0.0001, s * (0.82 + 0.18 * kk)));
       p.obj.visible = kk > 0.01;
       const lift = (1 - p.k) * (p.leaving ? -0.5 : 0.6);
-      p.obj.position.set(px + (p.leaving ? -(1 - p.k) * 1.4 : (1 - p.k) * 1.0), py - s * 0.5 + ud.dims.y * s * 0.5 + lift, 0);
+      // centred mode (phone): the object's middle sits on the stage line, whatever its shape
+      const baseY = C.piece.center ? py : py - s * 0.5 + ud.dims.y * s * 0.5;
+      p.obj.position.set(px + (p.leaving ? -(1 - p.k) * 1.4 : (1 - p.k) * 1.0), baseY + lift, 0);
       ud.pose.rotation.set(C.tiltX * 0.6, C.piece.ry + C.drag + C.tiltY + (calm ? 0 : Math.sin(t * 0.5) * 0.08), 0);
       ud.pose.children[0].scale.setScalar(ud.inner.scale.x * kk);
     }
 
     // the bench sits under whoever is on stage
     const onPiece = pieces.some(p => !p.leaving) && C.piece.vis > 0.3;
-    const groundY = sm > 0.02 && kit.visible ? FLOOR : onPiece ? py - C.piece.s * 0.5 : ky - 1.9 * ks;
+    const cur = pieces.find(p => !p.leaving), cy = C.piece.center && cur ? py - cur.obj.userData.dims.y * C.piece.s * 0.5 : py - C.piece.s * 0.5;
+    const groundY = sm > 0.02 && kit.visible ? FLOOR : onPiece ? cy : ky - 1.9 * ks;
     ground.position.y = ease(ground.position.y, groundY, kf);
     key.target.position.set(0, ground.position.y, 0);
 
