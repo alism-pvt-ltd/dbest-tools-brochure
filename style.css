@@ -152,7 +152,19 @@ h2{font-size:clamp(30px,3.3vw,52px);line-height:1.06;font-weight:680;font-stretc
 
 
 /* ---------- the full wall ---------- */
-.ch-wall .stick{background:var(--paper)}
+.ch-wall .stick{background:var(--paper);display:flex;flex-direction:column;justify-content:center;padding:92px 0 24px}
+.ch-wall .wall-h{position:static;padding:0 var(--pad)}
+.pq{--th:clamp(110px,calc((100svh - 290px) / 3.1),250px)}
+.ch-wall.lit .mq-r{opacity:1;transform:none}
+.mq-t.pq-t{background:#d9d5cc var(--img) center/cover no-repeat;align-items:end;justify-items:start}
+.pq-t::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 40%,rgba(10,11,13,.78))}
+.mq-t.pq-no{background:var(--ink)}
+.pq-c{position:relative;padding:0 14px 12px;color:rgba(255,255,255,.72);font-size:calc(var(--th) * .068);line-height:1.25;max-width:100%}
+.pq-c b{display:block;color:#fff;font-size:calc(var(--th) * .095);font-weight:700;letter-spacing:-.01em;line-height:1.1;margin-bottom:2px}
+.pq-t.s-sq .pq-c b{font-size:calc(var(--th) * .082)}
+.mq-t.pq-h{background:var(--red);color:#fff;align-content:center;justify-items:center;gap:6px;text-align:center}
+.pq-h b{font-size:calc(var(--th) * .34);font-weight:800;font-stretch:112%;line-height:1}
+.pq-h span{font-size:calc(var(--th) * .1);font-weight:650}
 .wall-h{position:absolute;left:var(--pad);right:var(--pad);top:clamp(72px,11vh,110px);z-index:2}
 .wall-h h2{font-size:clamp(26px,2.6vw,42px);max-width:30ch}
 .wall{position:absolute;left:var(--pad);right:var(--pad);top:clamp(150px,22vh,200px);bottom:24px;display:grid;grid-template-columns:6fr 3fr 1fr 1fr;gap:22px;
@@ -370,6 +382,8 @@ h2{font-size:clamp(30px,3.3vw,52px);line-height:1.06;font-weight:680;font-stretc
   .ch-brands .stick{padding:64px 0 20px}
   .ch-brands .br-head{padding:0 20px}
   .mq{--th:clamp(58px,calc((100svh - 300px) / 5.6),84px);--gap:8px;margin-top:22px}
+  .pq{--th:clamp(104px,calc((100svh - 280px) / 3.5),150px)}
+  .ch-wall .stick{padding:64px 0 20px}.ch-wall .wall-h{padding:0 20px}
   .s-wide{--w:2.5}.s-pill{--w:2.1}.mq-t{border-radius:14px}
   .mq-c{left:10px;bottom:6px;font-size:8.5px}
   .br-head h2{font-size:22px}
@@ -431,6 +445,7 @@ h2{font-size:clamp(30px,3.3vw,52px);line-height:1.06;font-weight:680;font-stretc
 @media (max-height:520px){
   .mq{--th:clamp(46px,calc((100svh - 150px) / 3.6),70px);margin-top:10px}
   .mq-r:nth-child(4){display:none}
+  .pq{--th:clamp(70px,calc((100svh - 140px) / 3.3),110px)}
 }
 @media (max-height:520px) and (min-width:700px){
   .folio{padding:8px var(--pad) 8px}

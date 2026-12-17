@@ -11,7 +11,7 @@ const secs = $$('.ch');
 const depts = JSON.parse($('#depts').textContent);
 
 let lenis = null;
-if (!calm && window.Lenis) lenis = new window.Lenis({ lerp: 0.085, wheelMultiplier: 0.9, touchMultiplier: 1.4 });
+// the guided scroll below owns all movement; no smoothing library
 
 $$('.scrub').forEach(el => {
   const words = el.textContent.trim().split(/\s+/);
@@ -168,7 +168,7 @@ function tick() {
       if (isActive) activeZ = z;
     }
     if (cl.contains('ch-work') && counter) counter.textContent = Math.round(+counter.dataset.to * sm(map(p, 0, .28)));
-    if (cl.contains('ch-wall')) sec.style.setProperty('--w', sm(map(p, .02, .62)).toFixed(4));
+    if (cl.contains('ch-wall')) cl.toggle('lit', p > .02);
     if (cl.contains('ch-brands')) cl.toggle('lit', p > .04);
     if (cl.contains('ch-del')) deliver(p);
     if (cl.contains('ch-sign')) frag.draw(p, r, sec);
@@ -225,51 +225,85 @@ function buildBeats() {
   }
   beats.sort((a, b) => a - b);
 }
-let lastMove = performance.now(), lastY = scrollY, dir = 1, vel = 0, touching = false, snapping = false, restAt = 0, settled = -1;
-const mark = () => { lastMove = performance.now(); snapping = false; settled = -1; nudge.classList.remove('on'); };
-addEventListener('wheel', mark, { passive: true });
-addEventListener('touchstart', () => { touching = true; mark(); }, { passive: true });
-addEventListener('touchend', () => { touching = false; lastMove = performance.now(); }, { passive: true });
-addEventListener('keydown', mark);
+/* ---------- guided scroll: one gesture = one stop, whatever its size ----------
+   A flick, a long trackpad swipe or a single notch all move the story exactly one stop.
+   Between stops the page glides at a set pace, so every animation plays out in full. */
+let gliding = false, restAt = performance.now(), cur = -1, lastWheel = 0, lastAbs = 0, gestStart = 0, freeAt = 0;
+const D = document.documentElement;
+const nearest = y => { let b = 0; for (let i = 1; i < beats.length; i++) if (Math.abs(beats[i] - y) < Math.abs(beats[b] - y)) b = i; return b; };
+const ease = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+function glide(to) {
+  const y0 = scrollY, y1 = beats[to], dist = Math.abs(y1 - y0);
+  cur = to; nudge.classList.remove('on');
+  if (dist < 2) { restAt = performance.now(); return; }
+  if (calm) { scrollTo(0, y1); restAt = performance.now(); return; }
+  // pace: long enough to read the motion, never a wait
+  const dur = Math.min(1700, Math.max(750, 620 + dist / innerHeight * 420));
+  const t0 = performance.now(); gliding = true;
+  const step = now => {
+    const t = Math.min(1, (now - t0) / dur);
+    scrollTo(0, y0 + (y1 - y0) * ease(t));
+    if (t < 1) requestAnimationFrame(step); else { gliding = false; restAt = performance.now(); }
+  };
+  requestAnimationFrame(step);
+}
+const lastBeat = () => beats[beats.length - 1];
+// inside the free zone (the back cover, past the last stop) the page scrolls normally
+const free = d => scrollY > lastBeat() + 2 || (d > 0 && scrollY >= lastBeat() - 2 && D.scrollHeight - innerHeight > lastBeat() + 4);
+function go(d) {
+  if (!beats.length) return;
+  if (cur < 0 || Math.abs(beats[cur] - scrollY) > 4 && !gliding) cur = nearest(scrollY);
+  const to = Math.max(0, Math.min(beats.length - 1, cur + d));
+  if (to !== cur) glide(to);
+}
+addEventListener('wheel', ev => {
+  if (ev.ctrlKey) return;                       // pinch-zoom stays the browser's
+  const d = Math.sign(ev.deltaY), a = Math.abs(ev.deltaY), now = performance.now();
+  if (!d) return;
+  if (free(d)) { lastWheel = now; return; }
+  ev.preventDefault();
+  // a new gesture starts after a pause, or when a trackpad swipe re-accelerates past its own momentum
+  const fresh = now - lastWheel > 180 || (a > lastAbs * 2.2 && a > 24 && now - gestStart > 350);
+  lastWheel = now; lastAbs = a;
+  if (!fresh || gliding || a < 2) return;
+  gestStart = now; go(d);
+}, { passive: false });
+let ty = 0, tx = 0, tMoved = false;
+addEventListener('touchstart', ev => { ty = ev.touches[0].clientY; tx = ev.touches[0].clientX; tMoved = false; }, { passive: true });
+addEventListener('touchmove', ev => {
+  const dy = ty - ev.touches[0].clientY;
+  if (free(Math.sign(dy) || 1)) return;
+  if (ev.cancelable) ev.preventDefault();
+  tMoved = true;
+}, { passive: false });
+addEventListener('touchend', ev => {
+  const t = ev.changedTouches[0], dy = ty - t.clientY, dx = tx - t.clientX;
+  if (!tMoved || Math.abs(dy) < 28 || Math.abs(dy) < Math.abs(dx) || gliding) return;
+  go(Math.sign(dy));
+}, { passive: true });
+addEventListener('keydown', ev => {
+  if (ev.target.closest && ev.target.closest('input,textarea,select,[contenteditable]')) return;
+  const k = ev.key, d = (k === 'ArrowDown' || k === 'PageDown' || (k === ' ' && !ev.shiftKey)) ? 1
+    : (k === 'ArrowUp' || k === 'PageUp' || (k === ' ' && ev.shiftKey)) ? -1 : 0;
+  if (k === 'Home' || k === 'End') { ev.preventDefault(); glide(k === 'Home' ? 0 : beats.length - 1); return; }
+  if (!d || free(d)) return;
+  ev.preventDefault(); if (!gliding) go(d);
+});
+// anything that moves the page without a gesture (scrollbar drag, find-in-page, a link) settles on the nearest stop
+let movedAt = 0, lastSY = scrollY;
 function pace(now) {
-  const y = scrollY, dy = y - lastY; lastY = y;
-  vel = vel * .8 + dy * .2;
-  if (Math.abs(dy) > .5) { if (!snapping) { lastMove = now; settled = -1; nudge.classList.remove('on'); } dir = Math.sign(dy) || dir; }
-  if (calm || touching || snapping || !beats.length) return;
-  if (now - lastMove < 240 || Math.abs(vel) > .6) return;
-  if (settled >= 0) {
-    // resting on a stop point: after a moment, show a quiet cue that there is more
-    if (now - restAt > 2200 && settled < beats.length - 1) nudge.classList.add('on');
-    return;
-  }
-  // past the last stop (the back cover) you read freely
-  if (y > beats[beats.length - 1] + 4) { settled = -2; return; }
-  // every gesture moves you one stop in the direction you scrolled; a tiny nudge falls back
-  let ahead = -1, behind = -1;
-  if (dir > 0) {
-    ahead = beats.findIndex(b => b > y + 2);
-    for (let i = 0; i < beats.length; i++) if (beats[i] <= y + 2) behind = i;
-  } else {
-    for (let i = 0; i < beats.length; i++) if (beats[i] < y - 2) ahead = i;
-    behind = beats.findIndex(b => b >= y - 2);
-  }
-  const back = behind >= 0 ? Math.abs(y - beats[behind]) : 1e9;
-  const best = back < 48 || ahead < 0 ? behind : ahead;
-  if (best < 0) return;
-  const target = beats[best], dist = Math.abs(target - y);
-  settled = best; restAt = now;
-  if (dist < 3) return;
-  snapping = true;
-  const dur = Math.min(1.4, Math.max(.6, .45 + dist / 1400));
-  const done = () => { snapping = false; restAt = performance.now(); lastY = scrollY; };
-  if (lenis) lenis.scrollTo(target, { duration: dur, easing: t => 1 - Math.pow(1 - t, 3), onComplete: done });
-  else { scrollTo({ top: target, behavior: 'smooth' }); setTimeout(done, dur * 1000 + 120); }
+  if (scrollY !== lastSY) { lastSY = scrollY; if (!gliding) { movedAt = now; cur = -1; nudge.classList.remove('on'); } }
+  if (gliding || !beats.length) return;
+  if (cur < 0 && now - movedAt > 260 && !free(1)) glide(nearest(scrollY));
+  if (cur >= 0 && cur < beats.length - 1 && now - restAt > 2600) nudge.classList.add('on');
 }
 /* ---------- brand wall: endless rows, tiles that keep changing shape ---------- */
-const wall = (() => {
-  const sec = $('.ch-brands'); if (!sec) return () => {};
+const rail = sel => {
+  const sec = $(sel); if (!sec) return () => {};
   const SH = ['s-sq', 's-round', 's-pill', 's-card', 's-wide'];
-  const fits = t => t.classList.contains('mq-n') ? ['s-sq', 's-round', 's-card']
+  const fits = t => t.classList.contains('pq-t') ? ['s-sq', 's-card', 's-wide', 's-wide']
+    : t.classList.contains('pq-h') ? ['s-sq', 's-card']
+    : t.classList.contains('mq-n') ? ['s-sq', 's-round', 's-card']
     : t.classList.contains('mq-x') ? ['s-pill', 's-card', 's-wide', 's-sq']
     : (+t.dataset.ar || 3) > 3.2 ? ['s-pill', 's-card', 's-wide'] : SH;
   const pick = (a, not) => { const b = a.filter(x => x !== not); return b[(Math.random() * b.length) | 0]; };
@@ -277,8 +311,10 @@ const wall = (() => {
     const ul = r.querySelector('.mq-u'), base = [...ul.children];
     base.forEach((t, i) => { t.dataset.i = i; const sh = pick(fits(t)); t.classList.add(sh); t.dataset.s = sh;
       if (!t.classList.contains('dk') && t.classList.contains('mq-b') && (i + ri) % 3 === 0) t.classList.add('paper'); });
-    for (let c = 0; c < 2; c++) base.forEach(t => { const n = t.cloneNode(true); n.setAttribute('aria-hidden', 'true'); n.querySelectorAll('img').forEach(im => im.alt = ''); ul.appendChild(n); });
-    return { ul, n: base.length, dir: +r.dataset.dir, sp: 20 + ri * 7, x: -Math.random() * 400 };
+    // enough copies to cover the widest screen twice over
+    const copies = Math.max(2, Math.ceil(innerWidth * 2.2 / Math.max(1, ul.scrollWidth)));
+    for (let c = 0; c < copies; c++) base.forEach(t => { const n = t.cloneNode(true); n.setAttribute('aria-hidden', 'true'); n.querySelectorAll('img').forEach(im => im.alt = ''); ul.appendChild(n); });
+    return { ul, n: base.length, k: copies + 1, dir: +r.dataset.dir, sp: 20 + ri * 7, x: -Math.random() * 400 };
   });
   let last = 0, morphAt = 0, lastY = scrollY;
   return now => {
@@ -287,20 +323,22 @@ const wall = (() => {
     const dt = Math.min(.05, (now - last) / 1000 || 0); last = now;
     const sv = scrollY - lastY; lastY = scrollY;
     for (const r of rows) {
-      const w = r.ul.scrollWidth / 3;
-      // the wall drifts on its own; your scroll pushes it along
+      const w = r.ul.scrollWidth / r.k;
+      // the rows drift on their own; your scroll pushes them along
       r.x += r.dir * (r.sp * dt + Math.abs(sv) * .35);
       if (r.x <= -w) r.x += w; if (r.x > 0) r.x -= w;
       r.ul.style.transform = `translate3d(${r.x.toFixed(1)}px,0,0)`;
     }
     if (now > morphAt) {
-      morphAt = now + 650;
+      morphAt = now + 700;
       const r = rows[(Math.random() * rows.length) | 0], i = (Math.random() * r.n) | 0;
       const ts = r.ul.querySelectorAll(`[data-i="${i}"]`), sh = pick(fits(ts[0]), ts[0].dataset.s);
       ts.forEach(t => { t.classList.remove(t.dataset.s); t.classList.add(sh); t.dataset.s = sh; });
     }
   };
-})();
+};
+const rails = [rail('.ch-brands'), rail('.ch-wall')];
+const wall = now => rails.forEach(f => f(now));
 
 function layout() { fitAll(); buildBeats(); }
 addEventListener('resize', () => { clearTimeout(layout.t); layout.t = setTimeout(layout, 150); });
@@ -308,7 +346,7 @@ addEventListener('load', layout);
 document.fonts && document.fonts.ready.then(layout);
 layout();
 
-function raf(t) { lenis && lenis.raf(t); tick(); pace(performance.now()); wall(performance.now()); requestAnimationFrame(raf); }
+function raf(t) { tick(); pace(performance.now()); wall(performance.now()); requestAnimationFrame(raf); }
 requestAnimationFrame(raf);
 
 const clock = $('#clock');

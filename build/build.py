@@ -111,13 +111,18 @@ def zoom(n, page, key, role):
 </section>"""
 
 def wall():
+    # every project, revolving: one row per market, each row endless, so the list never reads as finished
+    rows = [("uae",), ("ksa",), ("qatar", "africa")]
     out = []
-    for k, lab in REGIONS:
-        items = [p for p in projects if p["region"] == k]
-        cells = "".join(
-            (f'<li><img src="img/{p["slug"]}-480.webp" alt="" loading="lazy" decoding="async">' if p["img"] else '<li class="w-no">')
-            + f'<span><b>{e(p["name"])}</b>{e(p["loc"])}</span></li>' for p in items)
-        out.append(f'<div class="w-reg"><p class="w-h"><b>{len(items):02d}</b>{e(lab)}</p><ul>{cells}</ul></div>')
+    for r, keys in enumerate(rows):
+        cells = []
+        for k in keys:
+            items = [p for p in projects if p["region"] == k]
+            cells.append(f'<li class="mq-t pq-h"><b>{len(items):02d}</b><span>{e(labels[k])}</span></li>')
+            for p in items:
+                bg = f' style="--img:url(img/{p["slug"]}-480.webp)"' if p["img"] else ''
+                cells.append(f'<li class="mq-t pq-t{"" if p["img"] else " pq-no"}"{bg}><span class="pq-c"><b>{e(p["name"])}</b>{e(p["loc"])}</span></li>')
+        out.append(f'<div class="mq-r" data-dir="{1 if r % 2 else -1}"><ul class="mq-u">{"".join(cells)}</ul></div>')
     return "".join(out)
 
 def brands():
@@ -237,12 +242,12 @@ page = f"""<!doctype html>
 </section>
 {"".join(zoom(i + 1, *f) for i, f in enumerate(FEATURED))}
 
-<section class="ch ch-wall" data-n="03" data-t="The full list" data-scene="none" style="--len:220vh" data-beats=".72" aria-labelledby="c4-h">
+<section class="ch ch-wall" data-n="03" data-t="The full list" data-scene="none" style="--len:170vh" data-beats=".42" aria-labelledby="c4-h">
   <div class="stick">
     <div class="wall-h">
-      <h2 id="c4-h" data-in=".35">And the full list. <span class="mute">{len(projects)} projects across the region.</span></h2>
+      <h2 id="c4-h" data-in="0">And the full list. <span class="mute">{len(projects)} projects across the UAE, Saudi Arabia, Qatar and Africa.</span></h2>
     </div>
-    <div class="wall">{wall()}</div>
+    <div class="mq pq" aria-label="All projects">{wall()}</div>
   </div>
 </section>
 
@@ -326,7 +331,6 @@ page = f"""<!doctype html>
 </main>
 
 <script id="depts" type="application/json">{json.dumps(depts_json, ensure_ascii=False)}</script>
-<script src="vendor/lenis.min.js" defer></script>
 <script type="module" src="app.js?v={V}"></script>
 </body>
 </html>
