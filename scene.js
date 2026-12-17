@@ -93,6 +93,7 @@ export async function createScene(canvas) {
   }
 
   /* ---------- state ---------- */
+  let drawn = false;
   const T = { kit: { x: .3, y: 0, s: 1, knoll: 0, vis: 1, cols: 4 }, piece: { id: null, x: .3, y: 0, s: 2, ry: 0, vis: 0 } };
   const C = { kit: { ...T.kit }, piece: { ...T.piece }, drag: 0, dragV: 0, tiltX: 0, tiltY: 0 };
   function set(t) {
@@ -183,8 +184,9 @@ export async function createScene(canvas) {
     ground.position.y = ease(ground.position.y, groundY, kf);
     key.target.position.set(0, ground.position.y, 0);
 
-    if (kit.visible || pieces.length) renderer.render(scene, camera);
-    else renderer.clear();
+    // draw while something is on stage; when the stage empties, clear once so no stale frame lingers
+    if (kit.visible || pieces.length) { renderer.render(scene, camera); drawn = true; }
+    else if (drawn) { renderer.clear(); drawn = false; }
   }
 
   return { set, frame, resize, preload: ids => ids.forEach(id => template(id).catch(() => {})) };

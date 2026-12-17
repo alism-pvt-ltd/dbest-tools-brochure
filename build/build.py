@@ -13,6 +13,7 @@ BRIEF v3 (17 Dec 2026, after Ali's notes on v2)
            focus as you scroll); Mira / ERA Residence project pages (image-first project zoom); knolling flat-lays.
 """
 import html, json, re, unicodedata, pathlib, hashlib
+from deliver import scenes_html, LABELS as DV_LABELS
 from content import NAMES, REGIONS, REGION_OF, DEPTS, BRANDS, STEPS, LOTO_RANGE, LOTO_CLIENTS
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
@@ -45,6 +46,8 @@ BRAND_KEY = {"TASKI": "taski", "Diversey": "diversey", "Vileda Professional": "v
              "Prestar": "prestar", "Genie": "genie", "WD-40": "wd40", "Loctite": "loctite", "Michelin": "michelin", "ESAB": "esab",
              "Victor": "victor", "Uniweld": "uniweld"}
 
+METRICS = json.loads((ROOT / "build/logo_metrics.json").read_text(encoding="utf-8"))
+
 def mark(key, name, cls):
     p = ROOT / f"logos/{key}.svg"
     if p.exists():
@@ -52,7 +55,14 @@ def mark(key, name, cls):
         ar = 3.0
         if m:
             _, _, w, h = map(float, m.group(1).split()); ar = w / h if h else 3
-        return f'<img class="{cls}" src="logos/{key}.svg" alt="{e(name)}" style="--ar:{ar:.3f}" loading="lazy" decoding="async">'
+        sz = ""
+        if cls == "bl":
+            # optical sizing: equal visual weight, from each mark's shape and ink density
+            tar, cov = METRICS.get(key, [ar, .5])
+            hh = min(42.0, 40 * tar ** -.45 * cov ** -.5)
+            hh = min(hh, 132 / ar)
+            sz = f";--h:{hh:.1f}px"
+        return f'<img class="{cls}" src="logos/{key}.svg" alt="{e(name)}" style="--ar:{ar:.3f}{sz}" loading="lazy" decoding="async">'
     return f'<span class="{cls} mk-type">{e(name)}</span>'
 
 # DEPARTMENTS: one real object each
@@ -103,7 +113,7 @@ def brands():
     out = []
     for g, names in BRANDS:
         tiles = "".join(f'<li style="--i:{i}">{mark(BRAND_KEY[n], n, "bl")}<span class="bl-n">{e(n)}</span></li>' for i, n in enumerate(names))
-        out.append(f'<div class="bg-g"><p class="bg-h">{e(g)}</p><ul>{tiles}</ul></div>')
+        out.append(f'<div class="bg-g"><p class="bg-h"><b>{len(names):02d}</b>{e(g)}</p><ul>{tiles}</ul></div>')
     return "".join(out)
 
 steps_html = "".join(f'<li><span class="st-n">{i+1:02d}</span><span class="st-b"><b>{e(t)}</b><span>{e(d)}</span></span></li>'
@@ -188,7 +198,6 @@ page = f"""<!doctype html>
       </div>
     </div>
     <ol class="d-idx" aria-hidden="true">{dept_index}</ol>
-    <p class="d-credit src">Real photoscanned objects: Poly Haven, CC0.</p>
   </div>
 </section>
 
@@ -207,7 +216,7 @@ page = f"""<!doctype html>
 <section class="ch ch-wall" data-n="03" data-t="The full list" data-scene="none" style="--len:260vh" aria-labelledby="c4-h">
   <div class="stick">
     <div class="wall-h">
-      <h2 id="c4-h" data-in=".35">And the full list. <span class="mute">{len(projects)} projects in the catalogue, by region.</span></h2>
+      <h2 id="c4-h" data-in=".35">And the full list. <span class="mute">{len(projects)} projects across the region.</span></h2>
     </div>
     <div class="wall">{wall()}</div>
   </div>
@@ -220,7 +229,6 @@ page = f"""<!doctype html>
       <h2 id="c5-h" data-in="0">The brands your engineers already trust. <span class="mute">All through one order.</span></h2>
     </div>
     <div class="brands">{brands()}</div>
-    <p class="src br-src" data-in=".2">Marks redrawn in one ink for this profile; they belong to their owners.</p>
   </div>
 </section>
 
@@ -237,20 +245,33 @@ page = f"""<!doctype html>
   </div>
 </section>
 
-<section class="ch" data-n="06" data-t="How we deliver" data-scene="deliver" style="--len:300vh" aria-labelledby="c7-h">
+<section class="ch ch-del" data-n="06" data-t="How we deliver" data-scene="none" style="--len:660vh" aria-labelledby="c7-h">
   <div class="stick">
-    <div class="pane pane-r">
+    <div class="dv" aria-hidden="true">
+      <p class="dv-k"><b id="dv-n">01</b><span id="dv-l">{DV_LABELS[0]}</span></p>
+      <div class="dv-s">{scenes_html()}</div>
+      <ol class="dv-dots">{"".join(f'<li style="--i:{i}"></li>' for i in range(6))}</ol>
+    </div>
+    <div class="pane pane-r dv-pane">
       <p class="cn" data-in="0"><span>06</span>How we deliver</p>
       <h2 id="c7-h" data-in="0">Sourced. Checked. <em>Handed over.</em></h2>
-      <p class="lead" data-in="0">Our role ends at your signature, not at dispatch.</p>
+      <p class="lead" data-in="0">Every hotel's list is different. Our role ends at your signature, not at dispatch.</p>
       <ol class="steps" id="steps">{steps_html}</ol>
     </div>
   </div>
 </section>
 
-<section class="ch ch-back" data-n="07" data-t="Back cover" data-scene="none" aria-labelledby="c8-h">
+<section class="ch ch-sign" data-n="07" data-t="One roof" data-scene="none" style="--len:230vh" aria-label="DBEST Tools">
+  <div class="stick">
+    <canvas class="frag" id="frag" aria-hidden="true"></canvas>
+    <img class="sign-logo" src="brand/dbest.svg" alt="DBEST Tools" width="2088" height="632">
+    <p class="sign-t" data-in=".62"><b>One supplier.</b> <b>One order.</b> <b><em>One handover.</em></b></p>
+  </div>
+</section>
+
+<section class="ch ch-back" data-n="08" data-t="Back cover" data-scene="none" aria-labelledby="c8-h">
   <div class="back">
-    <p class="cn"><span>07</span>Back cover</p>
+    <p class="cn"><span>08</span>Back cover</p>
     <h2 id="c8-h">Send us your department list. <span class="mute">We'll take it from there, item by item.</span></h2>
     <div class="card">
       <p class="who"><b>Mr. Taheri Najmuddin</b><span class="mute">Group Director</span></p>
@@ -273,7 +294,7 @@ page = f"""<!doctype html>
       <p class="addr mute">DBEST Tools · Warehouse No. 07, Belresheed, Nad Al Hamar, P.O. Box 114738, Dubai, UAE</p>
     </div>
     <footer class="credit">
-      <p><b>Concept by Paralax.</b> <span class="mute">An unofficial reimagining of the DBEST Tools profile, not their official site. Facts from the December 2026 hospitality catalogue, dbesttools.com, lotosafetyproducts.com and LinkedIn. 3D objects: Poly Haven (CC0). Names, marks and photographs belong to their owners.</span></p>
+      <p><b>DBEST Tools</b> <span class="mute">· Dubai, United Arab Emirates · © 2026</span></p>
       <p class="clock mute" id="clock"></p>
     </footer>
   </div>
