@@ -96,8 +96,8 @@ const DV = ['Brief & planning', 'Quotation & procurement', 'Quality control', 'P
 const vgs = $$('.vg'), dvDots = $$('.dv-dots li'), dvN = $('#dv-n'), dvL = $('#dv-l'), dvK = $('.dv-k');
 const cnts = $$('.vg .cnt');
 let lastStep = -1;
-function deliver(p) {
-  const P = map(p, .03, .95) * 6, s = Math.min(5, Math.floor(P));
+function deliver(P) {
+  P = Math.max(0, Math.min(6, P)); const s = Math.min(5, Math.floor(P));
   vgs.forEach((v, i) => {
     const q = calm ? (i <= s ? 1 : 0) : clamp(P - i);
     v.style.setProperty('--q', q.toFixed(4));
@@ -206,7 +206,7 @@ function tick() {
     }
     if (cl.contains('ch-wall')) cl.toggle('lit', p > .02);
     if (cl.contains('ch-brands')) cl.toggle('lit', p > .04);
-    if (cl.contains('ch-del')) deliver(p);
+    if (cl.contains('ch-del')) deliver(dvCur + Math.min(1, dvT / PLAY) * .9999);
     if (cl.contains('ch-sign')) frag.draw(p, r, sec);
   }
   if (active !== lastSec) { lastSec = active; foN.textContent = active.dataset.n; foT.textContent = active.dataset.t; }
@@ -263,7 +263,7 @@ function fitAll() {
 /* ---------- pacing: each chapter has stop points; when you pause near one, the page settles onto it ---------- */
 const nudge = $('#nudge');
 let beats = [];
-let deptBeat = -1;
+let deptBeat = -1, delBeat = -1;
 const heroBeats = new Set();   // the one-time showpieces: how we deliver, and the logo assembling
 function buildBeats() {
   heroBeats.clear();
@@ -272,10 +272,10 @@ function buildBeats() {
     const b = sec.dataset.beats; if (b == null) continue;
     const span = Math.max(0, sec.offsetHeight - innerHeight), top = sec.offsetTop;
     let ps;
-    if (b === 'del') ps = Array.from({ length: 6 }, (_, i) => .03 + (i + .86) / 6 * .92);
-    else ps = b.split(',').map(Number);
+    ps = b.split(',').map(Number);
     for (const p of ps) { const y = Math.round(top + p * span); beats.push(y); if (sec.matches('.ch-del,.ch-sign')) heroBeats.add(y); }
     if (sec.classList.contains('ch-dept')) deptBeat = Math.round(top + ps[0] * span);
+    if (sec.classList.contains('ch-del')) delBeat = Math.round(top + ps[0] * span);
   }
   beats.sort((a, b) => a - b);
 }
@@ -289,6 +289,7 @@ const ease = t => -(Math.cos(Math.PI * t) - 1) / 2;
 function glide(to) {
   const y0 = scrollY, y1 = beats[to], dist = Math.abs(y1 - y0);
   if (beats[to] === deptBeat) setDept(to > cur ? 0 : 17);
+  if (beats[to] === delBeat) { dvCur = to > cur ? 0 : 5; dvT = to > cur ? 0 : PLAY; }
   cur = to; nudge.classList.remove('on'); story = 0;
   if (dist < 2) { restAt = performance.now(); return; }
   if (calm) { scrollTo(0, y1); restAt = performance.now(); return; }
@@ -316,6 +317,7 @@ function go(d) {
   if (!beats.length) return;
   // at the departments a scroll turns the page; only past 18 (or before 01) does it leave the section
   if (atDept() && Math.abs(beats[cur] - scrollY) < 4 && (d > 0 ? dCur < 17 : dCur > 0)) { setDept(dCur + d); restAt = performance.now(); return; }
+  if (atDel() && Math.abs(beats[cur] - scrollY) < 4 && (d > 0 ? dvCur < 5 : dvCur > 0)) { dvCur += d; dvT = 0; story = 0; restAt = performance.now(); return; }
   if (cur < 0 || Math.abs(beats[cur] - scrollY) > 4 && !gliding) cur = nearest(scrollY);
   const to = Math.max(0, Math.min(beats.length - 1, cur + d));
   if (to !== cur) glide(to);
@@ -343,6 +345,7 @@ addEventListener('touchmove', ev => {
 addEventListener('touchend', ev => {
   const t = ev.changedTouches[0], dy = ty - t.clientY, dx = tx - t.clientX;
   if (atDept() && Math.abs(dx) > 30 && Math.abs(dx) > Math.abs(dy)) { setDept(dCur + Math.sign(dx)); return; }
+  if (atDel() && Math.abs(dx) > 30 && Math.abs(dx) > Math.abs(dy)) { go(Math.sign(dx)); return; }
   if (!tMoved || Math.abs(dy) < 24 || Math.abs(dy) < Math.abs(dx)) return;
   ask(Math.sign(dy));
 }, { passive: true });
@@ -350,6 +353,7 @@ addEventListener('keydown', ev => {
   if (ev.target.closest && ev.target.closest('input,textarea,select,[contenteditable]')) return;
   const k = ev.key, d = (k === 'ArrowDown' || k === 'PageDown' || (k === ' ' && !ev.shiftKey)) ? 1
     : (k === 'ArrowUp' || k === 'PageUp' || (k === ' ' && ev.shiftKey)) ? -1 : 0;
+  if ((k === 'ArrowRight' || k === 'ArrowLeft') && atDel()) { ev.preventDefault(); go(k === 'ArrowRight' ? 1 : -1); return; }
   if ((k === 'ArrowRight' || k === 'ArrowLeft') && atDept()) { ev.preventDefault(); setDept(dCur + (k === 'ArrowRight' ? 1 : -1)); return; }
   if (k === 'Home' || k === 'End') { ev.preventDefault(); glide(k === 'Home' ? 0 : beats.length - 1); return; }
   if (!d || free(d)) return;
@@ -358,10 +362,14 @@ addEventListener('keydown', ev => {
 // anything that moves the page without a gesture (scrollbar drag, find-in-page, a link) settles on the nearest stop
 let movedAt = 0, lastSY = scrollY;
 // story timer: after STORY ms at a stop the profile moves on by itself; press and hold anywhere to pause it
-const STORY = 3500, DSTEP = 2200, edge = $('#edge');
+const STORY = 2000, DSTEP = 2000, edge = $('#edge');
 // the departments play as a reel: a page every DSTEP ms; swipe sideways, tap the bar or use the arrows to flip by hand
 function setDept(i) { dCur = Math.max(0, Math.min(17, i)); story = 0; if (lastD >= 0) showDept(dCur); }
 const atDept = () => cur >= 0 && beats[cur] === deptBeat && !gliding;
+// how we deliver: each of the six steps draws itself in full (PLAY ms), rests (REST ms), then the next begins
+const PLAY = 2600, REST = 1700;
+let dvCur = 0, dvT = 0;
+const atDel = () => cur >= 0 && beats[cur] === delBeat && !gliding;
 dBar.forEach((el, k) => el.addEventListener('click', () => setDept(k)));
 dIdx.forEach((el, k) => el.addEventListener('click', () => setDept(k)));
 let story = 0, held = false, lastPace = performance.now();
@@ -373,11 +381,17 @@ function pace(now) {
   const dt = Math.min(250, now - lastPace); lastPace = now;
   if (queued && !busy()) { const q = queued; queued = 0; go(q); }   // a scroll made during the hold after a stop
   const live = cur >= 0 && cur < beats.length - 1 && !gliding && !queued && !free(1) && !document.hidden && now - restAt > HOLD;
-  const lim = heroBeats.has(beats[cur]) ? 5500 : STORY;
+  const lim = heroBeats.has(beats[cur]) ? 4500 : STORY;
   if (live && !held) story += dt;
   if (edge) {
     edge.style.setProperty('--t', live ? Math.min(1, story / lim).toFixed(4) : 0);
     edge.classList.toggle('held', held && live); edge.classList.toggle('gone', !live);
+  }
+  if (live && beats[cur] === delBeat) {
+    if (!held) dvT += dt;
+    if (edge) edge.style.setProperty('--t', ((dvCur + Math.min(1, dvT / (PLAY + REST))) / 6).toFixed(4));
+    if (dvT >= PLAY + REST) { if (dvCur < 5) { dvCur++; dvT = 0; } else { dvT = PLAY; story = 0; go(1); } }
+    return;
   }
   const atD = live && beats[cur] === deptBeat;
   if (atD) {

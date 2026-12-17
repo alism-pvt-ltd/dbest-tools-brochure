@@ -91,7 +91,7 @@ def zoom(n, page, key, role):
     sc = "".join(f'<li style="--i:{i}">{e(s)}</li>' for i, s in enumerate(p["scope"]))
     brand = p["name"].split(",")[0]
     return f"""
-<section class="ch pz" data-n="03" data-t="The work · {n:02d} / {len(FEATURED)}" style="--len:170vh" data-beats=".6" aria-label="{e(p['name'])}">
+<section class="ch pz" data-n="04" data-t="The work · {n:02d} / {len(FEATURED)}" style="--len:170vh" data-beats=".6" aria-label="{e(p['name'])}">
   <div class="stick">
     <figure class="pz-ph"><img src="img/{p['slug']}-full.webp" alt="{e(p['name'])}, {e(p['loc'])}" width="{p['img']['w']}" height="{p['img']['h']}" loading="lazy" decoding="async"></figure>
     <div class="pz-shade"></div>
@@ -232,10 +232,26 @@ page = f"""<!doctype html>
   </div>
 </section>
 
-<section class="ch ch-work" data-n="03" data-t="The work" data-scene="none" style="--len:150vh" data-beats=".5" aria-labelledby="c3-h">
+<section class="ch ch-del" data-n="03" data-t="How we deliver" data-scene="none" style="--len:130vh" data-beats=".5" aria-labelledby="c7-h">
+  <div class="stick">
+    <div class="dv" aria-hidden="true">
+      <p class="dv-k"><b id="dv-n">01</b><span id="dv-l">{DV_LABELS[0]}</span></p>
+      <div class="dv-s">{scenes_html()}</div>
+      <ol class="dv-dots">{"".join(f'<li style="--i:{i}"></li>' for i in range(6))}</ol>
+    </div>
+    <div class="pane pane-r dv-pane" data-fit="self">
+      <p class="cn" data-in="0"><span>03</span>How we deliver</p>
+      <h2 id="c7-h" data-in="0">Sourced. Checked. <em>Handed over.</em></h2>
+      <p class="lead" data-in="0">Every hotel's list is different. Our role ends at your signature, not at dispatch.</p>
+      <ol class="steps" id="steps">{steps_html}</ol>
+    </div>
+  </div>
+</section>
+
+<section class="ch ch-work" data-n="04" data-t="The work" data-scene="none" style="--len:150vh" data-beats=".5" aria-labelledby="c3-h">
   <div class="stick">
     <div class="work" data-fit>
-      <p class="cn" data-in="0"><span>03</span>The work</p>
+      <p class="cn" data-in="0"><span>04</span>The work</p>
       <h2 id="c3-h" class="work-h" data-in="0"><b class="ct" data-to="{total}">0</b> hotels, resorts <br>and destinations.</h2>
       <p class="work-s" data-in=".25">From a velodrome in Abu Dhabi to a private island in the Seychelles. <span class="mute">Fourteen of them, up close.</span></p>
       <ul class="regs" data-in=".35">{"".join(f'<li><b>{counts[k]:02d}</b>{e(l)}</li>' for k, l in REGIONS)}</ul>
@@ -244,7 +260,7 @@ page = f"""<!doctype html>
 </section>
 {"".join(zoom(i + 1, *f) for i, f in enumerate(FEATURED))}
 
-<section class="ch ch-wall" data-n="03" data-t="The full list" data-scene="none" style="--len:170vh" data-beats=".42" aria-labelledby="c4-h">
+<section class="ch ch-wall" data-n="04" data-t="The full list" data-scene="none" style="--len:170vh" data-beats=".42" aria-labelledby="c4-h">
   <div class="stick">
     <div class="wall-h">
       <h2 id="c4-h" data-in="0">And the full list. <span class="mute">{len(projects)} projects across the UAE, Saudi Arabia, Qatar and Africa.</span></h2>
@@ -253,20 +269,20 @@ page = f"""<!doctype html>
   </div>
 </section>
 
-<section class="ch ch-brands" data-n="04" data-t="The brands" data-scene="none" style="--len:170vh" data-beats=".4" aria-labelledby="c5-h">
+<section class="ch ch-brands" data-n="05" data-t="The brands" data-scene="none" style="--len:170vh" data-beats=".4" aria-labelledby="c5-h">
   <div class="stick">
     <div class="br-head">
-      <p class="cn" data-in="0"><span>04</span>The brands</p>
+      <p class="cn" data-in="0"><span>05</span>The brands</p>
       <h2 id="c5-h" data-in="0">The brands your engineers already trust. <span class="mute">And 700+ more, all through one order.</span></h2>
     </div>
     <div class="mq" aria-label="Brands we supply">{brands()}</div>
   </div>
 </section>
 
-<section class="ch ch-parent" data-n="05" data-t="Our parent company" data-scene="none" style="--len:150vh" data-beats=".5" aria-labelledby="c6-h">
+<section class="ch ch-parent" data-n="06" data-t="Our parent company" data-scene="none" style="--len:150vh" data-beats=".5" aria-labelledby="c6-h">
   <div class="stick">
     <div class="parent" data-fit>
-      <p class="cn" data-in="0"><span>05</span>Our parent company</p>
+      <p class="cn" data-in="0"><span>06</span>Our parent company</p>
       {logo("brand/loto.svg", "pa-logo", "LOTO Safety Company")}
       <h2 id="c6-h" data-in=".05">Backed by LOTO Safety Company. <span class="mute">The lockout/tagout specialist behind DBEST.</span></h2>
       <p class="pa-p" data-in=".15">Lockout/tagout hardware and electrical safety, stocked in Dubai, with free on-site LOTO assessments in the UAE and a trading unit in Riyadh.</p>
@@ -276,21 +292,6 @@ page = f"""<!doctype html>
   </div>
 </section>
 
-<section class="ch ch-del" data-n="06" data-t="How we deliver" data-scene="none" style="--len:600vh" data-beats="del" aria-labelledby="c7-h">
-  <div class="stick">
-    <div class="dv" aria-hidden="true">
-      <p class="dv-k"><b id="dv-n">01</b><span id="dv-l">{DV_LABELS[0]}</span></p>
-      <div class="dv-s">{scenes_html()}</div>
-      <ol class="dv-dots">{"".join(f'<li style="--i:{i}"></li>' for i in range(6))}</ol>
-    </div>
-    <div class="pane pane-r dv-pane" data-fit="self">
-      <p class="cn" data-in="0"><span>06</span>How we deliver</p>
-      <h2 id="c7-h" data-in="0">Sourced. Checked. <em>Handed over.</em></h2>
-      <p class="lead" data-in="0">Every hotel's list is different. Our role ends at your signature, not at dispatch.</p>
-      <ol class="steps" id="steps">{steps_html}</ol>
-    </div>
-  </div>
-</section>
 
 <section class="ch ch-sign" data-n="07" data-t="One roof" data-scene="none" style="--len:200vh" data-beats=".78" aria-label="DBEST Tools">
   <div class="stick">
