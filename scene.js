@@ -138,7 +138,7 @@ export async function createScene(canvas) {
     // camera: front view while the kit floats, rising to a bench-top view for the flat-lay
     // a single object on stage gets a low three-quarter view, so its shape reads clearly
     C.pv = ease(C.pv || 0, T.kit.vis === 0 && T.piece.vis > 0.5 ? 1 : 0, k);
-    const pitch = ease(0.06 + sm * 1.0, 0.2, C.pv), ty = ease(ease(0, FLOOR, sm), 0, C.pv);
+    const pitch = ease(0.06 + sm * 1.0, window.DBEST_PITCH || 0.2, C.pv), ty = ease(ease(0, FLOOR, sm), 0, C.pv);
     camera.position.set(0, ty + Math.sin(pitch) * D, Math.cos(pitch) * D);
     camera.lookAt(0, ty, 0);
 

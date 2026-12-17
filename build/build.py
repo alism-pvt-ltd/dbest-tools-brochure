@@ -339,4 +339,34 @@ page = f"""<!doctype html>
 </html>
 """
 (ROOT / "index.html").write_text(page, encoding="utf-8")
+# version 2: same content, a stage engine instead of a scrolling page (served at /v2/)
+V2 = hashlib.md5(b"".join((ROOT / f).read_bytes() for f in ("style.css", "v2/app.js", "v2/v2.css", "scene.js"))).hexdigest()[:8]
+page2 = (page.replace('<html lang="en">', '<html lang="en" class="v2">', 1)
+             .replace('<head>', '<head>\n<base href="../">', 1)
+             .replace(f'<link rel="stylesheet" href="style.css?v={V}">', f'<link rel="stylesheet" href="style.css?v={V2}">\n<link rel="stylesheet" href="v2/v2.css?v={V2}">', 1)
+             .replace(f'<script type="module" src="app.js?v={V}"></script>', f'<script type="module" src="v2/app.js?v={V2}"></script>', 1))
+assert 'v2/app.js' in page2 and 'v2/v2.css' in page2
+# v2 only: DBEST's own fabricated products, their team on site, and a collage of the real work behind the sign-off
+FAB = [("fab-platform", "Stainless steel platform trolley"), ("fab-workstation", "Mobile workstation"),
+       ("fab-flammable", "Flammable storage cabinets"), ("fab-cylinder", "Gas cylinder trolley"),
+       ("fab-firecabinet", "Fire-fighting equipment cabinet"), ("fab-stair", "Stair-climbing trolley")]
+fab = ('<section class="ch ch-fab" data-n="02" data-t="Made to order" data-scene="none" style="--len:100vh" data-beats="0" aria-labelledby="fab-h">\n'
+       '  <div class="stick">\n    <div class="fab-h">\n'
+       '      <p class="cn"><span>02</span>Made to order</p>\n'
+       '      <h2 id="fab-h">When the catalogue runs out, <span class="mute">we build it.</span></h2>\n'
+       '      <p class="fab-s">Custom stainless steel, trolleys, cabinets and storage, fabricated to order for each department.</p>\n'
+       '    </div>\n    <ul class="fab-r">\n'
+       + "".join(f'      <li style="--i:{i}"><figure><img src="img/co/{f}.webp" alt="{t}" width="760" height="760" loading="lazy" decoding="async"></figure><p>{t}</p></li>\n' for i, (f, t) in enumerate(FAB))
+       + '    </ul>\n  </div>\n</section>\n\n')
+page2 = page2.replace('<section class="ch ch-del"', fab + '<section class="ch ch-del"', 1)
+col_imgs = [f"img/co/{f}.webp" for f, _ in FAB[:3]] + ["img/delivery-960.webp"] + sorted(str(x.relative_to(ROOT)).replace("\\", "/") for x in (ROOT / "img").glob("*-480.webp") if "delivery" not in x.name)[:20]
+col = '<div class="sg-col" aria-hidden="true">' + "".join(f'<i style="--i:{i};background-image:url({u})"></i>' for i, u in enumerate(col_imgs[:24])) + '</div>\n    '
+page2 = page2.replace('<canvas class="frag" id="frag" aria-hidden="true"></canvas>', col + '<canvas class="frag" id="frag" aria-hidden="true"></canvas>', 1)
+crew = ('<figure class="crew"><img src="img/delivery-960.webp" alt="DBEST team unloading an order with the client\'s receiving team" loading="lazy" decoding="async">'
+        '<figcaption><b>Our role continues until the material is presented, checked and handed over.</b> '
+        '<span class="mute">Site delivery and client inspection, with the client\'s receiving team.</span></figcaption></figure>\n    ')
+page2 = page2.replace('<div class="card">', crew + '<div class="card">', 1)
+assert 'ch-fab' in page2 and 'sg-col' in page2 and 'class="crew"' in page2
+(ROOT / "v2" / "index.html").write_text(page2, encoding="utf-8")
+print("v2/index.html", len(page2), "bytes")
 print("index.html", len(page), "bytes")
