@@ -42,7 +42,7 @@
     cur = i; store.set('dbest-floor', i);
     if (opts.quiet || calm) return swap();
     clearTimeout(busy); doors.classList.add('shut'); lift.classList.add('moving');
-    busy = setTimeout(swap, 380);
+    busy = setTimeout(swap, 300);
     if (opts.focus) btns[i].focus({ preventScroll: true });
     btns[i].scrollIntoView({ block: 'nearest', inline: 'nearest', behavior: calm ? 'auto' : 'smooth' });
     hideHint();
@@ -71,9 +71,17 @@
   show(Number.isInteger(saved) && saved >= 0 && saved < btns.length ? saved : 0, { quiet: true });
 
   /* ---------- projects filter ---------- */
-  const chips = $$('.chip'), cards = $$('.card'), live = $('#live');
+  const chips = $$('.chip'), cards = $$('.card'), live = $('#live'), grid = $('#grid'), more = $('#more');
+  // show 12 first; the rest one click away
+  grid.classList.add('short'); more.hidden = false;
+  $('#morebtn').addEventListener('click', () => {
+    grid.classList.remove('short'); more.hidden = true;
+    if (!calm) cards.slice(12).forEach((c, k) => { c.style.setProperty('--k', Math.min(k, 12)); c.classList.add('deal'); });
+    cards[12].querySelector('a').focus({ preventScroll: true });
+  });
   chips.forEach(c => c.addEventListener('click', () => {
     const f = c.dataset.f;
+    if (f !== 'all') { grid.classList.remove('short'); more.hidden = true; }
     chips.forEach(x => x.setAttribute('aria-pressed', x === c));
     let k = 0, n = 0;
     cards.forEach(card => {

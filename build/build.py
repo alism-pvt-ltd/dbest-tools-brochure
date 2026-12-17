@@ -205,7 +205,7 @@ page = f"""<!doctype html>
 <main id="main">
 
 <section class="hero" aria-labelledby="h1">
-  <div class="wrap">
+  <div class="wrap hero-g"><div class="hero-l">
     <p class="kicker settle" style="--d:0">DBEST Tools <span class="w">+</span> LOTO Safety Company <span class="w">· Hospitality Group</span></p>
     <h1 id="h1" class="hero-h">
       <span class="settle" style="--d:1"><em>Every department</em> <span class="w">of the hotel,</span></span>
@@ -215,7 +215,7 @@ page = f"""<!doctype html>
     <div class="cta settle" style="--d:4">
       <a class="pill pill-ink" href="#directory">Open the directory {ARROW}</a>
       <a class="pill pill-ring" href="#projects">See 43 projects</a>
-    </div>
+    </div></div>
     <dl class="nums settle" style="--d:5">
       <div><dt>45</dt><dd>project references</dd></div>
       <div><dt>5</dt><dd>countries, UAE to Seychelles</dd></div>
@@ -281,6 +281,7 @@ page = f"""<!doctype html>
     <div class="chips" role="group" aria-label="Filter projects by region">{chips()}</div>
     <p class="live" id="live" aria-live="polite"></p>
     <ul class="grid" id="grid">{cards()}</ul>
+    <div class="more" id="more" hidden><button type="button" class="pill pill-ring" id="morebtn">Show all 43 projects</button></div>
     <p class="src">Also referenced in the UAE: Khalidiya Palace Hotel, Abu Dhabi, and Waldorf Astoria, Ras Al Khaimah. Kimpton Dubai's photograph is still marked "coming soon" in the catalogue, so we show its name instead.</p>
   </div>
 </section>
@@ -325,7 +326,7 @@ page = f"""<!doctype html>
           <p class="addr">Shop No. 07, Belresheed Warehouse, Nad Al Hamar, P.O. Box 114738, Dubai</p>
         </div>
         <div class="co">
-          <p class="co-h"><span class="mini-tag" aria-hidden="true"></span>LOTO Safety Company <span class="w">KSA line</span></p>
+          <p class="co-h"><span class="mini-tag" aria-hidden="true"></span>LOTO Safety Company</p>
           <a class="line" href="tel:+966507590738"><span class="k">Mobile</span><span class="v">+966 50 759 0738</span></a>
           <span class="line"><span class="k">Email</span><a class="v" href="mailto:taher@lotosafetyproducts.com">taher@lotosafetyproducts.com</a><button class="copy" type="button" data-copy="taher@lotosafetyproducts.com">Copy</button></span>
         </div>
