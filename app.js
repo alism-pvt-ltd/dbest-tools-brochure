@@ -51,7 +51,7 @@ function stage(kind, p, phone) {
   }
   if (phone && kind === 'dept' && band.dept) {
     const b = band.dept, i = Math.min(17, Math.floor(clamp(p * 1.04 - .01) * 18));
-    return { kit: { vis: 0, knoll: 1 }, piece: { id: depts[i].m, x: 0, y: b.y, s: Math.min(1.6, b.g * 2.7), ry: p * 18 - .5, vis: 1, center: true } };
+    return { kit: { vis: 0, knoll: 1 }, piece: { id: depts[i].m, x: 0, y: b.y, s: Math.min(1.4, b.g * 2.35), ry: p * 18 - .5, vis: 1, center: true } };
   }
   switch (kind) {
     case 'cover': return { kit: { x: X(.46, .02), y: X(.04, .6), s: X(1.4, .54), knoll: 0, vis: 1, cols: 4 }, piece: { vis: 0 } };
