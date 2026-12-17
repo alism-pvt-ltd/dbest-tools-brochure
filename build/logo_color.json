@@ -1,0 +1,230 @@
+{
+"3m": [
+"3m.svg",
+1.913,
+0.756,
+"light"
+],
+"abb": [
+"abb.svg",
+2.609,
+0.709,
+"light"
+],
+"beta": [
+"beta.webp",
+2.912,
+0.628,
+"light"
+],
+"bosch": [
+"bosch.svg",
+4.476,
+0.358,
+"light"
+],
+"clarke": [
+"clarke.webp",
+3.736,
+0.733,
+"dark"
+],
+"dahua": [
+"dahua.svg",
+3.35,
+0.464,
+"light"
+],
+"dewalt": [
+"dewalt.svg",
+3.252,
+1.0,
+"light"
+],
+"esab": [
+"esab.svg",
+1.6,
+0.999,
+"light"
+],
+"extech": [
+"extech.webp",
+5.659,
+0.627,
+"light"
+],
+"fluke": [
+"fluke.svg",
+7.342,
+0.479,
+"light"
+],
+"genie": [
+"genie.webp",
+3.47,
+0.595,
+"dark"
+],
+"groz": [
+"groz.webp",
+4.371,
+0.533,
+"light"
+],
+"hyde": [
+"hyde.webp",
+3.87,
+0.64,
+"light"
+],
+"intercontinental": [
+"intercontinental.webp",
+3.264,
+0.147,
+"light"
+],
+"karcher": [
+"karcher.svg",
+3.858,
+0.668,
+"light"
+],
+"kempinski": [
+"kempinski.svg",
+2.539,
+0.167,
+"light"
+],
+"kingtony": [
+"kingtony.webp",
+5.005,
+0.346,
+"dark"
+],
+"laprairie": [
+"laprairie.webp",
+2.318,
+0.129,
+"light"
+],
+"loctite": [
+"loctite.svg",
+5.322,
+0.585,
+"light"
+],
+"makita": [
+"makita.svg",
+2.927,
+1.0,
+"light"
+],
+"mamashelter": [
+"mamashelter.webp",
+2.463,
+0.343,
+"light"
+],
+"mantis": [
+"mantis.webp",
+1.481,
+1.0,
+"light"
+],
+"marriott": [
+"marriott.svg",
+3.144,
+0.376,
+"light"
+],
+"michelin": [
+"michelin.svg",
+9.861,
+0.65,
+"light"
+],
+"mitutoyo": [
+"mitutoyo.svg",
+3.831,
+0.402,
+"light"
+],
+"modon": [
+"modon.webp",
+5.382,
+0.539,
+"dark"
+],
+"motf": [
+"motf.svg",
+2.396,
+0.237,
+"light"
+],
+"nakheel": [
+"nakheel.svg",
+5.764,
+0.623,
+"light"
+],
+"norbar": [
+"norbar.webp",
+2.45,
+1.0,
+"light"
+],
+"redsea": [
+"redsea.webp",
+0.795,
+0.265,
+"dark"
+],
+"ritzcarlton": [
+"ritzcarlton.webp",
+0.668,
+0.487,
+"light"
+],
+"sofitel": [
+"sofitel.webp",
+6.494,
+0.213,
+"light"
+],
+"stanley": [
+"stanley.webp",
+3.791,
+1.0,
+"light"
+],
+"taski": [
+"taski.webp",
+1.0,
+1.0,
+"light"
+],
+"vaultex": [
+"vaultex.webp",
+5.791,
+0.251,
+"dark"
+],
+"vileda": [
+"vileda.svg",
+3.486,
+0.374,
+"light"
+],
+"waldorf": [
+"waldorf.svg",
+2.211,
+0.118,
+"light"
+],
+"wd40": [
+"wd40.svg",
+1.486,
+0.893,
+"light"
+]
+}

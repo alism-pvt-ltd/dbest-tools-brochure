@@ -265,13 +265,50 @@ function pace(now) {
   if (lenis) lenis.scrollTo(target, { duration: dur, easing: t => 1 - Math.pow(1 - t, 3), onComplete: done });
   else { scrollTo({ top: target, behavior: 'smooth' }); setTimeout(done, dur * 1000 + 120); }
 }
+/* ---------- brand wall: endless rows, tiles that keep changing shape ---------- */
+const wall = (() => {
+  const sec = $('.ch-brands'); if (!sec) return () => {};
+  const SH = ['s-sq', 's-round', 's-pill', 's-card', 's-wide'];
+  const fits = t => t.classList.contains('mq-n') ? ['s-sq', 's-round', 's-card']
+    : t.classList.contains('mq-x') ? ['s-pill', 's-card', 's-wide', 's-sq']
+    : (+t.dataset.ar || 3) > 3.2 ? ['s-pill', 's-card', 's-wide'] : SH;
+  const pick = (a, not) => { const b = a.filter(x => x !== not); return b[(Math.random() * b.length) | 0]; };
+  const rows = [...sec.querySelectorAll('.mq-r')].map((r, ri) => {
+    const ul = r.querySelector('.mq-u'), base = [...ul.children];
+    base.forEach((t, i) => { t.dataset.i = i; const sh = pick(fits(t)); t.classList.add(sh); t.dataset.s = sh;
+      if (!t.classList.contains('dk') && t.classList.contains('mq-b') && (i + ri) % 3 === 0) t.classList.add('paper'); });
+    for (let c = 0; c < 2; c++) base.forEach(t => { const n = t.cloneNode(true); n.setAttribute('aria-hidden', 'true'); n.querySelectorAll('img').forEach(im => im.alt = ''); ul.appendChild(n); });
+    return { ul, n: base.length, dir: +r.dataset.dir, sp: 20 + ri * 7, x: -Math.random() * 400 };
+  });
+  let last = 0, morphAt = 0, lastY = scrollY;
+  return now => {
+    const rc = sec.getBoundingClientRect();
+    if (calm || rc.bottom < 0 || rc.top > innerHeight) { last = now; lastY = scrollY; return; }
+    const dt = Math.min(.05, (now - last) / 1000 || 0); last = now;
+    const sv = scrollY - lastY; lastY = scrollY;
+    for (const r of rows) {
+      const w = r.ul.scrollWidth / 3;
+      // the wall drifts on its own; your scroll pushes it along
+      r.x += r.dir * (r.sp * dt + Math.abs(sv) * .35);
+      if (r.x <= -w) r.x += w; if (r.x > 0) r.x -= w;
+      r.ul.style.transform = `translate3d(${r.x.toFixed(1)}px,0,0)`;
+    }
+    if (now > morphAt) {
+      morphAt = now + 650;
+      const r = rows[(Math.random() * rows.length) | 0], i = (Math.random() * r.n) | 0;
+      const ts = r.ul.querySelectorAll(`[data-i="${i}"]`), sh = pick(fits(ts[0]), ts[0].dataset.s);
+      ts.forEach(t => { t.classList.remove(t.dataset.s); t.classList.add(sh); t.dataset.s = sh; });
+    }
+  };
+})();
+
 function layout() { fitAll(); buildBeats(); }
 addEventListener('resize', () => { clearTimeout(layout.t); layout.t = setTimeout(layout, 150); });
 addEventListener('load', layout);
 document.fonts && document.fonts.ready.then(layout);
 layout();
 
-function raf(t) { lenis && lenis.raf(t); tick(); pace(performance.now()); requestAnimationFrame(raf); }
+function raf(t) { lenis && lenis.raf(t); tick(); pace(performance.now()); wall(performance.now()); requestAnimationFrame(raf); }
 requestAnimationFrame(raf);
 
 const clock = $('#clock');

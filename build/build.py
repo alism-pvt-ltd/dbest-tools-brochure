@@ -48,7 +48,18 @@ BRAND_KEY = {"TASKI": "taski", "Diversey": "diversey", "Vileda Professional": "v
 
 METRICS = json.loads((ROOT / "build/logo_metrics.json").read_text(encoding="utf-8"))
 
+COLOR = json.loads((ROOT / "build/logo_color.json").read_text(encoding="utf-8"))
+def tone(key):
+    return COLOR[key][3] if key in COLOR else "light"
+
 def mark(key, name, cls):
+    # brand marks in their own colours, exactly as the brand ships them
+    if key in COLOR:
+        fn, ar, cov, _ = COLOR[key]
+        if key == "abb": ar = 2.52
+        k = min(.6, .5 * ar ** -.3 * max(cov, .2) ** -.25)
+        return (f'<img class="{cls}" src="logos/color/{fn}" alt="{e(name)}" style="--ar:{ar:.3f};--k:{k:.3f}" '
+                f'width="{round(ar*100)}" height="100" loading="lazy" decoding="async">')
     p = ROOT / f"logos/{key}.svg"
     if p.exists():
         m = re.search(r'viewBox="([\d.\s-]+)"', p.read_text(encoding="utf-8"))
@@ -91,7 +102,7 @@ def zoom(n, page, key, role):
       <p class="pz-l">{e(p['loc'])}</p>
     </div>
     <div class="pz-side" data-fit="abs">
-      <div class="pz-mark"><span class="pz-role">{role}</span>{mark(key, brand, "pz-logo")}</div>
+      <div class="pz-mark{" dk" if tone(key) == "dark" else ""}"><span class="pz-role">{role}</span>{mark(key, brand, "pz-logo")}</div>
       <p class="pz-h">What DBEST supplied</p>
       <ul class="pz-sc">{sc}</ul>
       <p class="pz-bg">{e(p['bg'])}</p>
@@ -110,10 +121,23 @@ def wall():
     return "".join(out)
 
 def brands():
+    # an endless wall: four rows that never stop, categories mixed so no row reads as "all we do"
+    flat = [(n, g) for g, names in BRANDS for n in names]
+    rows = [flat[k::4] for k in range(4)]
+    cats = [g for g, _ in BRANDS] + ["Hotel engineering", "Housekeeping", "Kitchen & laundry"]
     out = []
-    for g, names in BRANDS:
-        tiles = "".join(f'<li style="--i:{i}">{mark(BRAND_KEY[n], n, "bl")}<span class="bl-n">{e(n)}</span></li>' for i, n in enumerate(names))
-        out.append(f'<div class="bg-g"><p class="bg-h"><b>{len(names):02d}</b>{e(g)}</p><ul>{tiles}</ul></div>')
+    for r, row in enumerate(rows):
+        tiles = []
+        for i, (n, g) in enumerate(row):
+            k_ = BRAND_KEY[n]; ar_ = COLOR[k_][1] if k_ in COLOR else 3.2
+            tiles.append(f'<li class="mq-t mq-b{" dk" if tone(k_) == "dark" else ""}" data-ar="{ar_:.2f}">{mark(k_, n, "ml")}<span class="mq-c">{e(g)}</span></li>')
+            if i == 3:
+                c = cats[(r * 2) % len(cats)]
+                tiles.append(f'<li class="mq-t mq-x"><span>{e(c)}</span></li>')
+        tiles.append('<li class="mq-t mq-n"><b>700+</b><span>makers in our sourcing database</span></li>' if r % 2 == 0
+                     else f'<li class="mq-t mq-x"><span>{e(cats[(r * 2 + 1) % len(cats)])}</span></li>')
+        set_ = "".join(tiles)
+        out.append(f'<div class="mq-r" data-dir="{1 if r % 2 else -1}"><ul class="mq-u">{set_}</ul></div>')
     return "".join(out)
 
 steps_html = "".join(f'<li><span class="st-n">{i+1:02d}</span><span class="st-b"><b>{e(t)}</b><span>{e(d)}</span></span></li>'
@@ -222,15 +246,13 @@ page = f"""<!doctype html>
   </div>
 </section>
 
-<section class="ch ch-brands" data-n="04" data-t="The brands" data-scene="none" style="--len:150vh" data-beats=".35" aria-labelledby="c5-h">
+<section class="ch ch-brands" data-n="04" data-t="The brands" data-scene="none" style="--len:170vh" data-beats=".4" aria-labelledby="c5-h">
   <div class="stick">
-    <div class="br-wrap" data-fit>
     <div class="br-head">
       <p class="cn" data-in="0"><span>04</span>The brands</p>
-      <h2 id="c5-h" data-in="0">The brands your engineers already trust. <span class="mute">All through one order.</span></h2>
+      <h2 id="c5-h" data-in="0">The brands your engineers already trust. <span class="mute">And 700+ more, all through one order.</span></h2>
     </div>
-    <div class="brands">{brands()}</div>
-    </div>
+    <div class="mq" aria-label="Brands we supply">{brands()}</div>
   </div>
 </section>
 
