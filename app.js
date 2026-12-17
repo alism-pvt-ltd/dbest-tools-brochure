@@ -288,7 +288,7 @@ const nearest = y => { let b = 0; for (let i = 1; i < beats.length; i++) if (Mat
 const ease = t => -(Math.cos(Math.PI * t) - 1) / 2;
 function glide(to) {
   const y0 = scrollY, y1 = beats[to], dist = Math.abs(y1 - y0);
-  if (beats[to] === deptBeat && to > cur) setDept(0);
+  if (beats[to] === deptBeat) setDept(to > cur ? 0 : 17);
   cur = to; nudge.classList.remove('on'); story = 0;
   if (dist < 2) { restAt = performance.now(); return; }
   if (calm) { scrollTo(0, y1); restAt = performance.now(); return; }
@@ -314,6 +314,8 @@ const lastBeat = () => beats[beats.length - 1];
 const free = d => scrollY > lastBeat() + 2 || (d > 0 && scrollY >= lastBeat() - 2 && D.scrollHeight - innerHeight > lastBeat() + 4);
 function go(d) {
   if (!beats.length) return;
+  // at the departments a scroll turns the page; only past 18 (or before 01) does it leave the section
+  if (atDept() && Math.abs(beats[cur] - scrollY) < 4 && (d > 0 ? dCur < 17 : dCur > 0)) { setDept(dCur + d); restAt = performance.now(); return; }
   if (cur < 0 || Math.abs(beats[cur] - scrollY) > 4 && !gliding) cur = nearest(scrollY);
   const to = Math.max(0, Math.min(beats.length - 1, cur + d));
   if (to !== cur) glide(to);
