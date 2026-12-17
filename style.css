@@ -101,8 +101,16 @@ h2{font-size:clamp(30px,3.3vw,52px);line-height:1.06;font-weight:680;font-stretc
 #d-i li{font-size:16px;padding:9px 0 9px 20px;border-top:1px solid var(--line);position:relative;color:var(--body)}
 #d-i li::before{content:"";position:absolute;left:1px;top:17px;width:7px;height:7px;background:var(--red);transform:rotate(45deg)}
 #d-i li.more{color:var(--mute)}#d-i li.more::before{background:var(--mute)}
-.dept.flip #d-t,.dept.flip #d-n{animation:flip .5s var(--ease)}
-.dept.flip #d-i li{animation:flip .5s var(--ease) both;animation-delay:calc(var(--i) * 35ms + 60ms)}
+.dept{perspective:900px}
+.dept.flip>*{animation:page .62s var(--ease) both;transform-origin:left center}
+.dept.flip.back>*{animation-name:pageb;transform-origin:right center}
+.dept.flip #d-t{animation-delay:40ms}.dept.flip #d-i{animation-delay:90ms}
+@keyframes page{from{opacity:0;transform:translateX(56px) rotateY(-28deg);filter:blur(3px)}}
+@keyframes pageb{from{opacity:0;transform:translateX(-56px) rotateY(28deg);filter:blur(3px)}}
+.d-bar{display:flex;gap:4px;margin:0 0 clamp(14px,2.4vh,24px);max-width:460px}
+.d-bar i{flex:1;height:3px;border-radius:2px;background:var(--line);position:relative;overflow:hidden;cursor:pointer}
+.d-bar i::after{content:"";position:absolute;inset:0;background:var(--red);transform-origin:left;transform:scaleX(var(--f,0))}
+.d-idx li{cursor:pointer;pointer-events:auto}
 @keyframes flip{from{opacity:0;transform:translateY(10px);filter:blur(4px)}}
 .d-idx{position:absolute;right:var(--pad);top:50%;translate:0 -50%;display:flex;flex-direction:column;gap:1px;font-size:11.5px;color:var(--mute)}
 .d-idx li{display:flex;gap:8px;align-items:center;justify-content:flex-end;padding:2px 0;transition:color .3s var(--ease)}
@@ -356,6 +364,7 @@ h2{font-size:clamp(30px,3.3vw,52px);line-height:1.06;font-weight:680;font-stretc
   .stats dt{font-size:26px}.stats dd{font-size:12.5px}
   .pillars b{font-size:12.5px;padding:6px 11px}
   .d-head{font-size:20px;margin-bottom:10px}
+  .d-bar{gap:3px;margin-bottom:10px}
   #d-n{font-size:56px}
   #d-t{font-size:20px;margin-top:6px}
   #d-i{margin-top:8px}
@@ -462,7 +471,7 @@ h2{font-size:clamp(30px,3.3vw,52px);line-height:1.06;font-weight:680;font-stretc
 }
 @media (prefers-reduced-motion:reduce){
   [data-in]{transition:none;filter:none}
-  .cue-l::after,.dept.flip *{animation:none!important}
+  .cue-l::after,.dept.flip>*{animation:none!important}
   .mq-r,.mq-t,.ml,.rg li,.bg-g li,.pz-meta>*,.pz-side>*,.vg{transition:none}
   .vg *,.fo-nudge::after{animation:none!important}
 }

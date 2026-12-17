@@ -59,15 +59,15 @@ function stage(kind, p, phone) {
     return { kit: { x: 0, y: b.y - .02, s: Math.min(.7, b.g * 1.55), knoll: sm(map(p, 0, .4)), vis: 1 - map(p, .84, 1), cols: 2 }, piece: { vis: 0 } };
   }
   if (phone && kind === 'dept' && band.dept) {
-    const b = band.dept, i = Math.min(17, Math.floor(clamp(p * 1.04 - .01) * 18));
-    return { kit: { vis: 0, knoll: 1 }, piece: { id: depts[i].m, x: 0, y: b.y - b.g * .32, s: Math.min(1.4, b.g * 2.35), ry: turn(p), vis: 1, center: true } };
+    const b = band.dept, i = dCur;
+    return { kit: { vis: 0, knoll: 1 }, piece: { id: depts[i].m, x: 0, y: b.y - b.g * .32, s: Math.min(1.4, b.g * 2.35), ry: -0.65 + dCur * Math.PI * 2 + p * .8, vis: 1, center: true } };
   }
   switch (kind) {
     case 'cover': return { kit: { x: X(.46, .02), y: X(.1, .6), s: X(1.28, .54), knoll: 0, vis: 1, cols: 4 }, piece: { vis: 0 } };
     case 'knoll': return { kit: { x: X(-.5, 0), y: X(.05, .62), s: X(.64, .62), knoll: sm(map(p, 0, .4)), vis: 1 - map(p, .84, 1), cols: phone ? 2 : 4 }, piece: { vis: 0 } };
     case 'dept': {
-      const i = Math.min(17, Math.floor(clamp(p * 1.04 - .01) * 18));
-      return { kit: { vis: 0, knoll: 1 }, piece: { id: depts[i].m, x: X(.24, 0), y: X(-.02, .5), s: X(3.2 * W, 1.25), ry: turn(p), vis: 1, center: false } };
+      const i = dCur;
+      return { kit: { vis: 0, knoll: 1 }, piece: { id: depts[i].m, x: X(.24, 0), y: X(-.02, .5), s: X(3.2 * W, 1.25), ry: -0.65 + dCur * Math.PI * 2 + p * .8, vis: 1, center: false } };
     }
     case 'deliver': return { kit: { vis: 0 }, piece: { id: 'hand_truck', x: X(-.4, 0), y: X(0, .52), s: X(3.4, 1.5), ry: -0.6 + p * 2.4, vis: 1, center: false } };
     default: return { kit: { vis: 0 }, piece: { vis: 0 } };
@@ -76,16 +76,18 @@ function stage(kind, p, phone) {
 
 /* ---------- department panel ---------- */
 const dN = $('#d-n'), dT = $('#d-t'), dI = $('#d-i'), dIdx = $$('.d-idx li'), dPanel = $('.dept');
-let lastD = -1;
+let lastD = -1, dCur = 0;
+const dBar = $$('.d-bar i');
 function showDept(i) {
-  if (i === lastD) return; lastD = i;
+  if (i === lastD) return; const back = i < lastD; lastD = i;
   const d = depts[i];
   dN.textContent = d.n; dT.textContent = d.t;
   dI.innerHTML = d.items.slice(0, 5).map((x, k) => `<li style="--i:${k}">${x}</li>`).join('') +
     (d.items.length > 5 ? `<li class="more" style="--i:5">+ ${d.items.length - 5} more lines</li>` : '');
   if (scene) scene.preload([depts[Math.min(17, i + 1)].m, depts[Math.min(17, i + 2)].m]);
   dIdx.forEach((li, k) => li.classList.toggle('on', k === i));
-  dPanel.classList.remove('flip'); void dPanel.offsetWidth; dPanel.classList.add('flip');
+  dBar.forEach((el, k) => el.style.setProperty('--f', k < i ? 1 : 0));
+  dPanel.classList.remove('flip', 'back'); void dPanel.offsetWidth; dPanel.classList.add('flip'); dPanel.classList.toggle('back', back);
   fitAll(); measureBands();
 }
 
@@ -189,7 +191,7 @@ function tick() {
       for (let i = 0; i < n; i++) w[i].style.opacity = (0.16 + 0.84 * clamp(q - i)).toFixed(3);
     }
     const cl = sec.classList;
-    if (cl.contains('ch-dept')) showDept(Math.min(17, Math.floor(clamp(p * 1.04 - .01) * 18)));
+    if (cl.contains('ch-dept')) showDept(dCur);
     if (cl.contains('pz')) {
       // the mass zoom: catalogue card -> full bleed, then the facts settle in
       const z = calm ? (p > .05 ? 1 : 0) : sm(map(p, .02, .42));
@@ -261,16 +263,17 @@ function fitAll() {
 /* ---------- pacing: each chapter has stop points; when you pause near one, the page settles onto it ---------- */
 const nudge = $('#nudge');
 let beats = [];
+let deptBeat = -1;
 function buildBeats() {
   beats = [];
   for (const sec of secs) {
     const b = sec.dataset.beats; if (b == null) continue;
     const span = Math.max(0, sec.offsetHeight - innerHeight), top = sec.offsetTop;
     let ps;
-    if (b === 'dept') ps = Array.from({ length: 18 }, (_, i) => ((i + .5) / 18 + .01) / 1.04);
-    else if (b === 'del') ps = Array.from({ length: 6 }, (_, i) => .03 + (i + .86) / 6 * .92);
+    if (b === 'del') ps = Array.from({ length: 6 }, (_, i) => .03 + (i + .86) / 6 * .92);
     else ps = b.split(',').map(Number);
     for (const p of ps) beats.push(Math.round(top + p * span));
+    if (sec.classList.contains('ch-dept')) deptBeat = Math.round(top + ps[0] * span);
   }
   beats.sort((a, b) => a - b);
 }
@@ -283,6 +286,7 @@ const nearest = y => { let b = 0; for (let i = 1; i < beats.length; i++) if (Mat
 const ease = t => -(Math.cos(Math.PI * t) - 1) / 2;
 function glide(to) {
   const y0 = scrollY, y1 = beats[to], dist = Math.abs(y1 - y0);
+  if (beats[to] === deptBeat && to > cur) setDept(0);
   cur = to; nudge.classList.remove('on'); story = 0;
   if (dist < 2) { restAt = performance.now(); return; }
   if (calm) { scrollTo(0, y1); restAt = performance.now(); return; }
@@ -333,6 +337,7 @@ addEventListener('touchmove', ev => {
 }, { passive: false });
 addEventListener('touchend', ev => {
   const t = ev.changedTouches[0], dy = ty - t.clientY, dx = tx - t.clientX;
+  if (atDept() && Math.abs(dx) > 30 && Math.abs(dx) > Math.abs(dy)) { setDept(dCur + Math.sign(dx)); return; }
   if (!tMoved || Math.abs(dy) < 24 || Math.abs(dy) < Math.abs(dx)) return;
   ask(Math.sign(dy));
 }, { passive: true });
@@ -340,6 +345,7 @@ addEventListener('keydown', ev => {
   if (ev.target.closest && ev.target.closest('input,textarea,select,[contenteditable]')) return;
   const k = ev.key, d = (k === 'ArrowDown' || k === 'PageDown' || (k === ' ' && !ev.shiftKey)) ? 1
     : (k === 'ArrowUp' || k === 'PageUp' || (k === ' ' && ev.shiftKey)) ? -1 : 0;
+  if ((k === 'ArrowRight' || k === 'ArrowLeft') && atDept()) { ev.preventDefault(); setDept(dCur + (k === 'ArrowRight' ? 1 : -1)); return; }
   if (k === 'Home' || k === 'End') { ev.preventDefault(); glide(k === 'Home' ? 0 : beats.length - 1); return; }
   if (!d || free(d)) return;
   ev.preventDefault(); if (!ev.repeat) ask(d);
@@ -347,7 +353,12 @@ addEventListener('keydown', ev => {
 // anything that moves the page without a gesture (scrollbar drag, find-in-page, a link) settles on the nearest stop
 let movedAt = 0, lastSY = scrollY;
 // story timer: after STORY ms at a stop the profile moves on by itself; press and hold anywhere to pause it
-const STORY = 3500, edge = $('#edge');
+const STORY = 3500, DSTEP = 2200, edge = $('#edge');
+// the departments play as a reel: a page every DSTEP ms; swipe sideways, tap the bar or use the arrows to flip by hand
+function setDept(i) { dCur = Math.max(0, Math.min(17, i)); story = 0; if (lastD >= 0) showDept(dCur); }
+const atDept = () => cur >= 0 && beats[cur] === deptBeat && !gliding;
+dBar.forEach((el, k) => el.addEventListener('click', () => setDept(k)));
+dIdx.forEach((el, k) => el.addEventListener('click', () => setDept(k)));
 let story = 0, held = false, lastPace = performance.now();
 addEventListener('pointerdown', () => { held = true; }, true);
 addEventListener('pointerup', () => { held = false; }, true);
@@ -355,13 +366,19 @@ addEventListener('pointercancel', () => { held = false; }, true);
 addEventListener('blur', () => { held = false; });
 function pace(now) {
   const dt = Math.min(100, now - lastPace); lastPace = now;
+  if (queued && !busy()) { const q = queued; queued = 0; go(q); }   // a scroll made during the hold after a stop
   const live = cur >= 0 && cur < beats.length - 1 && !gliding && !queued && !free(1) && !document.hidden && now - restAt > HOLD;
   if (live && !held) story += dt;
   if (edge) {
     edge.style.setProperty('--t', live ? Math.min(1, story / STORY).toFixed(4) : 0);
     edge.classList.toggle('held', held && live); edge.classList.toggle('gone', !live);
   }
-  if (live && story >= STORY) { story = 0; go(1); }
+  const atD = live && beats[cur] === deptBeat;
+  if (atD) {
+    const f = Math.min(1, story / DSTEP); if (dBar[dCur]) dBar[dCur].style.setProperty('--f', f.toFixed(3));
+    if (edge) edge.style.setProperty('--t', ((dCur + f) / 18).toFixed(4));
+    if (story >= DSTEP) { story = 0; if (dCur < 17) setDept(dCur + 1); else go(1); }
+  } else if (live && story >= STORY) { story = 0; go(1); }
   if (scrollY !== lastSY) { lastSY = scrollY; if (!gliding) { movedAt = now; cur = -1; nudge.classList.remove('on'); } }
   if (gliding || !beats.length) return;
   if (cur < 0 && now - movedAt > 260 && !free(1)) glide(nearest(scrollY));

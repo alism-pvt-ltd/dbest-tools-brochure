@@ -216,11 +216,12 @@ page = f"""<!doctype html>
   </div>
 </section>
 
-<section class="ch ch-dept" data-n="02" data-t="Every department" data-scene="dept" style="--len:{18*40+40}vh" data-beats="dept" aria-labelledby="c2-h">
+<section class="ch ch-dept" data-n="02" data-t="Every department" data-scene="dept" style="--len:130vh" data-beats=".5" aria-labelledby="c2-h">
   <div class="stick">
     <div class="pane pane-l" data-fit="self">
       <p class="cn" data-in="0"><span>02</span>Every department</p>
       <h2 id="c2-h" class="d-head" data-in="0">Eighteen departments. <span class="mute">One procurer.</span></h2>
+      <div class="d-bar" aria-hidden="true">{"".join("<i></i>" for _ in range(18))}</div>
       <div class="dept" aria-live="polite">
         <p class="d-n"><span id="d-n">01</span><span class="d-of">/ 18</span></p>
         <h3 id="d-t">Engineering &amp; Facility Management</h3>
