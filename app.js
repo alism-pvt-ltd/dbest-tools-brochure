@@ -368,7 +368,7 @@ addEventListener('pointerup', () => { held = false; }, true);
 addEventListener('pointercancel', () => { held = false; }, true);
 addEventListener('blur', () => { held = false; });
 function pace(now) {
-  const dt = Math.min(100, now - lastPace); lastPace = now;
+  const dt = Math.min(250, now - lastPace); lastPace = now;
   if (queued && !busy()) { const q = queued; queued = 0; go(q); }   // a scroll made during the hold after a stop
   const live = cur >= 0 && cur < beats.length - 1 && !gliding && !queued && !free(1) && !document.hidden && now - restAt > HOLD;
   const lim = heroBeats.has(beats[cur]) ? 5500 : STORY;
