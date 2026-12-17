@@ -1,91 +1,120 @@
-"""Builds index.html: the DBEST Tools + LOTO Safety Company profile.   python build/build.py
+"""Builds index.html: the DBEST Tools company profile (v3).   python build/build.py
 
-BRIEF (v2, 17 Dec 2026, after Ali's notes: "a company profile, not a website"; "no clicks, scroll is the navigation";
-       "interactable 3D"; "a journey to end-to-end understanding"; "award-level, never AI slop")
-  FORM     a printed company profile brought to life: cover, eight chapters, folios, a back cover.
-           The scroll turns the pages. Nothing to click to move; links exist only to call or write.
-  READER   a hotel pre-opening, engineering or HSE lead, sent this link on WhatsApp.
-  PERSONA  the site engineer who signs your handover: calm, exact, numbered. "We" voice. No adjective we can't prove.
-  PURPOSE  everything a hotel runs on, supplied, checked and locked in safely.
-  HERO     one object carries the story, the way award sites build around a single protagonist
-           (Lando Norris's helmet, Lusion's Oryzo coaster): a red LOTO safety padlock wearing the DBEST label and the
-           real LOTO tag. It turns with your cursor, opens as the profile opens, becomes the DBEST diamond for the
-           group chapter, gives way to an 18-floor hotel tower, and clicks shut at handover.
-  PACE     each chapter is pinned and scrubbed by scroll, ~2 to 5 screens each: slow enough to register, never stalled.
-  COLOUR   warm catalogue paper, ink, DBEST red #ee3133, LOTO yellow #fde404 only where LOTO speaks.
-  TYPE     Archivo variable; extra-wide for numbers and chapter marks, echoing the DBEST wordmark.
+BRIEF v3 (17 Dec 2026, after Ali's notes on v2)
+  WHO      DBEST Tools leads. An industrial supply house and master procurer: a one-stop shop for hardware, tools and
+           specialised products under one roof. LOTO Safety Company appears once, as the parent company.
+  MEAT     the projects. Fourteen flagship properties each get a full-screen zoom: photograph, name, the brand or
+           developer mark, and what DBEST supplied there. Then the full wall of 43.
+  3D       real photoscanned models (Poly Haven, CC0), not primitives. The kit of eight hand tools floats, then lands
+           in a knolled flat-lay ("one roof"). Each hotel department gets its own real object. No padlock, no tower.
+  LOGOS    real brand marks, redrawn in DBEST ink at one optical size, never re-lettered.
+  FORM     a printed profile brought to life: cover, chapters, folio, back cover. Scroll turns the pages.
+  REFS     Awwwards product winners (one protagonist, scroll as timeline); iyO / Elecctro (objects rotate into
+           focus as you scroll); Mira / ERA Residence project pages (image-first project zoom); knolling flat-lays.
 """
 import html, json, re, unicodedata, pathlib, hashlib
-from content import NAMES, REGIONS, REGION_OF, DEPTS, BRANDS, STEPS, LOTO_RANGE, LOTO_ELECTRICAL, LOTO_MARKS, LOTO_CLIENTS
+from content import NAMES, REGIONS, REGION_OF, DEPTS, BRANDS, STEPS, LOTO_RANGE, LOTO_CLIENTS
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 RAW = json.loads((ROOT / "build/projects_raw.json").read_text(encoding="utf-8"))
 e = html.escape
 V = hashlib.md5(b"".join((ROOT / f).read_bytes() for f in ("style.css", "app.js", "scene.js"))).hexdigest()[:8]
 
-def slug(s):
-    s = unicodedata.normalize("NFKD", s).encode("ascii", "ignore").decode()
-    return re.sub(r"[^a-z0-9]+", "-", s.lower()).strip("-")
+def fix(s):
+    try: return s.encode("cp1252").decode("utf-8")
+    except Exception: return s.replace("â€™", "’")
 
 projects = []
 for r in RAW:
     name, loc = NAMES[r["page"]]
     scope = [re.sub(r"^Site scope\s*\W\s*", "", s).strip() for s in r["scope"]]
-    img = None
-    if r.get("img"):
-        img = {"base": "img/" + r["slug"], "w": r["img"]["w"], "h": r["img"]["h"], "sizes": r["img"]["sizes"]}
-    projects.append({"page": r["page"], "name": name, "loc": loc, "region": REGION_OF[r["region"]],
-                     "type": r["type"], "scope": scope, "img": img})
+    projects.append({"page": r["page"], "slug": r["slug"], "name": name, "loc": loc, "region": REGION_OF[r["region"]],
+                     "type": r["type"], "scope": scope, "bg": fix(r.get("bg", "")), "img": r.get("img")})
 by_page = {p["page"]: p for p in projects}
 
-DBEST_SVG = (ROOT / "brand/dbest.svg").read_text()
-LOTO_SVG = (ROOT / "brand/loto.svg").read_text()
-def inline(svg, cls, label):
-    src = "brand/dbest.svg" if svg is DBEST_SVG else "brand/loto.svg"
-    return f'<img class="{cls}" src="{src}" alt="{label}" width="200" height="60">'
+# flagship projects: page, mark, role of the mark
+FEATURED = [(17, "marriott", "Brand"), (20, "modon", "Developer"), (22, "nakheel", "Developer"), (24, "kempinski", "Brand"),
+            (25, "intercontinental", "Brand"), (26, "hyde", "Brand"), (37, "mantis", "Brand"), (38, "rove", "Brand"),
+            (39, "sofitel", "Brand"), (45, "ritzcarlton", "Brand"), (46, "redsea", "Developer"), (48, "laprairie", "Brand"),
+            (58, "kempinski", "Brand"), (59, "waldorf", "Brand")]
 
-def img_tag(img, sizes, alt, eager=False):
-    if not img:
-        return ""
-    ss = ", ".join(f'{img["base"]}-{w}.webp {min(w, img["w"])}w' for w in img["sizes"])
-    h = round(img["h"] * min(480, img["w"]) / img["w"])
-    return (f'<img src="{img["base"]}-480.webp" srcset="{ss}" sizes="{sizes}" width="480" height="{h}" '
-            f'alt="{e(alt)}" decoding="async" loading="{"eager" if eager else "lazy"}">')
+BRAND_KEY = {"TASKI": "taski", "Diversey": "diversey", "Vileda Professional": "vileda", "Kärcher": "karcher", "Scotsman": "scotsman",
+             "Bosch": "bosch", "Makita": "makita", "DeWalt": "dewalt", "Stanley": "stanley", "Beta": "beta", "Clarke": "clarke",
+             "Gazelle": "gazelle", "Groz": "groz", "King Tony": "kingtony", "Norbar": "norbar", "Fluke": "fluke", "Mitutoyo": "mitutoyo",
+             "Extech": "extech", "UNI-T": "unit", "3M": "3m", "Vaultex": "vaultex", "ABB": "abb", "Dahua": "dahua", "Cassida": "cassida",
+             "Prestar": "prestar", "Genie": "genie", "WD-40": "wd40", "Loctite": "loctite", "Michelin": "michelin", "ESAB": "esab",
+             "Victor": "victor", "Uniweld": "uniweld"}
 
-# ---------- chapter 03: floors ----------
-floors_json = [{"n": f"{i+1:02d}", "t": t, "s": s, "items": it} for i, (t, s, it, _) in enumerate(DEPTS)]
-floor_index = "".join(f'<li data-f="{i}"><span>{i+1:02d}</span>{e(s)}</li>' for i, (t, s, it, _) in enumerate(DEPTS))
+def mark(key, name, cls):
+    p = ROOT / f"logos/{key}.svg"
+    if p.exists():
+        m = re.search(r'viewBox="([\d.\s-]+)"', p.read_text(encoding="utf-8"))
+        ar = 3.0
+        if m:
+            _, _, w, h = map(float, m.group(1).split()); ar = w / h if h else 3
+        return f'<img class="{cls}" src="logos/{key}.svg" alt="{e(name)}" style="--ar:{ar:.3f}" loading="lazy" decoding="async">'
+    return f'<span class="{cls} mk-type">{e(name)}</span>'
 
-# ---------- chapter 05: projects strip ----------
-def strip():
-    out, last = [], None
-    labels = dict(REGIONS)
-    counts = {k: sum(1 for p in projects if p["region"] == k) for k in labels}
-    for p in projects:
-        if p["region"] != last:
-            last = p["region"]
-            out.append(f'<li class="cty"><span class="cty-n">{counts[last]:02d}</span><span class="cty-t">{e(labels[last])}</span></li>')
-        ph = img_tag(p["img"], "(max-width:700px) 72vw, 30vw", p["name"]) or \
-             f'<span class="noimg">{e(p["name"])}<small>No photograph in the catalogue</small></span>'
-        sc = "".join(f"<li>{e(s)}</li>" for s in p["scope"][:3])
-        out.append(f'<li class="pj"><figure><span class="pj-ph">{ph}</span><figcaption>'
-                   f'<span class="pj-t">{e(p["type"])}</span><b>{e(p["name"])}</b><span class="pj-l">{e(p["loc"])}</span>'
-                   f'<ul>{sc}</ul></figcaption></figure></li>')
+# DEPARTMENTS: one real object each
+DEPT_MODEL = ["Drill_01", "pot_enamel_01", "garden_sprinkler_01", "lifebuoy", "WetFloorSign_01", "vintage_electric_kettle",
+              "CoffeeCart_01", "vintage_suitcase", "wicker_basket_01", "wooden_bucket_01", "watering_can_metal_01", "hand_truck",
+              "korean_fire_extinguisher_01", "metal_trash_can", "caged_hanging_light", "Megaphone_01", "industrial_microscope", "bench_vice_01"]
+depts_json = [{"n": f"{i+1:02d}", "t": t, "s": s, "items": it, "m": DEPT_MODEL[i]} for i, (t, s, it, _) in enumerate(DEPTS)]
+dept_index = "".join(f'<li><span>{i+1:02d}</span>{e(s)}</li>' for i, (t, s, it, _) in enumerate(DEPTS))
+
+labels = dict(REGIONS)
+counts = {k: sum(1 for p in projects if p["region"] == k) for k in labels}
+
+def zoom(n, page, key, role):
+    p = by_page[page]
+    sc = "".join(f'<li style="--i:{i}">{e(s)}</li>' for i, s in enumerate(p["scope"]))
+    brand = p["name"].split(",")[0]
+    return f"""
+<section class="ch pz" data-n="03" data-t="The work · {n:02d} / {len(FEATURED)}" style="--len:200vh" aria-label="{e(p['name'])}">
+  <div class="stick">
+    <figure class="pz-ph"><img src="img/{p['slug']}-full.webp" alt="{e(p['name'])}, {e(p['loc'])}" width="{p['img']['w']}" height="{p['img']['h']}" loading="lazy" decoding="async"></figure>
+    <div class="pz-shade"></div>
+    <p class="pz-card">{e(p['name'])}<span>{e(p['loc'])}</span></p>
+    <div class="pz-meta">
+      <p class="pz-k"><b>{n:02d}</b> / {len(FEATURED)} &nbsp;·&nbsp; {e(p['type'])} &nbsp;·&nbsp; {e(labels[p['region']])}</p>
+      <h3 class="pz-n">{e(p['name'])}</h3>
+      <p class="pz-l">{e(p['loc'])}</p>
+    </div>
+    <div class="pz-side">
+      <div class="pz-mark"><span class="pz-role">{role}</span>{mark(key, brand, "pz-logo")}</div>
+      <p class="pz-h">What DBEST supplied</p>
+      <ul class="pz-sc">{sc}</ul>
+      <p class="pz-bg">{e(p['bg'])}</p>
+    </div>
+  </div>
+</section>"""
+
+def wall():
+    out = []
+    for k, lab in REGIONS:
+        items = [p for p in projects if p["region"] == k]
+        cells = "".join(
+            (f'<li><img src="img/{p["slug"]}-480.webp" alt="" loading="lazy" decoding="async">' if p["img"] else '<li class="w-no">')
+            + f'<span><b>{e(p["name"])}</b>{e(p["loc"])}</span></li>' for p in items)
+        out.append(f'<div class="w-reg"><p class="w-h"><b>{len(items):02d}</b>{e(lab)}</p><ul>{cells}</ul></div>')
     return "".join(out)
 
-def row(names, cls=""):
-    one = "".join(f"<span>{e(n)}</span><i aria-hidden=\"true\">◆</i>" for n in names)
-    return f'<div class="mq {cls}"><div class="mq-in">{one}{one}</div></div>'
+def brands():
+    out = []
+    for g, names in BRANDS:
+        tiles = "".join(f'<li style="--i:{i}">{mark(BRAND_KEY[n], n, "bl")}<span class="bl-n">{e(n)}</span></li>' for i, n in enumerate(names))
+        out.append(f'<div class="bg-g"><p class="bg-h">{e(g)}</p><ul>{tiles}</ul></div>')
+    return "".join(out)
 
-all_brands = [b for _, names in BRANDS for b in names]
-steps_html = "".join(f'<li data-s="{i}"><span class="st-n">{i+1:02d}</span><span class="st-b"><b>{e(t)}</b><span>{e(d)}</span></span></li>'
+steps_html = "".join(f'<li><span class="st-n">{i+1:02d}</span><span class="st-b"><b>{e(t)}</b><span>{e(d)}</span></span></li>'
                      for i, (t, d) in enumerate(STEPS))
 
-CHAPTERS = ["Cover", "Who we are", "One group", "Every department", "The lockout range", "Where we've worked",
-            "Who trusts us", "How we deliver", "Back cover"]
+def logo(src, cls, alt):
+    return f'<img class="{cls}" src="{src}" alt="{alt}" width="200" height="60">'
 
-TITLE = "DBEST Tools + LOTO Safety Company · Company Profile 2026"
-DESC = "Everything a hotel runs on, supplied, checked and locked in. Tools, operating equipment and lockout/tagout safety for 45 projects across the Middle East & Africa."
+TITLE = "DBEST Tools · Company Profile 2026"
+DESC = "Every tool, every department, one roof. DBEST Tools is a Dubai industrial supply house and master procurer for hotels across the Middle East & Africa."
+total = len(projects) + 2
 
 page = f"""<!doctype html>
 <html lang="en">
@@ -97,12 +126,14 @@ page = f"""<!doctype html>
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#f3f1ec">
 <meta property="og:type" content="website">
-<meta property="og:title" content="DBEST Tools + LOTO Safety Company · Company Profile 2026">
+<meta property="og:title" content="{e(TITLE)}">
 <meta property="og:description" content="{e(DESC)}">
 <meta property="og:image" content="https://alism-pvt-ltd.github.io/dbest-tools-brochure/og.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="modulepreload" href="vendor/three.module.min.js">
+<link rel="preload" href="models/Drill_01.glb" as="fetch" crossorigin>
 <link rel="stylesheet" href="style.css?v={V}">
 <script type="importmap">{{"imports":{{"three":"./vendor/three.module.min.js"}}}}</script>
 <script>document.documentElement.classList.add('js')</script>
@@ -111,172 +142,145 @@ page = f"""<!doctype html>
 <canvas id="gl" aria-hidden="true"></canvas>
 
 <header class="folio" aria-label="Profile">
-  <span class="folio-l">{inline(DBEST_SVG, "lg-dbest", "DBEST Tools")}{inline(LOTO_SVG, "lg-loto", "LOTO Safety Company")}</span>
+  <span class="folio-l">{logo("brand/dbest.svg", "lg-dbest", "DBEST Tools")}</span>
   <span class="folio-r" aria-hidden="true"><span id="fo-n">00</span><span class="fo-sep">/</span><span id="fo-t">Cover</span></span>
   <span class="folio-bar" aria-hidden="true"><span id="fo-bar"></span></span>
 </header>
 
 <main id="main">
 
-<!-- 00 COVER -->
-<section class="ch ch-cover" data-ch="0" style="--len:190vh" aria-labelledby="cv-h">
+<section class="ch ch-cover" data-n="00" data-t="Cover" data-scene="cover" style="--len:170vh" aria-labelledby="cv-h">
   <div class="stick">
     <div class="cv">
-      <p class="cv-k" data-in="0">Company Profile <b>2026</b> <span class="mute">· Hospitality Group · Middle East &amp; Africa</span></p>
-      <h1 id="cv-h" class="cv-h" data-in="0"><span>Everything</span> <span>a hotel</span> <span><em>runs on.</em></span></h1>
-      <p class="cv-s" data-in="0">Tools, operating equipment and lockout/tagout safety. <span class="mute">Supplied, checked and handed over on site by DBEST Tools and LOTO Safety Company.</span></p>
+      <p class="cv-k" data-in="0"><b>DBEST Tools</b> <span class="mute">· Company Profile 2026 · Hospitality Group</span></p>
+      <h1 id="cv-h" class="cv-h" data-in="0"><span>Every tool.</span> <span>Every department.</span> <span><em>One roof.</em></span></h1>
+      <p class="cv-s" data-in="0">An industrial supply house and master procurer in Dubai. <span class="mute">Hand and power tools, hardware and the specialised products every hotel department runs on, sourced, checked and handed over on site.</span></p>
     </div>
-    <p class="cue" data-out=".25"><span class="cue-l"></span>Scroll to open the profile <span class="mute hide-touch">· drag the lock to turn it</span><span class="mute show-touch">· swipe the lock sideways</span></p>
+    <p class="cue" data-out=".2"><span class="cue-l"></span>Scroll to open the profile <span class="mute hide-touch">· drag to turn the tools</span><span class="mute show-touch">· swipe to turn the tools</span></p>
   </div>
 </section>
 
-<!-- 01 WHO WE ARE -->
-<section class="ch" data-ch="1" style="--len:260vh" aria-labelledby="c1-h">
+<section class="ch" data-n="01" data-t="One roof" data-scene="knoll" style="--len:260vh" aria-labelledby="c1-h">
   <div class="stick">
     <div class="pane pane-r">
-      <p class="cn" data-in="0"><span>01</span>Who we are</p>
-      <h2 id="c1-h" class="scrub" data-scrub="0,.55">We are a Dubai supply house. Hotels, resorts and destinations bring us their department lists. We source every item, check it, pack it by project and present it on site, until the client signs it off.</h2>
+      <p class="cn" data-in="0"><span>01</span>One roof</p>
+      <h2 id="c1-h" class="scrub" data-scrub="0,.5">A hotel sends us one list. Behind it are 18 departments and hundreds of specialised products. We source all of it, check every item and hand it over as one order.</h2>
       <dl class="stats">
-        <div data-in=".55"><dt>2021</dt><dd>founded in Dubai</dd></div>
-        <div data-in=".62"><dt>65+</dt><dd>years of combined experience in mechanical, electrical &amp; safety products</dd></div>
-        <div data-in=".69"><dt>700+</dt><dd>local &amp; overseas manufacturers in our sourcing database</dd></div>
-        <div data-in=".76"><dt>45</dt><dd>project references in 5 countries</dd></div>
+        <div data-in=".5"><dt>700+</dt><dd>manufacturers in our sourcing database</dd></div>
+        <div data-in=".56"><dt>18</dt><dd>hotel departments supplied</dd></div>
+        <div data-in=".62"><dt>45</dt><dd>project references in 5 countries</dd></div>
+        <div data-in=".68"><dt>2021</dt><dd>founded in Dubai, warehouse in Nad Al Hamar</dd></div>
       </dl>
-      <p class="src" data-in=".8">Sources: DBEST Tools on LinkedIn; DBEST &amp; LOTO hospitality catalogue, Dec 2026.</p>
+      <p class="pillars" data-in=".74"><b>One supplier</b><b>One order</b><b>One handover</b></p>
     </div>
   </div>
 </section>
 
-<!-- 02 ONE GROUP -->
-<section class="ch" data-ch="2" style="--len:300vh" aria-labelledby="c2-h">
+<section class="ch ch-dept" data-n="02" data-t="Every department" data-scene="dept" style="--len:{18*45+60}vh" aria-labelledby="c2-h">
   <div class="stick">
     <div class="pane pane-l">
-      <p class="cn" data-in="0"><span>02</span>One group, two companies</p>
-      <div class="co-wrap">
-      <div class="co" data-in="0" data-out=".5">
-        {inline(DBEST_SVG, "co-logo", "DBEST Tools")}
-        <h2 id="c2-h">The supply house.</h2>
-        <p>Hand and power tools, workshop and measuring equipment, lifting and access, and the operating equipment of every hotel department. Stocked and sourced from our warehouse in Nad Al Hamar, Dubai.</p>
-        <p class="pillars"><b>Price</b><b>Quality</b><b>Service</b><span class="mute">the three pillars we were built on</span></p>
-      </div>
-      <div class="co co-loto" data-in=".5">
-        {inline(LOTO_SVG, "co-logo co-logo-loto", "LOTO Safety Company")}
-        <h2>The lockout specialist.</h2>
-        <p>Lockout/tagout hardware and electrical safety, with comprehensive stock in Dubai, free on-site LOTO assessments within the UAE, and a trading unit in Riyadh.</p>
-        <p class="marks">{"".join(f"<b>{e(m)}</b>" for m in LOTO_MARKS)}<span class="mute">registered trademarks of LOTO Safety Requisites Trading LLC</span></p>
-      </div>
+      <p class="cn" data-in="0"><span>02</span>Every department</p>
+      <h2 id="c2-h" class="d-head" data-in="0">Eighteen departments. <span class="mute">One procurer.</span></h2>
+      <div class="dept" aria-live="polite">
+        <p class="d-n"><span id="d-n">01</span><span class="d-of">/ 18</span></p>
+        <h3 id="d-t">Engineering &amp; Facility Management</h3>
+        <ul id="d-i"></ul>
       </div>
     </div>
+    <ol class="d-idx" aria-hidden="true">{dept_index}</ol>
+    <p class="d-credit src">Real photoscanned objects: Poly Haven, CC0.</p>
   </div>
 </section>
 
-<!-- 03 EVERY DEPARTMENT -->
-<section class="ch ch-floors" data-ch="3" style="--len:{18*30+80}vh" aria-labelledby="c3-h">
+<section class="ch ch-work" data-n="03" data-t="The work" data-scene="none" style="--len:200vh" aria-labelledby="c3-h">
   <div class="stick">
-    <div class="pane pane-l">
-      <p class="cn" data-in="0"><span>03</span>Every department</p>
-      <h2 id="c3-h" class="fl-head" data-in="0">18 departments. <span class="mute">One supplier for all of them.</span></h2>
-      <div class="floor" aria-live="polite">
-        <p class="fl-n"><span id="fl-n">01</span><span class="fl-of">/ 18</span></p>
-        <h3 id="fl-t">Engineering &amp; Facility Management</h3>
-        <ul id="fl-i"></ul>
-      </div>
+    <div class="work">
+      <p class="cn" data-in="0"><span>03</span>The work</p>
+      <h2 id="c3-h" class="work-h" data-in="0"><b class="ct" data-to="{total}">0</b> hotels, resorts <br>and destinations.</h2>
+      <p class="work-s" data-in=".25">From a velodrome in Abu Dhabi to a private island in the Seychelles. <span class="mute">Fourteen of them, up close.</span></p>
+      <ul class="regs" data-in=".35">{"".join(f'<li><b>{counts[k]:02d}</b>{e(l)}</li>' for k, l in REGIONS)}</ul>
     </div>
-    <ol class="fl-idx" aria-hidden="true">{floor_index}</ol>
   </div>
 </section>
+{"".join(zoom(i + 1, *f) for i, f in enumerate(FEATURED))}
 
-<!-- 04 LOTO RANGE -->
-<section class="ch" data-ch="4" style="--len:240vh" aria-labelledby="c4-h">
+<section class="ch ch-wall" data-n="03" data-t="The full list" data-scene="none" style="--len:260vh" aria-labelledby="c4-h">
   <div class="stick">
-    <div class="pane pane-r">
-      <p class="cn" data-in="0"><span>04</span>The lockout range</p>
-      <h2 id="c4-h" class="scrub" data-scrub="0,.3">Before anyone services a machine, its energy is isolated and locked. That is our second business.</h2>
-      <div class="range">
-        <ul class="rg" data-in=".3">{"".join(f'<li style="--i:{i}">{e(x)}</li>' for i, x in enumerate(LOTO_RANGE))}</ul>
-        <div class="rg2" data-in=".55"><p class="rg-k">Electrical safety</p><ul>{"".join(f'<li>{e(x)}</li>' for x in LOTO_ELECTRICAL)}</ul></div>
-      </div>
-      <p class="src" data-in=".6">Range as listed on lotosafetyproducts.com, read 17 Dec 2026.</p>
+    <div class="wall-h">
+      <h2 id="c4-h" data-in=".35">And the full list. <span class="mute">{len(projects)} projects in the catalogue, by region.</span></h2>
     </div>
+    <div class="wall">{wall()}</div>
   </div>
 </section>
 
-<!-- 05 WHERE -->
-<section class="ch ch-strip" data-ch="5" aria-labelledby="c5-h">
+<section class="ch ch-brands" data-n="04" data-t="The brands" data-scene="none" style="--len:220vh" aria-labelledby="c5-h">
   <div class="stick">
-    <div class="strip-head">
-      <p class="cn"><span>05</span>Where we've worked</p>
-      <h2 id="c5-h">43 projects. <span class="mute">From a velodrome in Abu Dhabi to an island in the Seychelles.</span></h2>
+    <div class="br-head">
+      <p class="cn" data-in="0"><span>04</span>The brands</p>
+      <h2 id="c5-h" data-in="0">The brands your engineers already trust. <span class="mute">All through one order.</span></h2>
     </div>
-    <ul class="track" id="track">{strip()}</ul>
-    <p class="strip-foot src">Also referenced: Khalidiya Palace Hotel, Abu Dhabi, and Waldorf Astoria, Ras Al Khaimah. Photographs as published in the catalogue.</p>
+    <div class="brands">{brands()}</div>
+    <p class="src br-src" data-in=".2">Marks redrawn in one ink for this profile; they belong to their owners.</p>
   </div>
 </section>
 
-<!-- 06 WHO TRUSTS US -->
-<section class="ch ch-trust" data-ch="6" style="--len:220vh" aria-labelledby="c6-h">
+<section class="ch ch-parent" data-n="05" data-t="Our parent company" data-scene="none" style="--len:200vh" aria-labelledby="c6-h">
   <div class="stick">
-    <div class="trust-head">
-      <p class="cn" data-in="0"><span>06</span>Who trusts us</p>
-      <h2 id="c6-h" data-in="0">Industry locks out with us. <span class="mute">Hotels equip with the brands their engineers already use.</span></h2>
+    <div class="parent">
+      <p class="cn" data-in="0"><span>05</span>Our parent company</p>
+      {logo("brand/loto.svg", "pa-logo", "LOTO Safety Company")}
+      <h2 id="c6-h" data-in=".05">Backed by LOTO Safety Company. <span class="mute">The lockout/tagout specialist behind DBEST.</span></h2>
+      <p class="pa-p" data-in=".15">Lockout/tagout hardware and electrical safety, stocked in Dubai, with free on-site LOTO assessments in the UAE and a trading unit in Riyadh.</p>
+      <ul class="rg" data-in=".25">{"".join(f'<li style="--i:{i}">{e(x)}</li>' for i, x in enumerate(LOTO_RANGE))}</ul>
+      <p class="pa-c" data-in=".4"><span class="mute">Its customers include</span> {", ".join(e(c) for c in LOTO_CLIENTS[:14])} <span class="mute">and more.</span></p>
     </div>
-    <p class="mq-k" data-in=".05">Customers of LOTO Safety</p>
-    {row(LOTO_CLIENTS[:16], "mq-a")}
-    {row(LOTO_CLIENTS[16:], "mq-b")}
-    <p class="mq-k" data-in=".05">Brands DBEST supplies</p>
-    {row(all_brands, "mq-c")}
-    <p class="src trust-src" data-in=".1">Customer names from the LOTO Safety customer wall; brands from the DBEST catalogue.</p>
   </div>
 </section>
 
-<!-- 07 HOW WE DELIVER -->
-<section class="ch" data-ch="7" style="--len:320vh" aria-labelledby="c7-h">
+<section class="ch" data-n="06" data-t="How we deliver" data-scene="deliver" style="--len:300vh" aria-labelledby="c7-h">
   <div class="stick">
     <div class="pane pane-r">
-      <p class="cn" data-in="0"><span>07</span>How we deliver</p>
-      <h2 id="c7-h" data-in="0">Supplied. Checked. <em>Locked in.</em></h2>
+      <p class="cn" data-in="0"><span>06</span>How we deliver</p>
+      <h2 id="c7-h" data-in="0">Sourced. Checked. <em>Handed over.</em></h2>
       <p class="lead" data-in="0">Our role ends at your signature, not at dispatch.</p>
       <ol class="steps" id="steps">{steps_html}</ol>
-      <figure class="dl" data-in=".86"><img src="img/delivery-480.webp" srcset="img/delivery-480.webp 480w, img/delivery-960.webp 960w" sizes="(max-width:700px) 80vw, 340px" width="480" height="268" alt="A delivery truck being unloaded on site for client handover" loading="lazy" decoding="async"><figcaption>Each item is checked against the approved requirement for quantity, condition and conformity.</figcaption></figure>
     </div>
   </div>
 </section>
 
-<!-- 08 BACK COVER -->
-<section class="ch ch-back" data-ch="8" aria-labelledby="c8-h">
+<section class="ch ch-back" data-n="07" data-t="Back cover" data-scene="none" aria-labelledby="c8-h">
   <div class="back">
-    <p class="cn"><span>08</span>Back cover</p>
+    <p class="cn"><span>07</span>Back cover</p>
     <h2 id="c8-h">Send us your department list. <span class="mute">We'll take it from there, item by item.</span></h2>
     <div class="card">
       <p class="who"><b>Mr. Taheri Najmuddin</b><span class="mute">Group Director</span></p>
       <div class="card-g">
         <div class="cc">
-          {inline(DBEST_SVG, "cc-logo", "DBEST Tools")}
+          {logo("brand/dbest.svg", "cc-logo", "DBEST Tools")}
           <a href="tel:+971585522277"><span>Mobile</span>+971 58 552 2277</a>
           <a href="mailto:taher@dbesttools.com"><span>Email</span>taher@dbesttools.com</a>
           <a href="tel:+97142559388"><span>Office</span>+971 4 255 9388</a>
           <a href="mailto:info@dbesttools.com"><span>General</span>info@dbesttools.com</a>
         </div>
-        <div class="cc">
-          {inline(LOTO_SVG, "cc-logo cc-logo-loto", "LOTO Safety Company")}
+        <div class="cc cc-2">
+          <p class="cc-k mute">Parent company</p>
+          {logo("brand/loto.svg", "cc-logo cc-logo-loto", "LOTO Safety Company")}
           <a href="tel:+966507590738"><span>KSA mobile</span>+966 50 759 0738</a>
           <a href="mailto:taher@lotosafetyproducts.com"><span>Email</span>taher@lotosafetyproducts.com</a>
-          <a href="tel:+97144539779"><span>UAE office</span>+971 4 453 9779</a>
           <a href="https://wa.me/97144539779"><span>WhatsApp</span>LOTO Safety, UAE</a>
         </div>
       </div>
-      <p class="addr mute">Warehouse No. 07, Belresheed, Nad Al Hamar, P.O. Box 114738, Dubai, UAE · LOTO Safety Company, Al Sulay District, Riyadh</p>
+      <p class="addr mute">DBEST Tools · Warehouse No. 07, Belresheed, Nad Al Hamar, P.O. Box 114738, Dubai, UAE</p>
     </div>
     <footer class="credit">
-      <p><b>Concept by Paralax.</b> <span class="mute">An unofficial reimagining of the DBEST Tools &amp; LOTO Safety Company profile, not their official site. Facts from their December 2026 hospitality catalogue, dbesttools.com, lotosafetyproducts.com and LinkedIn. Names, marks and photographs belong to their owners.</span></p>
+      <p><b>Concept by Paralax.</b> <span class="mute">An unofficial reimagining of the DBEST Tools profile, not their official site. Facts from the December 2026 hospitality catalogue, dbesttools.com, lotosafetyproducts.com and LinkedIn. 3D objects: Poly Haven (CC0). Names, marks and photographs belong to their owners.</span></p>
       <p class="clock mute" id="clock"></p>
     </footer>
   </div>
 </section>
 </main>
 
-<script id="floors" type="application/json">{json.dumps(floors_json, ensure_ascii=False)}</script>
-<script id="chapters" type="application/json">{json.dumps(CHAPTERS)}</script>
+<script id="depts" type="application/json">{json.dumps(depts_json, ensure_ascii=False)}</script>
 <script src="vendor/lenis.min.js" defer></script>
 <script type="module" src="app.js?v={V}"></script>
 </body>

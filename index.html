@@ -3,18 +3,20 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>DBEST Tools + LOTO Safety Company · Company Profile 2026</title>
-<meta name="description" content="Everything a hotel runs on, supplied, checked and locked in. Tools, operating equipment and lockout/tagout safety for 45 projects across the Middle East &amp; Africa.">
+<title>DBEST Tools · Company Profile 2026</title>
+<meta name="description" content="Every tool, every department, one roof. DBEST Tools is a Dubai industrial supply house and master procurer for hotels across the Middle East &amp; Africa.">
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#f3f1ec">
 <meta property="og:type" content="website">
-<meta property="og:title" content="DBEST Tools + LOTO Safety Company · Company Profile 2026">
-<meta property="og:description" content="Everything a hotel runs on, supplied, checked and locked in. Tools, operating equipment and lockout/tagout safety for 45 projects across the Middle East &amp; Africa.">
+<meta property="og:title" content="DBEST Tools · Company Profile 2026">
+<meta property="og:description" content="Every tool, every department, one roof. DBEST Tools is a Dubai industrial supply house and master procurer for hotels across the Middle East &amp; Africa.">
 <meta property="og:image" content="https://alism-pvt-ltd.github.io/dbest-tools-brochure/og.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=96a4b553">
+<link rel="modulepreload" href="vendor/three.module.min.js">
+<link rel="preload" href="models/Drill_01.glb" as="fetch" crossorigin>
+<link rel="stylesheet" href="style.css?v=53c55979">
 <script type="importmap">{"imports":{"three":"./vendor/three.module.min.js"}}</script>
 <script>document.documentElement.classList.add('js')</script>
 </head>
@@ -22,141 +24,367 @@
 <canvas id="gl" aria-hidden="true"></canvas>
 
 <header class="folio" aria-label="Profile">
-  <span class="folio-l"><img class="lg-dbest" src="brand/dbest.svg" alt="DBEST Tools" width="200" height="60"><img class="lg-loto" src="brand/loto.svg" alt="LOTO Safety Company" width="200" height="60"></span>
+  <span class="folio-l"><img class="lg-dbest" src="brand/dbest.svg" alt="DBEST Tools" width="200" height="60"></span>
   <span class="folio-r" aria-hidden="true"><span id="fo-n">00</span><span class="fo-sep">/</span><span id="fo-t">Cover</span></span>
   <span class="folio-bar" aria-hidden="true"><span id="fo-bar"></span></span>
 </header>
 
 <main id="main">
 
-<!-- 00 COVER -->
-<section class="ch ch-cover" data-ch="0" style="--len:190vh" aria-labelledby="cv-h">
+<section class="ch ch-cover" data-n="00" data-t="Cover" data-scene="cover" style="--len:170vh" aria-labelledby="cv-h">
   <div class="stick">
     <div class="cv">
-      <p class="cv-k" data-in="0">Company Profile <b>2026</b> <span class="mute">· Hospitality Group · Middle East &amp; Africa</span></p>
-      <h1 id="cv-h" class="cv-h" data-in="0"><span>Everything</span> <span>a hotel</span> <span><em>runs on.</em></span></h1>
-      <p class="cv-s" data-in="0">Tools, operating equipment and lockout/tagout safety. <span class="mute">Supplied, checked and handed over on site by DBEST Tools and LOTO Safety Company.</span></p>
+      <p class="cv-k" data-in="0"><b>DBEST Tools</b> <span class="mute">· Company Profile 2026 · Hospitality Group</span></p>
+      <h1 id="cv-h" class="cv-h" data-in="0"><span>Every tool.</span> <span>Every department.</span> <span><em>One roof.</em></span></h1>
+      <p class="cv-s" data-in="0">An industrial supply house and master procurer in Dubai. <span class="mute">Hand and power tools, hardware and the specialised products every hotel department runs on, sourced, checked and handed over on site.</span></p>
     </div>
-    <p class="cue" data-out=".25"><span class="cue-l"></span>Scroll to open the profile <span class="mute hide-touch">· drag the lock to turn it</span><span class="mute show-touch">· swipe the lock sideways</span></p>
+    <p class="cue" data-out=".2"><span class="cue-l"></span>Scroll to open the profile <span class="mute hide-touch">· drag to turn the tools</span><span class="mute show-touch">· swipe to turn the tools</span></p>
   </div>
 </section>
 
-<!-- 01 WHO WE ARE -->
-<section class="ch" data-ch="1" style="--len:260vh" aria-labelledby="c1-h">
+<section class="ch" data-n="01" data-t="One roof" data-scene="knoll" style="--len:260vh" aria-labelledby="c1-h">
   <div class="stick">
     <div class="pane pane-r">
-      <p class="cn" data-in="0"><span>01</span>Who we are</p>
-      <h2 id="c1-h" class="scrub" data-scrub="0,.55">We are a Dubai supply house. Hotels, resorts and destinations bring us their department lists. We source every item, check it, pack it by project and present it on site, until the client signs it off.</h2>
+      <p class="cn" data-in="0"><span>01</span>One roof</p>
+      <h2 id="c1-h" class="scrub" data-scrub="0,.5">A hotel sends us one list. Behind it are 18 departments and hundreds of specialised products. We source all of it, check every item and hand it over as one order.</h2>
       <dl class="stats">
-        <div data-in=".55"><dt>2021</dt><dd>founded in Dubai</dd></div>
-        <div data-in=".62"><dt>65+</dt><dd>years of combined experience in mechanical, electrical &amp; safety products</dd></div>
-        <div data-in=".69"><dt>700+</dt><dd>local &amp; overseas manufacturers in our sourcing database</dd></div>
-        <div data-in=".76"><dt>45</dt><dd>project references in 5 countries</dd></div>
+        <div data-in=".5"><dt>700+</dt><dd>manufacturers in our sourcing database</dd></div>
+        <div data-in=".56"><dt>18</dt><dd>hotel departments supplied</dd></div>
+        <div data-in=".62"><dt>45</dt><dd>project references in 5 countries</dd></div>
+        <div data-in=".68"><dt>2021</dt><dd>founded in Dubai, warehouse in Nad Al Hamar</dd></div>
       </dl>
-      <p class="src" data-in=".8">Sources: DBEST Tools on LinkedIn; DBEST &amp; LOTO hospitality catalogue, Dec 2026.</p>
+      <p class="pillars" data-in=".74"><b>One supplier</b><b>One order</b><b>One handover</b></p>
     </div>
   </div>
 </section>
 
-<!-- 02 ONE GROUP -->
-<section class="ch" data-ch="2" style="--len:300vh" aria-labelledby="c2-h">
+<section class="ch ch-dept" data-n="02" data-t="Every department" data-scene="dept" style="--len:870vh" aria-labelledby="c2-h">
   <div class="stick">
     <div class="pane pane-l">
-      <p class="cn" data-in="0"><span>02</span>One group, two companies</p>
-      <div class="co-wrap">
-      <div class="co" data-in="0" data-out=".5">
-        <img class="co-logo" src="brand/dbest.svg" alt="DBEST Tools" width="200" height="60">
-        <h2 id="c2-h">The supply house.</h2>
-        <p>Hand and power tools, workshop and measuring equipment, lifting and access, and the operating equipment of every hotel department. Stocked and sourced from our warehouse in Nad Al Hamar, Dubai.</p>
-        <p class="pillars"><b>Price</b><b>Quality</b><b>Service</b><span class="mute">the three pillars we were built on</span></p>
-      </div>
-      <div class="co co-loto" data-in=".5">
-        <img class="co-logo co-logo-loto" src="brand/loto.svg" alt="LOTO Safety Company" width="200" height="60">
-        <h2>The lockout specialist.</h2>
-        <p>Lockout/tagout hardware and electrical safety, with comprehensive stock in Dubai, free on-site LOTO assessments within the UAE, and a trading unit in Riyadh.</p>
-        <p class="marks"><b>LOTO-LOK™</b><b>KAB-O-LOK™</b><b>TEAM-LOK™</b><b>LOK-FORCE™</b><span class="mute">registered trademarks of LOTO Safety Requisites Trading LLC</span></p>
-      </div>
+      <p class="cn" data-in="0"><span>02</span>Every department</p>
+      <h2 id="c2-h" class="d-head" data-in="0">Eighteen departments. <span class="mute">One procurer.</span></h2>
+      <div class="dept" aria-live="polite">
+        <p class="d-n"><span id="d-n">01</span><span class="d-of">/ 18</span></p>
+        <h3 id="d-t">Engineering &amp; Facility Management</h3>
+        <ul id="d-i"></ul>
       </div>
     </div>
+    <ol class="d-idx" aria-hidden="true"><li><span>01</span>Engineering</li><li><span>02</span>Kitchens</li><li><span>03</span>Golf &amp; turf</li><li><span>04</span>Pools &amp; beach</li><li><span>05</span>Housekeeping</li><li><span>06</span>Guestrooms</li><li><span>07</span>F&amp;B</li><li><span>08</span>Front office</li><li><span>09</span>Laundry</li><li><span>10</span>Spa &amp; fitness</li><li><span>11</span>Landscaping</li><li><span>12</span>Warehouse</li><li><span>13</span>Safety &amp; LOTO</li><li><span>14</span>Waste</li><li><span>15</span>Electrical &amp; IT</li><li><span>16</span>Retail &amp; events</li><li><span>17</span>Office &amp; lab</li><li><span>18</span>Fabrication</li></ol>
+    <p class="d-credit src">Real photoscanned objects: Poly Haven, CC0.</p>
   </div>
 </section>
 
-<!-- 03 EVERY DEPARTMENT -->
-<section class="ch ch-floors" data-ch="3" style="--len:620vh" aria-labelledby="c3-h">
+<section class="ch ch-work" data-n="03" data-t="The work" data-scene="none" style="--len:200vh" aria-labelledby="c3-h">
   <div class="stick">
-    <div class="pane pane-l">
-      <p class="cn" data-in="0"><span>03</span>Every department</p>
-      <h2 id="c3-h" class="fl-head" data-in="0">18 departments. <span class="mute">One supplier for all of them.</span></h2>
-      <div class="floor" aria-live="polite">
-        <p class="fl-n"><span id="fl-n">01</span><span class="fl-of">/ 18</span></p>
-        <h3 id="fl-t">Engineering &amp; Facility Management</h3>
-        <ul id="fl-i"></ul>
-      </div>
+    <div class="work">
+      <p class="cn" data-in="0"><span>03</span>The work</p>
+      <h2 id="c3-h" class="work-h" data-in="0"><b class="ct" data-to="45">0</b> hotels, resorts <br>and destinations.</h2>
+      <p class="work-s" data-in=".25">From a velodrome in Abu Dhabi to a private island in the Seychelles. <span class="mute">Fourteen of them, up close.</span></p>
+      <ul class="regs" data-in=".35"><li><b>24</b>UAE</li><li><b>13</b>Saudi Arabia</li><li><b>04</b>Qatar</li><li><b>02</b>Africa</li></ul>
     </div>
-    <ol class="fl-idx" aria-hidden="true"><li data-f="0"><span>01</span>Engineering</li><li data-f="1"><span>02</span>Kitchens</li><li data-f="2"><span>03</span>Golf &amp; turf</li><li data-f="3"><span>04</span>Pools &amp; beach</li><li data-f="4"><span>05</span>Housekeeping</li><li data-f="5"><span>06</span>Guestrooms</li><li data-f="6"><span>07</span>F&amp;B</li><li data-f="7"><span>08</span>Front office</li><li data-f="8"><span>09</span>Laundry</li><li data-f="9"><span>10</span>Spa &amp; fitness</li><li data-f="10"><span>11</span>Landscaping</li><li data-f="11"><span>12</span>Warehouse</li><li data-f="12"><span>13</span>Safety &amp; LOTO</li><li data-f="13"><span>14</span>Waste</li><li data-f="14"><span>15</span>Electrical &amp; IT</li><li data-f="15"><span>16</span>Retail &amp; events</li><li data-f="16"><span>17</span>Office &amp; lab</li><li data-f="17"><span>18</span>Fabrication</li></ol>
   </div>
 </section>
 
-<!-- 04 LOTO RANGE -->
-<section class="ch" data-ch="4" style="--len:240vh" aria-labelledby="c4-h">
+<section class="ch pz" data-n="03" data-t="The work · 01 / 14" style="--len:200vh" aria-label="Marriott Al Forsan">
+  <div class="stick">
+    <figure class="pz-ph"><img src="img/marriott-al-forsan-17-full.webp" alt="Marriott Al Forsan, Khalifa City, Abu Dhabi" width="1280" height="720" loading="lazy" decoding="async"></figure>
+    <div class="pz-shade"></div>
+    <p class="pz-card">Marriott Al Forsan<span>Khalifa City, Abu Dhabi</span></p>
+    <div class="pz-meta">
+      <p class="pz-k"><b>01</b> / 14 &nbsp;·&nbsp; Sports resort &nbsp;·&nbsp; UAE</p>
+      <h3 class="pz-n">Marriott Al Forsan</h3>
+      <p class="pz-l">Khalifa City, Abu Dhabi</p>
+    </div>
+    <div class="pz-side">
+      <div class="pz-mark"><span class="pz-role">Brand</span><img class="pz-logo" src="logos/marriott.svg" alt="Marriott Al Forsan" style="--ar:3.144" loading="lazy" decoding="async"></div>
+      <p class="pz-h">What DBEST supplied</p>
+      <ul class="pz-sc"><li style="--i:0">Hotel engineering equipment</li><li style="--i:1">Lifting and maintenance access</li><li style="--i:2">Safety, security and pool supplies</li></ul>
+      <p class="pz-bg">Our first hospitality project brought the hotel’s engineering and pool teams into one supply programme at Al Forsan International Sports Resort.</p>
+    </div>
+  </div>
+</section>
+<section class="ch pz" data-n="03" data-t="The work · 02 / 14" style="--len:200vh" aria-label="Modon Velodrome">
+  <div class="stick">
+    <figure class="pz-ph"><img src="img/modon-velodrome-20-full.webp" alt="Modon Velodrome, Hudayriyat Island, Abu Dhabi" width="1920" height="2013" loading="lazy" decoding="async"></figure>
+    <div class="pz-shade"></div>
+    <p class="pz-card">Modon Velodrome<span>Hudayriyat Island, Abu Dhabi</span></p>
+    <div class="pz-meta">
+      <p class="pz-k"><b>02</b> / 14 &nbsp;·&nbsp; Sports venue &nbsp;·&nbsp; UAE</p>
+      <h3 class="pz-n">Modon Velodrome</h3>
+      <p class="pz-l">Hudayriyat Island, Abu Dhabi</p>
+    </div>
+    <div class="pz-side">
+      <div class="pz-mark"><span class="pz-role">Developer</span><img class="pz-logo" src="logos/modon.svg" alt="Modon Velodrome" style="--ar:5.392" loading="lazy" decoding="async"></div>
+      <p class="pz-h">What DBEST supplied</p>
+      <ul class="pz-sc"><li style="--i:0">Maintenance hand tools</li><li style="--i:1">Workshop equipment</li></ul>
+      <p class="pz-bg">The cycling venue’s maintenance brief connects tools for work around the facility with equipment for the workshop.</p>
+    </div>
+  </div>
+</section>
+<section class="ch pz" data-n="03" data-t="The work · 03 / 14" style="--len:200vh" aria-label="The View at The Palm">
+  <div class="stick">
+    <figure class="pz-ph"><img src="img/the-view-at-the-palm-22-full.webp" alt="The View at The Palm, Palm Jumeirah, Dubai" width="1600" height="999" loading="lazy" decoding="async"></figure>
+    <div class="pz-shade"></div>
+    <p class="pz-card">The View at The Palm<span>Palm Jumeirah, Dubai</span></p>
+    <div class="pz-meta">
+      <p class="pz-k"><b>03</b> / 14 &nbsp;·&nbsp; Observation deck &nbsp;·&nbsp; UAE</p>
+      <h3 class="pz-n">The View at The Palm</h3>
+      <p class="pz-l">Palm Jumeirah, Dubai</p>
+    </div>
+    <div class="pz-side">
+      <div class="pz-mark"><span class="pz-role">Developer</span><img class="pz-logo" src="logos/nakheel.svg" alt="The View at The Palm" style="--ar:5.764" loading="lazy" decoding="async"></div>
+      <p class="pz-h">What DBEST supplied</p>
+      <ul class="pz-sc"><li style="--i:0">Engineering tools</li><li style="--i:1">Maintenance access equipment</li><li style="--i:2">Workplace protection</li></ul>
+      <p class="pz-bg">The observation attraction’s facilities team needs tools for technical maintenance and equipment to access service areas at the venue.</p>
+    </div>
+  </div>
+</section>
+<section class="ch pz" data-n="03" data-t="The work · 04 / 14" style="--len:200vh" aria-label="Kempinski Residences">
+  <div class="stick">
+    <figure class="pz-ph"><img src="img/kempinski-residences-24-full.webp" alt="Kempinski Residences, Business Bay, Dubai" width="1677" height="2560" loading="lazy" decoding="async"></figure>
+    <div class="pz-shade"></div>
+    <p class="pz-card">Kempinski Residences<span>Business Bay, Dubai</span></p>
+    <div class="pz-meta">
+      <p class="pz-k"><b>04</b> / 14 &nbsp;·&nbsp; Serviced residences &nbsp;·&nbsp; UAE</p>
+      <h3 class="pz-n">Kempinski Residences</h3>
+      <p class="pz-l">Business Bay, Dubai</p>
+    </div>
+    <div class="pz-side">
+      <div class="pz-mark"><span class="pz-role">Brand</span><img class="pz-logo" src="logos/kempinski.svg" alt="Kempinski Residences" style="--ar:2.539" loading="lazy" decoding="async"></div>
+      <p class="pz-h">What DBEST supplied</p>
+      <ul class="pz-sc"><li style="--i:0">Engineering and lifting equipment</li><li style="--i:1">Access, safety and security products</li><li style="--i:2">Pool operating supplies</li></ul>
+      <p class="pz-bg">The 65-storey development combines apartments and shared amenities. The supply brief covers both building services and the upkeep of communal leisure areas.</p>
+    </div>
+  </div>
+</section>
+<section class="ch pz" data-n="03" data-t="The work · 05 / 14" style="--len:200vh" aria-label="InterContinental Residences">
+  <div class="stick">
+    <figure class="pz-ph"><img src="img/intercontinental-25-full.webp" alt="InterContinental Residences, Business Bay, Dubai" width="1200" height="675" loading="lazy" decoding="async"></figure>
+    <div class="pz-shade"></div>
+    <p class="pz-card">InterContinental Residences<span>Business Bay, Dubai</span></p>
+    <div class="pz-meta">
+      <p class="pz-k"><b>05</b> / 14 &nbsp;·&nbsp; Serviced residences &nbsp;·&nbsp; UAE</p>
+      <h3 class="pz-n">InterContinental Residences</h3>
+      <p class="pz-l">Business Bay, Dubai</p>
+    </div>
+    <div class="pz-side">
+      <div class="pz-mark"><span class="pz-role">Brand</span><img class="pz-logo" src="logos/intercontinental.svg" alt="InterContinental Residences" style="--ar:3.229" loading="lazy" decoding="async"></div>
+      <p class="pz-h">What DBEST supplied</p>
+      <ul class="pz-sc"><li style="--i:0">Engineering and maintenance equipment</li><li style="--i:1">Lifting and access equipment</li><li style="--i:2">Safety products and pool supplies</li></ul>
+      <p class="pz-bg">Apartment upkeep and the maintenance of communal facilities form two parts of the technical brief for this API and IHG development.</p>
+    </div>
+  </div>
+</section>
+<section class="ch pz" data-n="03" data-t="The work · 06 / 14" style="--len:200vh" aria-label="Hyde Dubai">
+  <div class="stick">
+    <figure class="pz-ph"><img src="img/hyde-dubai-26-full.webp" alt="Hyde Dubai, Business Bay, Dubai" width="1800" height="1200" loading="lazy" decoding="async"></figure>
+    <div class="pz-shade"></div>
+    <p class="pz-card">Hyde Dubai<span>Business Bay, Dubai</span></p>
+    <div class="pz-meta">
+      <p class="pz-k"><b>06</b> / 14 &nbsp;·&nbsp; Lifestyle hotel &nbsp;·&nbsp; UAE</p>
+      <h3 class="pz-n">Hyde Dubai</h3>
+      <p class="pz-l">Business Bay, Dubai</p>
+    </div>
+    <div class="pz-side">
+      <div class="pz-mark"><span class="pz-role">Brand</span><img class="pz-logo" src="logos/hyde.svg" alt="Hyde Dubai" style="--ar:3.770" loading="lazy" decoding="async"></div>
+      <p class="pz-h">What DBEST supplied</p>
+      <ul class="pz-sc"><li style="--i:0">Engineering tools</li><li style="--i:1">Lifting and access equipment</li><li style="--i:2">Security, safety and pool supplies</li></ul>
+      <p class="pz-bg">The hotel combines accommodation, restaurants and social spaces. Technical teams need equipment to move materials through service areas and maintain guest facilities.</p>
+    </div>
+  </div>
+</section>
+<section class="ch pz" data-n="03" data-t="The work · 07 / 14" style="--len:200vh" aria-label="Saij Mountain Lodge by Mantis">
+  <div class="stick">
+    <figure class="pz-ph"><img src="img/saij-mountain-lodge-by-37-full.webp" alt="Saij Mountain Lodge by Mantis, Jebel Jais, Ras Al Khaimah" width="2000" height="1125" loading="lazy" decoding="async"></figure>
+    <div class="pz-shade"></div>
+    <p class="pz-card">Saij Mountain Lodge by Mantis<span>Jebel Jais, Ras Al Khaimah</span></p>
+    <div class="pz-meta">
+      <p class="pz-k"><b>07</b> / 14 &nbsp;·&nbsp; Mountain lodge &nbsp;·&nbsp; UAE</p>
+      <h3 class="pz-n">Saij Mountain Lodge by Mantis</h3>
+      <p class="pz-l">Jebel Jais, Ras Al Khaimah</p>
+    </div>
+    <div class="pz-side">
+      <div class="pz-mark"><span class="pz-role">Brand</span><img class="pz-logo" src="logos/mantis.svg" alt="Saij Mountain Lodge by Mantis" style="--ar:1.481" loading="lazy" decoding="async"></div>
+      <p class="pz-h">What DBEST supplied</p>
+      <ul class="pz-sc"><li style="--i:0">Engineering tools and equipment</li><li style="--i:1">Material handling and access</li><li style="--i:2">Safety and hospitality operating supplies</li></ul>
+      <p class="pz-bg">The mountain setting brings material handling and access into the same plan as engineering work and daily hotel operations.</p>
+    </div>
+  </div>
+</section>
+<section class="ch pz" data-n="03" data-t="The work · 08 / 14" style="--len:200vh" aria-label="Rove Al Marjan Island">
+  <div class="stick">
+    <figure class="pz-ph"><img src="img/rove-al-marjan-island-38-full.webp" alt="Rove Al Marjan Island, Ras Al Khaimah" width="1920" height="1080" loading="lazy" decoding="async"></figure>
+    <div class="pz-shade"></div>
+    <p class="pz-card">Rove Al Marjan Island<span>Ras Al Khaimah</span></p>
+    <div class="pz-meta">
+      <p class="pz-k"><b>08</b> / 14 &nbsp;·&nbsp; Family facilities &nbsp;·&nbsp; UAE</p>
+      <h3 class="pz-n">Rove Al Marjan Island</h3>
+      <p class="pz-l">Ras Al Khaimah</p>
+    </div>
+    <div class="pz-side">
+      <div class="pz-mark"><span class="pz-role">Brand</span><span class="pz-logo mk-type">Rove Al Marjan Island</span></div>
+      <p class="pz-h">What DBEST supplied</p>
+      <ul class="pz-sc"><li style="--i:0">Games, puzzles and craft supplies</li><li style="--i:1">Child-sized tables and seating</li><li style="--i:2">Toy bins and activity organisers</li></ul>
+      <p class="pz-bg">The children’s facilities have a dedicated supply list. Activity materials, furniture and storage are grouped for the staff who manage supervised play.</p>
+    </div>
+  </div>
+</section>
+<section class="ch pz" data-n="03" data-t="The work · 09 / 14" style="--len:200vh" aria-label="Sofitel Al Hamra Beach Resort">
+  <div class="stick">
+    <figure class="pz-ph"><img src="img/sofitel-al-hamra-beach-39-full.webp" alt="Sofitel Al Hamra Beach Resort, Ras Al Khaimah" width="1900" height="1063" loading="lazy" decoding="async"></figure>
+    <div class="pz-shade"></div>
+    <p class="pz-card">Sofitel Al Hamra Beach Resort<span>Ras Al Khaimah</span></p>
+    <div class="pz-meta">
+      <p class="pz-k"><b>09</b> / 14 &nbsp;·&nbsp; Beach resort &nbsp;·&nbsp; UAE</p>
+      <h3 class="pz-n">Sofitel Al Hamra Beach Resort</h3>
+      <p class="pz-l">Ras Al Khaimah</p>
+    </div>
+    <div class="pz-side">
+      <div class="pz-mark"><span class="pz-role">Brand</span><img class="pz-logo" src="logos/sofitel.svg" alt="Sofitel Al Hamra Beach Resort" style="--ar:6.486" loading="lazy" decoding="async"></div>
+      <p class="pz-h">What DBEST supplied</p>
+      <ul class="pz-sc"><li style="--i:0">Engineering equipment</li><li style="--i:1">Lifting and access equipment</li><li style="--i:2">Safety products and pool supplies</li></ul>
+      <p class="pz-bg">Technical service areas and outdoor leisure facilities share a beachfront property. The maintenance schedule combines equipment for building upkeep with pool operations.</p>
+    </div>
+  </div>
+</section>
+<section class="ch pz" data-n="03" data-t="The work · 10 / 14" style="--len:200vh" aria-label="The Ritz-Carlton, Amaala">
+  <div class="stick">
+    <figure class="pz-ph"><img src="img/the-ritz-carlton-amaala-45-full.webp" alt="The Ritz-Carlton, Amaala, Red Sea Coast" width="1200" height="800" loading="lazy" decoding="async"></figure>
+    <div class="pz-shade"></div>
+    <p class="pz-card">The Ritz-Carlton, Amaala<span>Red Sea Coast</span></p>
+    <div class="pz-meta">
+      <p class="pz-k"><b>10</b> / 14 &nbsp;·&nbsp; Luxury resort &nbsp;·&nbsp; Saudi Arabia</p>
+      <h3 class="pz-n">The Ritz-Carlton, Amaala</h3>
+      <p class="pz-l">Red Sea Coast</p>
+    </div>
+    <div class="pz-side">
+      <div class="pz-mark"><span class="pz-role">Brand</span><img class="pz-logo" src="logos/ritzcarlton.svg" alt="The Ritz-Carlton" style="--ar:0.672" loading="lazy" decoding="async"></div>
+      <p class="pz-h">What DBEST supplied</p>
+      <ul class="pz-sc"><li style="--i:0">Hotel engineering equipment</li><li style="--i:1">Handling and maintenance access</li><li style="--i:2">Safety and pool operating supplies</li></ul>
+      <p class="pz-bg">The hotel brief covers engineering and leisure facilities at the coastal resort. The destination’s medical equipment follows a separate programme across the development.</p>
+    </div>
+  </div>
+</section>
+<section class="ch pz" data-n="03" data-t="The work · 11 / 14" style="--len:200vh" aria-label="Amaala Yacht Club">
+  <div class="stick">
+    <figure class="pz-ph"><img src="img/amaala-yacht-club-46-full.webp" alt="Amaala Yacht Club, Red Sea Coast" width="1363" height="681" loading="lazy" decoding="async"></figure>
+    <div class="pz-shade"></div>
+    <p class="pz-card">Amaala Yacht Club<span>Red Sea Coast</span></p>
+    <div class="pz-meta">
+      <p class="pz-k"><b>11</b> / 14 &nbsp;·&nbsp; Marina and hospitality &nbsp;·&nbsp; Saudi Arabia</p>
+      <h3 class="pz-n">Amaala Yacht Club</h3>
+      <p class="pz-l">Red Sea Coast</p>
+    </div>
+    <div class="pz-side">
+      <div class="pz-mark"><span class="pz-role">Developer</span><img class="pz-logo" src="logos/redsea.svg" alt="Amaala Yacht Club" style="--ar:0.799" loading="lazy" decoding="async"></div>
+      <p class="pz-h">What DBEST supplied</p>
+      <ul class="pz-sc"><li style="--i:0">Engineering tools</li><li style="--i:1">Material handling and maintenance access</li><li style="--i:2">Safety products for service teams</li></ul>
+      <p class="pz-bg">The waterfront facility needs tools for technical upkeep and equipment to move materials through marina service areas.</p>
+    </div>
+  </div>
+</section>
+<section class="ch pz" data-n="03" data-t="The work · 12 / 14" style="--len:200vh" aria-label="Clinique La Prairie">
+  <div class="stick">
+    <figure class="pz-ph"><img src="img/clinique-la-prairie-48-full.webp" alt="Clinique La Prairie, Amaala, Red Sea Coast" width="1200" height="824" loading="lazy" decoding="async"></figure>
+    <div class="pz-shade"></div>
+    <p class="pz-card">Clinique La Prairie<span>Amaala, Red Sea Coast</span></p>
+    <div class="pz-meta">
+      <p class="pz-k"><b>12</b> / 14 &nbsp;·&nbsp; Health resort &nbsp;·&nbsp; Saudi Arabia</p>
+      <h3 class="pz-n">Clinique La Prairie</h3>
+      <p class="pz-l">Amaala, Red Sea Coast</p>
+    </div>
+    <div class="pz-side">
+      <div class="pz-mark"><span class="pz-role">Brand</span><img class="pz-logo" src="logos/laprairie.svg" alt="Clinique La Prairie" style="--ar:2.306" loading="lazy" decoding="async"></div>
+      <p class="pz-h">What DBEST supplied</p>
+      <ul class="pz-sc"><li style="--i:0">Engineering equipment</li><li style="--i:1">Lifting and maintenance access</li><li style="--i:2">Workplace safety products</li></ul>
+      <p class="pz-bg">The wellness resort’s facilities brief covers building maintenance, access and staff safety. Medical equipment is coordinated separately across the destination.</p>
+    </div>
+  </div>
+</section>
+<section class="ch pz" data-n="03" data-t="The work · 13 / 14" style="--len:200vh" aria-label="Kempinski Hotel Brazzaville">
+  <div class="stick">
+    <figure class="pz-ph"><img src="img/kempinski-hotel-58-full.webp" alt="Kempinski Hotel Brazzaville, Brazzaville, Republic of the Congo" width="2000" height="1333" loading="lazy" decoding="async"></figure>
+    <div class="pz-shade"></div>
+    <p class="pz-card">Kempinski Hotel Brazzaville<span>Brazzaville, Republic of the Congo</span></p>
+    <div class="pz-meta">
+      <p class="pz-k"><b>13</b> / 14 &nbsp;·&nbsp; Riverside hotel &nbsp;·&nbsp; Africa</p>
+      <h3 class="pz-n">Kempinski Hotel Brazzaville</h3>
+      <p class="pz-l">Brazzaville, Republic of the Congo</p>
+    </div>
+    <div class="pz-side">
+      <div class="pz-mark"><span class="pz-role">Brand</span><img class="pz-logo" src="logos/kempinski.svg" alt="Kempinski Hotel Brazzaville" style="--ar:2.539" loading="lazy" decoding="async"></div>
+      <p class="pz-h">What DBEST supplied</p>
+      <ul class="pz-sc"><li style="--i:0">Engineering tools and equipment</li><li style="--i:1">Lifting and access equipment</li><li style="--i:2">Safety, security and pool supplies</li></ul>
+      <p class="pz-bg">The property sits on the Congo River. Its four supply categories bring engineering, access, workplace protection and leisure operations into one hotel schedule.</p>
+    </div>
+  </div>
+</section>
+<section class="ch pz" data-n="03" data-t="The work · 14 / 14" style="--len:200vh" aria-label="Waldorf Astoria Seychelles Platte Island">
+  <div class="stick">
+    <figure class="pz-ph"><img src="img/waldorf-astoria-59-full.webp" alt="Waldorf Astoria Seychelles Platte Island, Seychelles" width="1900" height="1063" loading="lazy" decoding="async"></figure>
+    <div class="pz-shade"></div>
+    <p class="pz-card">Waldorf Astoria Seychelles Platte Island<span>Seychelles</span></p>
+    <div class="pz-meta">
+      <p class="pz-k"><b>14</b> / 14 &nbsp;·&nbsp; Private island resort &nbsp;·&nbsp; Africa</p>
+      <h3 class="pz-n">Waldorf Astoria Seychelles Platte Island</h3>
+      <p class="pz-l">Seychelles</p>
+    </div>
+    <div class="pz-side">
+      <div class="pz-mark"><span class="pz-role">Brand</span><img class="pz-logo" src="logos/waldorf.svg" alt="Waldorf Astoria Seychelles Platte Island" style="--ar:2.689" loading="lazy" decoding="async"></div>
+      <p class="pz-h">What DBEST supplied</p>
+      <ul class="pz-sc"><li style="--i:0">Engineering and access equipment</li><li style="--i:1">Safety products and pool supplies</li><li style="--i:2">Hotel medical equipment</li></ul>
+      <p class="pz-bg">The team tracks medical equipment separately from the island resort’s operating supplies and prepares each consignment around the receiving arrangements on the island.</p>
+    </div>
+  </div>
+</section>
+
+<section class="ch ch-wall" data-n="03" data-t="The full list" data-scene="none" style="--len:260vh" aria-labelledby="c4-h">
+  <div class="stick">
+    <div class="wall-h">
+      <h2 id="c4-h" data-in=".35">And the full list. <span class="mute">43 projects in the catalogue, by region.</span></h2>
+    </div>
+    <div class="wall"><div class="w-reg"><p class="w-h"><b>24</b>UAE</p><ul><li><img src="img/marriott-al-forsan-17-480.webp" alt="" loading="lazy" decoding="async"><span><b>Marriott Al Forsan</b>Khalifa City, Abu Dhabi</span></li><li><img src="img/etihad-towers-18-480.webp" alt="" loading="lazy" decoding="async"><span><b>Etihad Towers</b>Abu Dhabi</span></li><li><img src="img/seaworld-abu-dhabi-19-480.webp" alt="" loading="lazy" decoding="async"><span><b>SeaWorld Abu Dhabi</b>Yas Island, Abu Dhabi</span></li><li><img src="img/modon-velodrome-20-480.webp" alt="" loading="lazy" decoding="async"><span><b>Modon Velodrome</b>Hudayriyat Island, Abu Dhabi</span></li><li><img src="img/museum-of-the-future-21-480.webp" alt="" loading="lazy" decoding="async"><span><b>Museum of the Future</b>Dubai</span></li><li><img src="img/the-view-at-the-palm-22-480.webp" alt="" loading="lazy" decoding="async"><span><b>The View at The Palm</b>Palm Jumeirah, Dubai</span></li><li class="w-no"><span><b>Kimpton Dubai</b>Business Bay, Dubai</span></li><li><img src="img/kempinski-residences-24-480.webp" alt="" loading="lazy" decoding="async"><span><b>Kempinski Residences</b>Business Bay, Dubai</span></li><li><img src="img/intercontinental-25-480.webp" alt="" loading="lazy" decoding="async"><span><b>InterContinental Residences</b>Business Bay, Dubai</span></li><li><img src="img/hyde-dubai-26-480.webp" alt="" loading="lazy" decoding="async"><span><b>Hyde Dubai</b>Business Bay, Dubai</span></li><li><img src="img/mama-shelter-dubai-27-480.webp" alt="" loading="lazy" decoding="async"><span><b>Mama Shelter Dubai</b>Business Bay, Dubai</span></li><li><img src="img/hotel-indigo-dubai-28-480.webp" alt="" loading="lazy" decoding="async"><span><b>Hotel Indigo Dubai Downtown</b>Business Bay, Dubai</span></li><li><img src="img/damac-paramount-29-480.webp" alt="" loading="lazy" decoding="async"><span><b>DAMAC Paramount</b>Business Bay, Dubai</span></li><li><img src="img/premier-inn-ibn-battuta-30-480.webp" alt="" loading="lazy" decoding="async"><span><b>Premier Inn Ibn Battuta</b>Dubai</span></li><li><img src="img/doubletree-by-hilton-al-31-480.webp" alt="" loading="lazy" decoding="async"><span><b>DoubleTree by Hilton Al Jadaf</b>Dubai</span></li><li><img src="img/khalidia-palace-hotel-32-480.webp" alt="" loading="lazy" decoding="async"><span><b>Khalidia Palace Hotel</b>Deira, Dubai</span></li><li><img src="img/so-uptown-dubai-33-480.webp" alt="" loading="lazy" decoding="async"><span><b>SO/ Uptown Dubai</b>Uptown District, Dubai</span></li><li><img src="img/centara-mirage-beach-34-480.webp" alt="" loading="lazy" decoding="async"><span><b>Centara Mirage Beach Resort</b>Dubai</span></li><li><img src="img/movenpick-resort-al-35-480.webp" alt="" loading="lazy" decoding="async"><span><b>Mövenpick Resort Al Marjan Island</b>Ras Al Khaimah</span></li><li><img src="img/hampton-by-hilton-marjan-36-480.webp" alt="" loading="lazy" decoding="async"><span><b>Hampton by Hilton Marjan Island</b>Ras Al Khaimah</span></li><li><img src="img/saij-mountain-lodge-by-37-480.webp" alt="" loading="lazy" decoding="async"><span><b>Saij Mountain Lodge by Mantis</b>Jebel Jais, Ras Al Khaimah</span></li><li><img src="img/rove-al-marjan-island-38-480.webp" alt="" loading="lazy" decoding="async"><span><b>Rove Al Marjan Island</b>Ras Al Khaimah</span></li><li><img src="img/sofitel-al-hamra-beach-39-480.webp" alt="" loading="lazy" decoding="async"><span><b>Sofitel Al Hamra Beach Resort</b>Ras Al Khaimah</span></li><li><img src="img/so-ras-al-khaimah-40-480.webp" alt="" loading="lazy" decoding="async"><span><b>SO/ Ras Al Khaimah</b>Al Marjan Island, Ras Al Khaimah</span></li></ul></div><div class="w-reg"><p class="w-h"><b>13</b>Saudi Arabia</p><ul><li><img src="img/w-hotel-kafd-41-480.webp" alt="" loading="lazy" decoding="async"><span><b>W Hotel KAFD</b>King Abdullah Financial District, Riyadh</span></li><li><img src="img/voco-makkah-42-480.webp" alt="" loading="lazy" decoding="async"><span><b>voco Makkah</b>Makkah</span></li><li><img src="img/novotel-dhahran-hotel-43-480.webp" alt="" loading="lazy" decoding="async"><span><b>Novotel Dhahran Hotel &amp; Residences</b>Amaad Business Park, Dhahran</span></li><li><img src="img/qiddiya-golf-course-44-480.webp" alt="" loading="lazy" decoding="async"><span><b>Qiddiya Golf Course</b>Riyadh</span></li><li><img src="img/the-ritz-carlton-amaala-45-480.webp" alt="" loading="lazy" decoding="async"><span><b>The Ritz-Carlton, Amaala</b>Red Sea Coast</span></li><li><img src="img/amaala-yacht-club-46-480.webp" alt="" loading="lazy" decoding="async"><span><b>Amaala Yacht Club</b>Red Sea Coast</span></li><li><img src="img/corallium-marine-life-47-480.webp" alt="" loading="lazy" decoding="async"><span><b>Corallium Marine Life Institute</b>Amaala, Red Sea Coast</span></li><li><img src="img/clinique-la-prairie-48-480.webp" alt="" loading="lazy" decoding="async"><span><b>Clinique La Prairie</b>Amaala, Red Sea Coast</span></li><li><img src="img/seven-abha-49-480.webp" alt="" loading="lazy" decoding="async"><span><b>Seven Abha</b>Abha</span></li><li><img src="img/seven-al-hamra-50-480.webp" alt="" loading="lazy" decoding="async"><span><b>Seven Al Hamra</b>Al Hamra</span></li><li><img src="img/seven-yanbu-51-480.webp" alt="" loading="lazy" decoding="async"><span><b>Seven Yanbu</b>Yanbu</span></li><li><img src="img/seven-tabuk-52-480.webp" alt="" loading="lazy" decoding="async"><span><b>Seven Tabuk</b>Tabuk</span></li><li><img src="img/seven-madinah-53-480.webp" alt="" loading="lazy" decoding="async"><span><b>Seven Madinah</b>Madinah</span></li></ul></div><div class="w-reg"><p class="w-h"><b>04</b>Qatar</p><ul><li><img src="img/waldorf-astoria-doha-54-480.webp" alt="" loading="lazy" decoding="async"><span><b>Waldorf Astoria Doha Lusail</b>Lusail, Qatar</span></li><li><img src="img/century-marina-hotel-55-480.webp" alt="" loading="lazy" decoding="async"><span><b>Century Marina Hotel Lusail</b>Lusail, Qatar</span></li><li><img src="img/rixos-hotel-group-56-480.webp" alt="" loading="lazy" decoding="async"><span><b>Rixos Hotel Group</b>Qatar</span></li><li><img src="img/kite-beach-resort-57-480.webp" alt="" loading="lazy" decoding="async"><span><b>Kite Beach Resort</b>Qatar</span></li></ul></div><div class="w-reg"><p class="w-h"><b>02</b>Africa</p><ul><li><img src="img/kempinski-hotel-58-480.webp" alt="" loading="lazy" decoding="async"><span><b>Kempinski Hotel Brazzaville</b>Brazzaville, Republic of the Congo</span></li><li><img src="img/waldorf-astoria-59-480.webp" alt="" loading="lazy" decoding="async"><span><b>Waldorf Astoria Seychelles Platte Island</b>Seychelles</span></li></ul></div></div>
+  </div>
+</section>
+
+<section class="ch ch-brands" data-n="04" data-t="The brands" data-scene="none" style="--len:220vh" aria-labelledby="c5-h">
+  <div class="stick">
+    <div class="br-head">
+      <p class="cn" data-in="0"><span>04</span>The brands</p>
+      <h2 id="c5-h" data-in="0">The brands your engineers already trust. <span class="mute">All through one order.</span></h2>
+    </div>
+    <div class="brands"><div class="bg-g"><p class="bg-h">Cleaning &amp; food service</p><ul><li style="--i:0"><img class="bl" src="logos/taski.svg" alt="TASKI" style="--ar:1.012" loading="lazy" decoding="async"><span class="bl-n">TASKI</span></li><li style="--i:1"><span class="bl mk-type">Diversey</span><span class="bl-n">Diversey</span></li><li style="--i:2"><img class="bl" src="logos/vileda.svg" alt="Vileda Professional" style="--ar:3.486" loading="lazy" decoding="async"><span class="bl-n">Vileda Professional</span></li><li style="--i:3"><img class="bl" src="logos/karcher.svg" alt="Kärcher" style="--ar:3.858" loading="lazy" decoding="async"><span class="bl-n">Kärcher</span></li><li style="--i:4"><span class="bl mk-type">Scotsman</span><span class="bl-n">Scotsman</span></li></ul></div><div class="bg-g"><p class="bg-h">Tools &amp; workshop</p><ul><li style="--i:0"><img class="bl" src="logos/bosch.svg" alt="Bosch" style="--ar:4.464" loading="lazy" decoding="async"><span class="bl-n">Bosch</span></li><li style="--i:1"><img class="bl" src="logos/makita.svg" alt="Makita" style="--ar:2.880" loading="lazy" decoding="async"><span class="bl-n">Makita</span></li><li style="--i:2"><img class="bl" src="logos/dewalt.svg" alt="DeWalt" style="--ar:3.190" loading="lazy" decoding="async"><span class="bl-n">DeWalt</span></li><li style="--i:3"><img class="bl" src="logos/stanley.svg" alt="Stanley" style="--ar:3.791" loading="lazy" decoding="async"><span class="bl-n">Stanley</span></li><li style="--i:4"><img class="bl" src="logos/beta.svg" alt="Beta" style="--ar:2.869" loading="lazy" decoding="async"><span class="bl-n">Beta</span></li><li style="--i:5"><img class="bl" src="logos/clarke.svg" alt="Clarke" style="--ar:3.731" loading="lazy" decoding="async"><span class="bl-n">Clarke</span></li><li style="--i:6"><span class="bl mk-type">Gazelle</span><span class="bl-n">Gazelle</span></li><li style="--i:7"><img class="bl" src="logos/groz.svg" alt="Groz" style="--ar:4.364" loading="lazy" decoding="async"><span class="bl-n">Groz</span></li><li style="--i:8"><img class="bl" src="logos/kingtony.svg" alt="King Tony" style="--ar:4.872" loading="lazy" decoding="async"><span class="bl-n">King Tony</span></li><li style="--i:9"><img class="bl" src="logos/norbar.svg" alt="Norbar" style="--ar:2.448" loading="lazy" decoding="async"><span class="bl-n">Norbar</span></li></ul></div><div class="bg-g"><p class="bg-h">Testing &amp; measurement</p><ul><li style="--i:0"><img class="bl" src="logos/fluke.svg" alt="Fluke" style="--ar:7.342" loading="lazy" decoding="async"><span class="bl-n">Fluke</span></li><li style="--i:1"><img class="bl" src="logos/mitutoyo.svg" alt="Mitutoyo" style="--ar:3.782" loading="lazy" decoding="async"><span class="bl-n">Mitutoyo</span></li><li style="--i:2"><img class="bl" src="logos/extech.svg" alt="Extech" style="--ar:5.567" loading="lazy" decoding="async"><span class="bl-n">Extech</span></li><li style="--i:3"><span class="bl mk-type">UNI-T</span><span class="bl-n">UNI-T</span></li></ul></div><div class="bg-g"><p class="bg-h">Safety, electrical &amp; security</p><ul><li style="--i:0"><img class="bl" src="logos/3m.svg" alt="3M" style="--ar:1.905" loading="lazy" decoding="async"><span class="bl-n">3M</span></li><li style="--i:1"><img class="bl" src="logos/vaultex.svg" alt="Vaultex" style="--ar:5.778" loading="lazy" decoding="async"><span class="bl-n">Vaultex</span></li><li style="--i:2"><img class="bl" src="logos/abb.svg" alt="ABB" style="--ar:2.535" loading="lazy" decoding="async"><span class="bl-n">ABB</span></li><li style="--i:3"><img class="bl" src="logos/dahua.svg" alt="Dahua" style="--ar:3.296" loading="lazy" decoding="async"><span class="bl-n">Dahua</span></li><li style="--i:4"><span class="bl mk-type">Cassida</span><span class="bl-n">Cassida</span></li></ul></div><div class="bg-g"><p class="bg-h">Handling &amp; maintenance</p><ul><li style="--i:0"><span class="bl mk-type">Prestar</span><span class="bl-n">Prestar</span></li><li style="--i:1"><img class="bl" src="logos/genie.svg" alt="Genie" style="--ar:3.412" loading="lazy" decoding="async"><span class="bl-n">Genie</span></li><li style="--i:2"><img class="bl" src="logos/wd40.svg" alt="WD-40" style="--ar:1.488" loading="lazy" decoding="async"><span class="bl-n">WD-40</span></li><li style="--i:3"><img class="bl" src="logos/loctite.svg" alt="Loctite" style="--ar:5.220" loading="lazy" decoding="async"><span class="bl-n">Loctite</span></li><li style="--i:4"><img class="bl" src="logos/michelin.svg" alt="Michelin" style="--ar:9.861" loading="lazy" decoding="async"><span class="bl-n">Michelin</span></li><li style="--i:5"><img class="bl" src="logos/esab.svg" alt="ESAB" style="--ar:1.600" loading="lazy" decoding="async"><span class="bl-n">ESAB</span></li><li style="--i:6"><span class="bl mk-type">Victor</span><span class="bl-n">Victor</span></li><li style="--i:7"><span class="bl mk-type">Uniweld</span><span class="bl-n">Uniweld</span></li></ul></div></div>
+    <p class="src br-src" data-in=".2">Marks redrawn in one ink for this profile; they belong to their owners.</p>
+  </div>
+</section>
+
+<section class="ch ch-parent" data-n="05" data-t="Our parent company" data-scene="none" style="--len:200vh" aria-labelledby="c6-h">
+  <div class="stick">
+    <div class="parent">
+      <p class="cn" data-in="0"><span>05</span>Our parent company</p>
+      <img class="pa-logo" src="brand/loto.svg" alt="LOTO Safety Company" width="200" height="60">
+      <h2 id="c6-h" data-in=".05">Backed by LOTO Safety Company. <span class="mute">The lockout/tagout specialist behind DBEST.</span></h2>
+      <p class="pa-p" data-in=".15">Lockout/tagout hardware and electrical safety, stocked in Dubai, with free on-site LOTO assessments in the UAE and a trading unit in Riyadh.</p>
+      <ul class="rg" data-in=".25"><li style="--i:0">Safety padlocks</li><li style="--i:1">Hasps</li><li style="--i:2">Electrical lockouts</li><li style="--i:3">Valve lockouts</li><li style="--i:4">Cable lockouts</li><li style="--i:5">Group lock boxes</li><li style="--i:6">LOTO stations &amp; cabinets</li><li style="--i:7">Key cabinets</li><li style="--i:8">Key safe boxes</li><li style="--i:9">LOTO kits</li><li style="--i:10">Danger &amp; warning tags</li><li style="--i:11">Car seals</li></ul>
+      <p class="pa-c" data-in=".4"><span class="mute">Its customers include</span> ADNOC, ENOC, DP World, EGA, Takreer, ABB, Bechtel, TechnipFMC, Air Liquide, Alstom, Bilfinger, Hyundai, Johnson Controls, KONE <span class="mute">and more.</span></p>
+    </div>
+  </div>
+</section>
+
+<section class="ch" data-n="06" data-t="How we deliver" data-scene="deliver" style="--len:300vh" aria-labelledby="c7-h">
   <div class="stick">
     <div class="pane pane-r">
-      <p class="cn" data-in="0"><span>04</span>The lockout range</p>
-      <h2 id="c4-h" class="scrub" data-scrub="0,.3">Before anyone services a machine, its energy is isolated and locked. That is our second business.</h2>
-      <div class="range">
-        <ul class="rg" data-in=".3"><li style="--i:0">Safety padlocks</li><li style="--i:1">Hasps</li><li style="--i:2">Electrical lockouts</li><li style="--i:3">Valve lockouts</li><li style="--i:4">Cable lockouts</li><li style="--i:5">Group lock boxes</li><li style="--i:6">LOTO stations &amp; cabinets</li><li style="--i:7">Key cabinets</li><li style="--i:8">Key safe boxes</li><li style="--i:9">LOTO kits</li><li style="--i:10">Danger &amp; warning tags</li><li style="--i:11">Car seals</li></ul>
-        <div class="rg2" data-in=".55"><p class="rg-k">Electrical safety</p><ul><li>Arc flash PPE kits, 12 to 65 cal</li><li>Insulated linesmen gloves</li><li>Insulated matting</li><li>Electric shock rescue equipment</li><li>Voltage detectors</li><li>Earthing kits</li></ul></div>
-      </div>
-      <p class="src" data-in=".6">Range as listed on lotosafetyproducts.com, read 17 Dec 2026.</p>
-    </div>
-  </div>
-</section>
-
-<!-- 05 WHERE -->
-<section class="ch ch-strip" data-ch="5" aria-labelledby="c5-h">
-  <div class="stick">
-    <div class="strip-head">
-      <p class="cn"><span>05</span>Where we've worked</p>
-      <h2 id="c5-h">43 projects. <span class="mute">From a velodrome in Abu Dhabi to an island in the Seychelles.</span></h2>
-    </div>
-    <ul class="track" id="track"><li class="cty"><span class="cty-n">24</span><span class="cty-t">UAE</span></li><li class="pj"><figure><span class="pj-ph"><img src="img/marriott-al-forsan-17-480.webp" srcset="img/marriott-al-forsan-17-480.webp 480w, img/marriott-al-forsan-17-960.webp 960w" sizes="(max-width:700px) 72vw, 30vw" width="480" height="270" alt="Marriott Al Forsan" decoding="async" loading="lazy"></span><figcaption><span class="pj-t">Sports resort</span><b>Marriott Al Forsan</b><span class="pj-l">Khalifa City, Abu Dhabi</span><ul><li>Hotel engineering equipment</li><li>Lifting and maintenance access</li><li>Safety, security and pool supplies</li></ul></figcaption></figure></li><li class="pj"><figure><span class="pj-ph"><img src="img/etihad-towers-18-480.webp" srcset="img/etihad-towers-18-480.webp 480w, img/etihad-towers-18-960.webp 960w" sizes="(max-width:700px) 72vw, 30vw" width="480" height="277" alt="Etihad Towers" decoding="async" loading="lazy"></span><figcaption><span class="pj-t">High-rise hotel</span><b>Etihad Towers</b><span class="pj-l">Abu Dhabi</span><ul><li>Building engineering equipment</li><li>Lifting and access equipment</li><li>Workplace protection and pool supplies</li></ul></figcaption></figure></li><li class="pj"><figure><span class="pj-ph"><img src="img/seaworld-abu-dhabi-19-480.webp" srcset="img/seaworld-abu-dhabi-19-480.webp 480w" sizes="(max-width:700px) 72vw, 30vw" width="480" height="223" alt="SeaWorld Abu Dhabi" decoding="async" loading="lazy"></span><figcaption><span class="pj-t">Marine attraction</span><b>SeaWorld Abu Dhabi</b><span class="pj-l">Yas Island, Abu Dhabi</span><ul><li>Technical tools and equipment</li><li>Maintenance access equipment</li><li>Safety supplies for facilities staff</li></ul></figcaption></figure></li><li class="pj"><figure><span class="pj-ph"><img src="img/modon-velodrome-20-480.webp" srcset="img/modon-velodrome-20-480.webp 480w, img/modon-velodrome-20-960.webp 960w" sizes="(max-width:700px) 72vw, 30vw" width="480" height="503" alt="Modon Velodrome" decoding="async" loading="lazy"></span><figcaption><span class="pj-t">Sports venue</span><b>Modon Velodrome</b><span class="pj-l">Hudayriyat Island, Abu Dhabi</span><ul><li>Maintenance hand tools</li><li>Workshop equipment</li></ul></figcaption></figure></li><li class="pj"><figure><span class="pj-ph"><img src="img/museum-of-the-future-21-480.webp" srcset="img/museum-of-the-future-21-480.webp 480w" sizes="(max-width:700px) 72vw, 30vw" width="480" height="242" alt="Museum of the Future" decoding="async" loading="lazy"></span><figcaption><span class="pj-t">Museum</span><b>Museum of the Future</b><span class="pj-l">Dubai</span><ul><li>Facilities engineering tools</li><li>Access equipment</li><li>Workplace safety products</li></ul></figcaption></figure></li><li class="pj"><figure><span class="pj-ph"><img src="img/the-view-at-the-palm-22-480.webp" srcset="img/the-view-at-the-palm-22-480.webp 480w, img/the-view-at-the-palm-22-960.webp 960w" sizes="(max-width:700px) 72vw, 30vw" width="480" height="300" alt="The View at The Palm" decoding="async" loading="lazy"></span><figcaption><span class="pj-t">Observation deck</span><b>The View at The Palm</b><span class="pj-l">Palm Jumeirah, Dubai</span><ul><li>Engineering tools</li><li>Maintenance access equipment</li><li>Workplace protection</li></ul></figcaption></figure></li><li class="pj"><figure><span class="pj-ph"><span class="noimg">Kimpton Dubai<small>No photograph in the catalogue</small></span></span><figcaption><span class="pj-t">Hotel development</span><b>Kimpton Dubai</b><span class="pj-l">Business Bay, Dubai</span><ul><li>Engineering tools</li><li>Technical equipment</li><li>Maintenance materials</li></ul></figcaption></figure></li><li class="pj"><figure><span class="pj-ph"><img src="img/kempinski-residences-24-480.webp" srcset="img/kempinski-residences-24-480.webp 480w, img/kempinski-residences-24-960.webp 960w" sizes="(max-width:700px) 72vw, 30vw" width="480" height="733" alt="Kempinski Residences" decoding="async" loading="lazy"></span><figcaption><span class="pj-t">Serviced residences</span><b>Kempinski Residences</b><span class="pj-l">Business Bay, Dubai</span><ul><li>Engineering and lifting equipment</li><li>Access, safety and security products</li><li>Pool operating supplies</li></ul></figcaption></figure></li><li class="pj"><figure><span class="pj-ph"><img src="img/intercontinental-25-480.webp" srcset="img/intercontinental-25-480.webp 480w, img/intercontinental-25-960.webp 960w" sizes="(max-width:700px) 72vw, 30vw" width="480" height="270" alt="InterContinental Residences" decoding="async" loading="lazy"></span><figcaption><span class="pj-t">Serviced residences</span><b>InterContinental Residences</b><span class="pj-l">Business Bay, Dubai</span><ul><li>Engineering and maintenance equipment</li><li>Lifting and access equipment</li><li>Safety products and pool supplies</li></ul></figcaption></figure></li><li class="pj"><figure><span class="pj-ph"><img src="img/hyde-dubai-26-480.webp" srcset="img/hyde-dubai-26-480.webp 480w, img/hyde-dubai-26-960.webp 960w" sizes="(max-width:700px) 72vw, 30vw" width="480" height="320" alt="Hyde Dubai" decoding="async" loading="lazy"></span><figcaption><span class="pj-t">Lifestyle hotel</span><b>Hyde Dubai</b><span class="pj-l">Business Bay, Dubai</span><ul><li>Engineering tools</li><li>Lifting and access equipment</li><li>Security, safety and pool supplies</li></ul></figcaption></figure></li><li class="pj"><figure><span class="pj-ph"><img src="img/mama-shelter-dubai-27-480.webp" srcset="img/mama-shelter-dubai-27-480.webp 480w, img/mama-shelter-dubai-27-960.webp 960w" sizes="(max-width:700px) 72vw, 30vw" width="480" height="640" alt="Mama Shelter Dubai" decoding="async" loading="lazy"></span><figcaption><span class="pj-t">Lifestyle hotel</span><b>Mama Shelter Dubai</b><span class="pj-l">Business Bay, Dubai</span><ul><li>Technical equipment</li><li>Access and material handling</li><li>Safety products and pool supplies</li></ul></figcaption></figure></li><li class="pj"><figure><span class="pj-ph"><img src="img/hotel-indigo-dubai-28-480.webp" srcset="img/hotel-indigo-dubai-28-480.webp 480w" sizes="(max-width:700px) 72vw, 30vw" width="480" height="571" alt="Hotel Indigo Dubai Downtown" decoding="async" loading="lazy"></span><figcaption><span class="pj-t">Boutique hotel</span><b>Hotel Indigo Dubai Downtown</b><span class="pj-l">Business Bay, Dubai</span><ul><li>Engineering tools and equipment</li><li>Maintenance access and security</li><li>Workplace safety and pool supplies</li></ul></figcaption></figure></li><li class="pj"><figure><span class="pj-ph"><img src="img/damac-paramount-29-480.webp" srcset="img/damac-paramount-29-480.webp 206w" sizes="(max-width:700px) 72vw, 30vw" width="480" height="341" alt="DAMAC Paramount" decoding="async" loading="lazy"></span><figcaption><span class="pj-t">Hotel and entertainment</span><b>DAMAC Paramount</b><span class="pj-l">Business Bay, Dubai</span><ul><li>Hotel engineering equipment</li><li>Lifting and access equipment</li><li>Safety, security and pool supplies</li></ul></figcaption></figure></li><li class="pj"><figure><span class="pj-ph"><img src="img/premier-inn-ibn-battuta-30-480.webp" srcset="img/premier-inn-ibn-battuta-30-480.webp 480w" sizes="(max-width:700px) 72vw, 30vw" width="480" height="515" alt="Premier Inn Ibn Battuta" decoding="async" loading="lazy"></span><figcaption><span class="pj-t">City hotel</span><b>Premier Inn Ibn Battuta</b><span class="pj-l">Dubai</span><ul><li>Engineering tools</li><li>Access and handling equipment</li><li>Safety products and pool supplies</li></ul></figcaption></figure></li><li class="pj"><figure><span class="pj-ph"><img src="img/doubletree-by-hilton-al-31-480.webp" srcset="img/doubletree-by-hilton-al-31-480.webp 362w" sizes="(max-width:700px) 72vw, 30vw" width="480" height="452" alt="DoubleTree by Hilton Al Jadaf" decoding="async" loading="lazy"></span><figcaption><span class="pj-t">City hotel</span><b>DoubleTree by Hilton Al Jadaf</b><span class="pj-l">Dubai</span><ul><li>Engineering and handling equipment</li><li>Maintenance access equipment</li><li>Security, safety and pool supplies</li></ul></figcaption></figure></li><li class="pj"><figure><span class="pj-ph"><img src="img/khalidia-palace-hotel-32-480.webp" srcset="img/khalidia-palace-hotel-32-480.webp 480w" sizes="(max-width:700px) 72vw, 30vw" width="480" height="484" alt="Khalidia Palace Hotel" decoding="async" loading="lazy"></span><figcaption><span class="pj-t">City hotel</span><b>Khalidia Palace Hotel</b><span class="pj-l">Deira, Dubai</span><ul><li>Engineering equipment</li><li>Lifting and maintenance access</li><li>Hotel safety and pool care supplies</li></ul></figcaption></figure></li><li class="pj"><figure><span class="pj-ph"><img src="img/so-uptown-dubai-33-480.webp" srcset="img/so-uptown-dubai-33-480.webp 480w" sizes="(max-width:700px) 72vw, 30vw" width="480" height="471" alt="SO/ Uptown Dubai" decoding="async" loading="lazy"></span><figcaption><span class="pj-t">Tower hotel</span><b>SO/ Uptown Dubai</b><span class="pj-l">Uptown District, Dubai</span><ul><li>Engineering tools</li><li>Lifting and access equipment</li><li>Workplace safety and pool supplies</li></ul></figcaption></figure></li><li class="pj"><figure><span class="pj-ph"><img src="img/centara-mirage-beach-34-480.webp" srcset="img/centara-mirage-beach-34-480.webp 480w" sizes="(max-width:700px) 72vw, 30vw" width="480" height="600" alt="Centara Mirage Beach Resort" decoding="async" loading="lazy"></span><figcaption><span class="pj-t">Family resort</span><b>Centara Mirage Beach Resort</b><span class="pj-l">Dubai</span><ul><li>Resort engineering equipment</li><li>Access, safety and security products</li><li>Pool operating supplies</li></ul></figcaption></figure></li><li class="pj"><figure><span class="pj-ph"><img src="img/movenpick-resort-al-35-480.webp" srcset="img/movenpick-resort-al-35-480.webp 480w" sizes="(max-width:700px) 72vw, 30vw" width="480" height="203" alt="Mövenpick Resort Al Marjan Island" decoding="async" loading="lazy"></span><figcaption><span class="pj-t">Beach resort</span><b>Mövenpick Resort Al Marjan Island</b><span class="pj-l">Ras Al Khaimah</span><ul><li>Engineering tools</li><li>Access and safety equipment</li><li>Pool maintenance supplies</li></ul></figcaption></figure></li><li class="pj"><figure><span class="pj-ph"><img src="img/hampton-by-hilton-marjan-36-480.webp" srcset="img/hampton-by-hilton-marjan-36-480.webp 480w" sizes="(max-width:700px) 72vw, 30vw" width="480" height="265" alt="Hampton by Hilton Marjan Island" decoding="async" loading="lazy"></span><figcaption><span class="pj-t">Beachfront hotel</span><b>Hampton by Hilton Marjan Island</b><span class="pj-l">Ras Al Khaimah</span><ul><li>Tools and operating equipment</li><li>Lifting and access equipment</li><li>Workplace protection and pool supplies</li></ul></figcaption></figure></li><li class="pj"><figure><span class="pj-ph"><img src="img/saij-mountain-lodge-by-37-480.webp" srcset="img/saij-mountain-lodge-by-37-480.webp 480w, img/saij-mountain-lodge-by-37-960.webp 960w" sizes="(max-width:700px) 72vw, 30vw" width="480" height="270" alt="Saij Mountain Lodge by Mantis" decoding="async" loading="lazy"></span><figcaption><span class="pj-t">Mountain lodge</span><b>Saij Mountain Lodge by Mantis</b><span class="pj-l">Jebel Jais, Ras Al Khaimah</span><ul><li>Engineering tools and equipment</li><li>Material handling and access</li><li>Safety and hospitality operating supplies</li></ul></figcaption></figure></li><li class="pj"><figure><span class="pj-ph"><img src="img/rove-al-marjan-island-38-480.webp" srcset="img/rove-al-marjan-island-38-480.webp 480w, img/rove-al-marjan-island-38-960.webp 960w" sizes="(max-width:700px) 72vw, 30vw" width="480" height="270" alt="Rove Al Marjan Island" decoding="async" loading="lazy"></span><figcaption><span class="pj-t">Family facilities</span><b>Rove Al Marjan Island</b><span class="pj-l">Ras Al Khaimah</span><ul><li>Games, puzzles and craft supplies</li><li>Child-sized tables and seating</li><li>Toy bins and activity organisers</li></ul></figcaption></figure></li><li class="pj"><figure><span class="pj-ph"><img src="img/sofitel-al-hamra-beach-39-480.webp" srcset="img/sofitel-al-hamra-beach-39-480.webp 480w, img/sofitel-al-hamra-beach-39-960.webp 960w" sizes="(max-width:700px) 72vw, 30vw" width="480" height="269" alt="Sofitel Al Hamra Beach Resort" decoding="async" loading="lazy"></span><figcaption><span class="pj-t">Beach resort</span><b>Sofitel Al Hamra Beach Resort</b><span class="pj-l">Ras Al Khaimah</span><ul><li>Engineering equipment</li><li>Lifting and access equipment</li><li>Safety products and pool supplies</li></ul></figcaption></figure></li><li class="pj"><figure><span class="pj-ph"><img src="img/so-ras-al-khaimah-40-480.webp" srcset="img/so-ras-al-khaimah-40-480.webp 480w" sizes="(max-width:700px) 72vw, 30vw" width="480" height="639" alt="SO/ Ras Al Khaimah" decoding="async" loading="lazy"></span><figcaption><span class="pj-t">Coastal resort</span><b>SO/ Ras Al Khaimah</b><span class="pj-l">Al Marjan Island, Ras Al Khaimah</span><ul><li>Children’s activity supplies</li><li>Family facility accessories</li><li>Hotel medical equipment</li></ul></figcaption></figure></li><li class="cty"><span class="cty-n">13</span><span class="cty-t">Saudi Arabia</span></li><li class="pj"><figure><span class="pj-ph"><img src="img/w-hotel-kafd-41-480.webp" srcset="img/w-hotel-kafd-41-480.webp 480w" sizes="(max-width:700px) 72vw, 30vw" width="480" height="376" alt="W Hotel KAFD" decoding="async" loading="lazy"></span><figcaption><span class="pj-t">Hotel development</span><b>W Hotel KAFD</b><span class="pj-l">King Abdullah Financial District, Riyadh</span><ul><li>Plumbing, HVAC, electrical and kitchen service tools</li><li>Carpentry, painting and workshop equipment</li><li>Cleaning, laundry, tailoring and pool supplies</li></ul></figcaption></figure></li><li class="pj"><figure><span class="pj-ph"><img src="img/voco-makkah-42-480.webp" srcset="img/voco-makkah-42-480.webp 480w" sizes="(max-width:700px) 72vw, 30vw" width="480" height="326" alt="voco Makkah" decoding="async" loading="lazy"></span><figcaption><span class="pj-t">City hotel</span><b>voco Makkah</b><span class="pj-l">Makkah</span><ul><li>Engineering equipment</li><li>Maintenance access equipment</li><li>Safety products and pool supplies</li></ul></figcaption></figure></li><li class="pj"><figure><span class="pj-ph"><img src="img/novotel-dhahran-hotel-43-480.webp" srcset="img/novotel-dhahran-hotel-43-480.webp 480w, img/novotel-dhahran-hotel-43-960.webp 960w" sizes="(max-width:700px) 72vw, 30vw" width="480" height="360" alt="Novotel Dhahran Hotel &amp; Residences" decoding="async" loading="lazy"></span><figcaption><span class="pj-t">Hotel and residences</span><b>Novotel Dhahran Hotel &amp; Residences</b><span class="pj-l">Amaad Business Park, Dhahran</span><ul><li>Technical tools and equipment</li><li>Access, safety and security products</li><li>Pool operating supplies</li></ul></figcaption></figure></li><li class="pj"><figure><span class="pj-ph"><img src="img/qiddiya-golf-course-44-480.webp" srcset="img/qiddiya-golf-course-44-480.webp 480w" sizes="(max-width:700px) 72vw, 30vw" width="480" height="270" alt="Qiddiya Golf Course" decoding="async" loading="lazy"></span><figcaption><span class="pj-t">Golf and leisure</span><b>Qiddiya Golf Course</b><span class="pj-l">Riyadh</span><ul><li>Engineering and maintenance equipment</li><li>Lifting and access equipment</li><li>Workplace protection</li></ul></figcaption></figure></li><li class="pj"><figure><span class="pj-ph"><img src="img/the-ritz-carlton-amaala-45-480.webp" srcset="img/the-ritz-carlton-amaala-45-480.webp 480w, img/the-ritz-carlton-amaala-45-960.webp 960w" sizes="(max-width:700px) 72vw, 30vw" width="480" height="320" alt="The Ritz-Carlton, Amaala" decoding="async" loading="lazy"></span><figcaption><span class="pj-t">Luxury resort</span><b>The Ritz-Carlton, Amaala</b><span class="pj-l">Red Sea Coast</span><ul><li>Hotel engineering equipment</li><li>Handling and maintenance access</li><li>Safety and pool operating supplies</li></ul></figcaption></figure></li><li class="pj"><figure><span class="pj-ph"><img src="img/amaala-yacht-club-46-480.webp" srcset="img/amaala-yacht-club-46-480.webp 480w, img/amaala-yacht-club-46-960.webp 960w" sizes="(max-width:700px) 72vw, 30vw" width="480" height="240" alt="Amaala Yacht Club" decoding="async" loading="lazy"></span><figcaption><span class="pj-t">Marina and hospitality</span><b>Amaala Yacht Club</b><span class="pj-l">Red Sea Coast</span><ul><li>Engineering tools</li><li>Material handling and maintenance access</li><li>Safety products for service teams</li></ul></figcaption></figure></li><li class="pj"><figure><span class="pj-ph"><img src="img/corallium-marine-life-47-480.webp" srcset="img/corallium-marine-life-47-480.webp 480w, img/corallium-marine-life-47-960.webp 960w" sizes="(max-width:700px) 72vw, 30vw" width="480" height="308" alt="Corallium Marine Life Institute" decoding="async" loading="lazy"></span><figcaption><span class="pj-t">Marine research</span><b>Corallium Marine Life Institute</b><span class="pj-l">Amaala, Red Sea Coast</span><ul><li>Laboratory instruments and equipment</li><li>Specialist laboratory consumables</li><li>Engineering tools and equipment</li></ul></figcaption></figure></li><li class="pj"><figure><span class="pj-ph"><img src="img/clinique-la-prairie-48-480.webp" srcset="img/clinique-la-prairie-48-480.webp 480w, img/clinique-la-prairie-48-960.webp 960w" sizes="(max-width:700px) 72vw, 30vw" width="480" height="330" alt="Clinique La Prairie" decoding="async" loading="lazy"></span><figcaption><span class="pj-t">Health resort</span><b>Clinique La Prairie</b><span class="pj-l">Amaala, Red Sea Coast</span><ul><li>Engineering equipment</li><li>Lifting and maintenance access</li><li>Workplace safety products</li></ul></figcaption></figure></li><li class="pj"><figure><span class="pj-ph"><img src="img/seven-abha-49-480.webp" srcset="img/seven-abha-49-480.webp 480w" sizes="(max-width:700px) 72vw, 30vw" width="480" height="360" alt="Seven Abha" decoding="async" loading="lazy"></span><figcaption><span class="pj-t">Entertainment destination</span><b>Seven Abha</b><span class="pj-l">Abha</span><ul><li>3,000 kg ride-on pallet truck</li><li>Maintenance lubricants</li><li>Loctite products</li></ul></figcaption></figure></li><li class="pj"><figure><span class="pj-ph"><img src="img/seven-al-hamra-50-480.webp" srcset="img/seven-al-hamra-50-480.webp 480w" sizes="(max-width:700px) 72vw, 30vw" width="480" height="324" alt="Seven Al Hamra" decoding="async" loading="lazy"></span><figcaption><span class="pj-t">Entertainment destination</span><b>Seven Al Hamra</b><span class="pj-l">Al Hamra</span><ul><li>Engineering supplies</li><li>Heavy-duty equipment</li></ul></figcaption></figure></li><li class="pj"><figure><span class="pj-ph"><img src="img/seven-yanbu-51-480.webp" srcset="img/seven-yanbu-51-480.webp 480w" sizes="(max-width:700px) 72vw, 30vw" width="480" height="323" alt="Seven Yanbu" decoding="async" loading="lazy"></span><figcaption><span class="pj-t">Entertainment destination</span><b>Seven Yanbu</b><span class="pj-l">Yanbu</span><ul><li>Industrial grease and gearbox oil</li><li>Chain lubricant and safety lock wire</li><li>Loctite 243</li></ul></figcaption></figure></li><li class="pj"><figure><span class="pj-ph"><img src="img/seven-tabuk-52-480.webp" srcset="img/seven-tabuk-52-480.webp 480w" sizes="(max-width:700px) 72vw, 30vw" width="480" height="270" alt="Seven Tabuk" decoding="async" loading="lazy"></span><figcaption><span class="pj-t">Entertainment destination</span><b>Seven Tabuk</b><span class="pj-l">Tabuk</span><ul><li>Heavy-duty shelving and racking</li><li>Engineering supplies</li><li>Heavy-duty equipment</li></ul></figcaption></figure></li><li class="pj"><figure><span class="pj-ph"><img src="img/seven-madinah-53-480.webp" srcset="img/seven-madinah-53-480.webp 480w" sizes="(max-width:700px) 72vw, 30vw" width="480" height="270" alt="Seven Madinah" decoding="async" loading="lazy"></span><figcaption><span class="pj-t">Entertainment destination</span><b>Seven Madinah</b><span class="pj-l">Madinah</span><ul><li>Engineering supplies</li><li>Heavy-duty equipment</li></ul></figcaption></figure></li><li class="cty"><span class="cty-n">04</span><span class="cty-t">Qatar</span></li><li class="pj"><figure><span class="pj-ph"><img src="img/waldorf-astoria-doha-54-480.webp" srcset="img/waldorf-astoria-doha-54-480.webp 480w" sizes="(max-width:700px) 72vw, 30vw" width="480" height="322" alt="Waldorf Astoria Doha Lusail" decoding="async" loading="lazy"></span><figcaption><span class="pj-t">Beach resort</span><b>Waldorf Astoria Doha Lusail</b><span class="pj-l">Lusail, Qatar</span><ul><li>Hotel tools and equipment</li><li>Lifting and maintenance access</li><li>Safety, security and pool supplies</li></ul></figcaption></figure></li><li class="pj"><figure><span class="pj-ph"><img src="img/century-marina-hotel-55-480.webp" srcset="img/century-marina-hotel-55-480.webp 480w" sizes="(max-width:700px) 72vw, 30vw" width="480" height="312" alt="Century Marina Hotel Lusail" decoding="async" loading="lazy"></span><figcaption><span class="pj-t">City hotel</span><b>Century Marina Hotel Lusail</b><span class="pj-l">Lusail, Qatar</span><ul><li>Engineering and workshop equipment</li><li>Access and safety equipment</li><li>Pool operating supplies</li></ul></figcaption></figure></li><li class="pj"><figure><span class="pj-ph"><img src="img/rixos-hotel-group-56-480.webp" srcset="img/rixos-hotel-group-56-480.webp 480w" sizes="(max-width:700px) 72vw, 30vw" width="480" height="273" alt="Rixos Hotel Group" decoding="async" loading="lazy"></span><figcaption><span class="pj-t">Hotel portfolio</span><b>Rixos Hotel Group</b><span class="pj-l">Qatar</span><ul><li>Engineering tools</li><li>Access and handling equipment</li><li>Safety, security and pool supplies</li></ul></figcaption></figure></li><li class="pj"><figure><span class="pj-ph"><img src="img/kite-beach-resort-57-480.webp" srcset="img/kite-beach-resort-57-480.webp 480w" sizes="(max-width:700px) 72vw, 30vw" width="480" height="157" alt="Kite Beach Resort" decoding="async" loading="lazy"></span><figcaption><span class="pj-t">Beach resort</span><b>Kite Beach Resort</b><span class="pj-l">Qatar</span><ul><li>Resort tools and equipment</li><li>Lifting and access equipment</li><li>Safety products and pool supplies</li></ul></figcaption></figure></li><li class="cty"><span class="cty-n">02</span><span class="cty-t">Africa</span></li><li class="pj"><figure><span class="pj-ph"><img src="img/kempinski-hotel-58-480.webp" srcset="img/kempinski-hotel-58-480.webp 480w, img/kempinski-hotel-58-960.webp 960w" sizes="(max-width:700px) 72vw, 30vw" width="480" height="320" alt="Kempinski Hotel Brazzaville" decoding="async" loading="lazy"></span><figcaption><span class="pj-t">Riverside hotel</span><b>Kempinski Hotel Brazzaville</b><span class="pj-l">Brazzaville, Republic of the Congo</span><ul><li>Engineering tools and equipment</li><li>Lifting and access equipment</li><li>Safety, security and pool supplies</li></ul></figcaption></figure></li><li class="pj"><figure><span class="pj-ph"><img src="img/waldorf-astoria-59-480.webp" srcset="img/waldorf-astoria-59-480.webp 480w, img/waldorf-astoria-59-960.webp 960w" sizes="(max-width:700px) 72vw, 30vw" width="480" height="269" alt="Waldorf Astoria Seychelles Platte Island" decoding="async" loading="lazy"></span><figcaption><span class="pj-t">Private island resort</span><b>Waldorf Astoria Seychelles Platte Island</b><span class="pj-l">Seychelles</span><ul><li>Engineering and access equipment</li><li>Safety products and pool supplies</li><li>Hotel medical equipment</li></ul></figcaption></figure></li></ul>
-    <p class="strip-foot src">Also referenced: Khalidiya Palace Hotel, Abu Dhabi, and Waldorf Astoria, Ras Al Khaimah. Photographs as published in the catalogue.</p>
-  </div>
-</section>
-
-<!-- 06 WHO TRUSTS US -->
-<section class="ch ch-trust" data-ch="6" style="--len:220vh" aria-labelledby="c6-h">
-  <div class="stick">
-    <div class="trust-head">
-      <p class="cn" data-in="0"><span>06</span>Who trusts us</p>
-      <h2 id="c6-h" data-in="0">Industry locks out with us. <span class="mute">Hotels equip with the brands their engineers already use.</span></h2>
-    </div>
-    <p class="mq-k" data-in=".05">Customers of LOTO Safety</p>
-    <div class="mq mq-a"><div class="mq-in"><span>ADNOC</span><i aria-hidden="true">◆</i><span>ENOC</span><i aria-hidden="true">◆</i><span>DP World</span><i aria-hidden="true">◆</i><span>EGA</span><i aria-hidden="true">◆</i><span>Takreer</span><i aria-hidden="true">◆</i><span>ABB</span><i aria-hidden="true">◆</i><span>Bechtel</span><i aria-hidden="true">◆</i><span>TechnipFMC</span><i aria-hidden="true">◆</i><span>Air Liquide</span><i aria-hidden="true">◆</i><span>Alstom</span><i aria-hidden="true">◆</i><span>Bilfinger</span><i aria-hidden="true">◆</i><span>Hyundai</span><i aria-hidden="true">◆</i><span>Johnson Controls</span><i aria-hidden="true">◆</i><span>KONE</span><i aria-hidden="true">◆</i><span>Equinix</span><i aria-hidden="true">◆</i><span>Gazprom</span><i aria-hidden="true">◆</i><span>ADNOC</span><i aria-hidden="true">◆</i><span>ENOC</span><i aria-hidden="true">◆</i><span>DP World</span><i aria-hidden="true">◆</i><span>EGA</span><i aria-hidden="true">◆</i><span>Takreer</span><i aria-hidden="true">◆</i><span>ABB</span><i aria-hidden="true">◆</i><span>Bechtel</span><i aria-hidden="true">◆</i><span>TechnipFMC</span><i aria-hidden="true">◆</i><span>Air Liquide</span><i aria-hidden="true">◆</i><span>Alstom</span><i aria-hidden="true">◆</i><span>Bilfinger</span><i aria-hidden="true">◆</i><span>Hyundai</span><i aria-hidden="true">◆</i><span>Johnson Controls</span><i aria-hidden="true">◆</i><span>KONE</span><i aria-hidden="true">◆</i><span>Equinix</span><i aria-hidden="true">◆</i><span>Gazprom</span><i aria-hidden="true">◆</i></div></div>
-    <div class="mq mq-b"><div class="mq-in"><span>Lukoil</span><i aria-hidden="true">◆</i><span>Jotun</span><i aria-hidden="true">◆</i><span>Nestlé Waters</span><i aria-hidden="true">◆</i><span>DAMAC</span><i aria-hidden="true">◆</i><span>Ducab</span><i aria-hidden="true">◆</i><span>Danway</span><i aria-hidden="true">◆</i><span>Adyard</span><i aria-hidden="true">◆</i><span>Exterran</span><i aria-hidden="true">◆</i><span>Farnek</span><i aria-hidden="true">◆</i><span>Hatch</span><i aria-hidden="true">◆</i><span>Oman Aluminium</span><i aria-hidden="true">◆</i><span>Outotec</span><i aria-hidden="true">◆</i><span>Serco</span><i aria-hidden="true">◆</i><span>TAV</span><i aria-hidden="true">◆</i><span>Midfield Terminal Project</span><i aria-hidden="true">◆</i><span>Lukoil</span><i aria-hidden="true">◆</i><span>Jotun</span><i aria-hidden="true">◆</i><span>Nestlé Waters</span><i aria-hidden="true">◆</i><span>DAMAC</span><i aria-hidden="true">◆</i><span>Ducab</span><i aria-hidden="true">◆</i><span>Danway</span><i aria-hidden="true">◆</i><span>Adyard</span><i aria-hidden="true">◆</i><span>Exterran</span><i aria-hidden="true">◆</i><span>Farnek</span><i aria-hidden="true">◆</i><span>Hatch</span><i aria-hidden="true">◆</i><span>Oman Aluminium</span><i aria-hidden="true">◆</i><span>Outotec</span><i aria-hidden="true">◆</i><span>Serco</span><i aria-hidden="true">◆</i><span>TAV</span><i aria-hidden="true">◆</i><span>Midfield Terminal Project</span><i aria-hidden="true">◆</i></div></div>
-    <p class="mq-k" data-in=".05">Brands DBEST supplies</p>
-    <div class="mq mq-c"><div class="mq-in"><span>TASKI</span><i aria-hidden="true">◆</i><span>Diversey</span><i aria-hidden="true">◆</i><span>Vileda Professional</span><i aria-hidden="true">◆</i><span>Kärcher</span><i aria-hidden="true">◆</i><span>Scotsman</span><i aria-hidden="true">◆</i><span>Bosch</span><i aria-hidden="true">◆</i><span>Makita</span><i aria-hidden="true">◆</i><span>DeWalt</span><i aria-hidden="true">◆</i><span>Stanley</span><i aria-hidden="true">◆</i><span>Beta</span><i aria-hidden="true">◆</i><span>Clarke</span><i aria-hidden="true">◆</i><span>Gazelle</span><i aria-hidden="true">◆</i><span>Groz</span><i aria-hidden="true">◆</i><span>King Tony</span><i aria-hidden="true">◆</i><span>Norbar</span><i aria-hidden="true">◆</i><span>Fluke</span><i aria-hidden="true">◆</i><span>Mitutoyo</span><i aria-hidden="true">◆</i><span>Extech</span><i aria-hidden="true">◆</i><span>UNI-T</span><i aria-hidden="true">◆</i><span>3M</span><i aria-hidden="true">◆</i><span>Vaultex</span><i aria-hidden="true">◆</i><span>ABB</span><i aria-hidden="true">◆</i><span>Dahua</span><i aria-hidden="true">◆</i><span>Cassida</span><i aria-hidden="true">◆</i><span>Prestar</span><i aria-hidden="true">◆</i><span>Genie</span><i aria-hidden="true">◆</i><span>WD-40</span><i aria-hidden="true">◆</i><span>Loctite</span><i aria-hidden="true">◆</i><span>Michelin</span><i aria-hidden="true">◆</i><span>ESAB</span><i aria-hidden="true">◆</i><span>Victor</span><i aria-hidden="true">◆</i><span>Uniweld</span><i aria-hidden="true">◆</i><span>TASKI</span><i aria-hidden="true">◆</i><span>Diversey</span><i aria-hidden="true">◆</i><span>Vileda Professional</span><i aria-hidden="true">◆</i><span>Kärcher</span><i aria-hidden="true">◆</i><span>Scotsman</span><i aria-hidden="true">◆</i><span>Bosch</span><i aria-hidden="true">◆</i><span>Makita</span><i aria-hidden="true">◆</i><span>DeWalt</span><i aria-hidden="true">◆</i><span>Stanley</span><i aria-hidden="true">◆</i><span>Beta</span><i aria-hidden="true">◆</i><span>Clarke</span><i aria-hidden="true">◆</i><span>Gazelle</span><i aria-hidden="true">◆</i><span>Groz</span><i aria-hidden="true">◆</i><span>King Tony</span><i aria-hidden="true">◆</i><span>Norbar</span><i aria-hidden="true">◆</i><span>Fluke</span><i aria-hidden="true">◆</i><span>Mitutoyo</span><i aria-hidden="true">◆</i><span>Extech</span><i aria-hidden="true">◆</i><span>UNI-T</span><i aria-hidden="true">◆</i><span>3M</span><i aria-hidden="true">◆</i><span>Vaultex</span><i aria-hidden="true">◆</i><span>ABB</span><i aria-hidden="true">◆</i><span>Dahua</span><i aria-hidden="true">◆</i><span>Cassida</span><i aria-hidden="true">◆</i><span>Prestar</span><i aria-hidden="true">◆</i><span>Genie</span><i aria-hidden="true">◆</i><span>WD-40</span><i aria-hidden="true">◆</i><span>Loctite</span><i aria-hidden="true">◆</i><span>Michelin</span><i aria-hidden="true">◆</i><span>ESAB</span><i aria-hidden="true">◆</i><span>Victor</span><i aria-hidden="true">◆</i><span>Uniweld</span><i aria-hidden="true">◆</i></div></div>
-    <p class="src trust-src" data-in=".1">Customer names from the LOTO Safety customer wall; brands from the DBEST catalogue.</p>
-  </div>
-</section>
-
-<!-- 07 HOW WE DELIVER -->
-<section class="ch" data-ch="7" style="--len:320vh" aria-labelledby="c7-h">
-  <div class="stick">
-    <div class="pane pane-r">
-      <p class="cn" data-in="0"><span>07</span>How we deliver</p>
-      <h2 id="c7-h" data-in="0">Supplied. Checked. <em>Locked in.</em></h2>
+      <p class="cn" data-in="0"><span>06</span>How we deliver</p>
+      <h2 id="c7-h" data-in="0">Sourced. Checked. <em>Handed over.</em></h2>
       <p class="lead" data-in="0">Our role ends at your signature, not at dispatch.</p>
-      <ol class="steps" id="steps"><li data-s="0"><span class="st-n">01</span><span class="st-b"><b>Client coordination</b><span>We take the departmental brief, its priorities and the agreed time frame.</span></span></li><li data-s="1"><span class="st-n">02</span><span class="st-b"><b>Technical sourcing</b><span>We match product options to the specification and coordinate client approvals.</span></span></li><li data-s="2"><span class="st-n">03</span><span class="st-b"><b>Material control</b><span>We check identity, quantity and condition, with supporting records.</span></span></li><li data-s="3"><span class="st-n">04</span><span class="st-b"><b>Dispatch planning</b><span>We organise packing, project identification, transport and receiving access.</span></span></li><li data-s="4"><span class="st-n">05</span><span class="st-b"><b>Site handover</b><span>We present each item for client inspection and record acceptance.</span></span></li><li data-s="5"><span class="st-n">06</span><span class="st-b"><b>Supply support</b><span>We follow through on open points, product queries and supplier coordination.</span></span></li></ol>
-      <figure class="dl" data-in=".86"><img src="img/delivery-480.webp" srcset="img/delivery-480.webp 480w, img/delivery-960.webp 960w" sizes="(max-width:700px) 80vw, 340px" width="480" height="268" alt="A delivery truck being unloaded on site for client handover" loading="lazy" decoding="async"><figcaption>Each item is checked against the approved requirement for quantity, condition and conformity.</figcaption></figure>
+      <ol class="steps" id="steps"><li><span class="st-n">01</span><span class="st-b"><b>Client coordination</b><span>We take the departmental brief, its priorities and the agreed time frame.</span></span></li><li><span class="st-n">02</span><span class="st-b"><b>Technical sourcing</b><span>We match product options to the specification and coordinate client approvals.</span></span></li><li><span class="st-n">03</span><span class="st-b"><b>Material control</b><span>We check identity, quantity and condition, with supporting records.</span></span></li><li><span class="st-n">04</span><span class="st-b"><b>Dispatch planning</b><span>We organise packing, project identification, transport and receiving access.</span></span></li><li><span class="st-n">05</span><span class="st-b"><b>Site handover</b><span>We present each item for client inspection and record acceptance.</span></span></li><li><span class="st-n">06</span><span class="st-b"><b>Supply support</b><span>We follow through on open points, product queries and supplier coordination.</span></span></li></ol>
     </div>
   </div>
 </section>
 
-<!-- 08 BACK COVER -->
-<section class="ch ch-back" data-ch="8" aria-labelledby="c8-h">
+<section class="ch ch-back" data-n="07" data-t="Back cover" data-scene="none" aria-labelledby="c8-h">
   <div class="back">
-    <p class="cn"><span>08</span>Back cover</p>
+    <p class="cn"><span>07</span>Back cover</p>
     <h2 id="c8-h">Send us your department list. <span class="mute">We'll take it from there, item by item.</span></h2>
     <div class="card">
       <p class="who"><b>Mr. Taheri Najmuddin</b><span class="mute">Group Director</span></p>
@@ -168,27 +396,26 @@
           <a href="tel:+97142559388"><span>Office</span>+971 4 255 9388</a>
           <a href="mailto:info@dbesttools.com"><span>General</span>info@dbesttools.com</a>
         </div>
-        <div class="cc">
+        <div class="cc cc-2">
+          <p class="cc-k mute">Parent company</p>
           <img class="cc-logo cc-logo-loto" src="brand/loto.svg" alt="LOTO Safety Company" width="200" height="60">
           <a href="tel:+966507590738"><span>KSA mobile</span>+966 50 759 0738</a>
           <a href="mailto:taher@lotosafetyproducts.com"><span>Email</span>taher@lotosafetyproducts.com</a>
-          <a href="tel:+97144539779"><span>UAE office</span>+971 4 453 9779</a>
           <a href="https://wa.me/97144539779"><span>WhatsApp</span>LOTO Safety, UAE</a>
         </div>
       </div>
-      <p class="addr mute">Warehouse No. 07, Belresheed, Nad Al Hamar, P.O. Box 114738, Dubai, UAE · LOTO Safety Company, Al Sulay District, Riyadh</p>
+      <p class="addr mute">DBEST Tools · Warehouse No. 07, Belresheed, Nad Al Hamar, P.O. Box 114738, Dubai, UAE</p>
     </div>
     <footer class="credit">
-      <p><b>Concept by Paralax.</b> <span class="mute">An unofficial reimagining of the DBEST Tools &amp; LOTO Safety Company profile, not their official site. Facts from their December 2026 hospitality catalogue, dbesttools.com, lotosafetyproducts.com and LinkedIn. Names, marks and photographs belong to their owners.</span></p>
+      <p><b>Concept by Paralax.</b> <span class="mute">An unofficial reimagining of the DBEST Tools profile, not their official site. Facts from the December 2026 hospitality catalogue, dbesttools.com, lotosafetyproducts.com and LinkedIn. 3D objects: Poly Haven (CC0). Names, marks and photographs belong to their owners.</span></p>
       <p class="clock mute" id="clock"></p>
     </footer>
   </div>
 </section>
 </main>
 
-<script id="floors" type="application/json">[{"n": "01", "t": "Engineering & Facility Management", "s": "Engineering", "items": ["Professional hand tools, power tools and workshop equipment", "Electrical, mechanical, plumbing and HVAC supplies", "Testing, measuring and diagnostic instruments", "Welding, fabrication and maintenance equipment", "Ladders, scaffolding and access equipment", "Pumps, motors, compressors and industrial machinery", "Hardware, fasteners, adhesives, lubricants and consumables"]}, {"n": "02", "t": "Commercial Kitchen & Food Service", "s": "Kitchens", "items": ["Commercial cooking and food preparation equipment", "Refrigeration, freezers and ice-making machines", "Bakery, pastry and butchery equipment", "Stainless steel worktables, sinks and customised fabrication", "Kitchen utensils, cookware, knives and cutting boards", "Food storage containers and temperature monitoring equipment", "Dishwashing, kitchen cleaning and stewarding equipment", "HACCP and food safety supplies"]}, {"n": "03", "t": "Golf Course, Clubhouse & Turf", "s": "Golf & turf", "items": ["Golf course maintenance machinery and accessories", "Turf care, mowing and landscaping equipment", "Golf carts, utility vehicles and accessories", "Golf clubs, balls, bags and practice equipment", "Driving range equipment, ball collectors and dispensers", "Flags, flagsticks, hole cups, tee markers and bunker rakes", "Irrigation systems and gardening tools", "Course signage, benches and waste bins", "Clubhouse, locker room and golf bag storage"]}, {"n": "04", "t": "Pools, Waterparks, Aquatics & Beaches", "s": "Pools & beach", "items": ["Commercial pool equipment, pumps, filters and circulation", "Pool heating, cooling and temperature control", "Automatic and robotic pool cleaners, vacuums, brushes and skimmers", "Water treatment chemicals and maintenance consumables", "Water testing kits, digital meters and lab instruments", "Automatic dosing, chlorination, UV and purification systems", "Ladders, handrails and stainless steel accessories", "Underwater lighting and electrical accessories", "Pool covers, drainage gratings and anti-slip flooring", "Jacuzzi, spa, sauna and steam room equipment", "Waterpark equipment and aquatic maintenance accessories", "Lifeguard chairs, rescue tubes, lifebuoys and life jackets", "Safety barriers, depth markers and safety signage", "Lane ropes, floats and training equipment", "Sun loungers, umbrellas and outdoor furniture", "Towel stations, racks and collection trolleys", "Beach maintenance and sand cleaning equipment", "Poolside showers, changing rooms and lockers", "Poolside food and beverage service equipment", "Pool spare parts and preventive maintenance supplies"]}, {"n": "05", "t": "Housekeeping, Janitorial & Cleaning", "s": "Housekeeping", "items": ["Professional cleaning machines and vacuum cleaners", "Floor scrubbers, polishers, sweepers and carpet extractors", "Housekeeping, linen and janitorial trolleys", "Cleaning chemicals, dispensers and accessories", "Microfibre products, mops, brushes and cleaning tools", "Industrial and commercial waste management", "High-pressure washers and specialised cleaning equipment"]}, {"n": "06", "t": "Guestroom, Bathroom & In-Room", "s": "Guestrooms", "items": ["Guestroom accessories and hotel amenities", "Bathroom accessories and dispensers", "Hairdryers, kettles, irons and ironing boards", "Luggage racks, hangers, minibars and electronic safes", "Guestroom waste bins and tissue dispensers", "Hotel linen, bedding, towels and textile accessories", "Customised and branded guestroom products"]}, {"n": "07", "t": "Food & Beverage, Bars & Banqueting", "s": "F&B", "items": ["Buffet equipment and food presentation accessories", "Chinaware, glassware, cutlery and tableware", "Bar accessories and beverage dispensing equipment", "Coffee machines and beverage preparation equipment", "Room service and customised beverage trolleys", "Banquet furniture, tables, chairs and accessories", "Catering equipment and food transportation", "Menu stands, display stands and signage"]}, {"n": "08", "t": "Front Office, Concierge & Guest Services", "s": "Front office", "items": ["Bellman and luggage trolleys", "Concierge and reception equipment", "Queue management systems and retractable barriers", "Valet parking equipment and key management systems", "Cash counting machines and counterfeit detectors", "Umbrella stands, brochure holders and information displays", "Guest transportation and accessibility equipment"]}, {"n": "09", "t": "Laundry & Uniform Management", "s": "Laundry", "items": ["Commercial laundry and pressing equipment", "Laundry and linen transportation trolleys", "Garment racks, hangers and storage systems", "Laundry bags, baskets and sorting equipment", "Staff uniforms, workwear and protective clothing", "Laundry chemicals and consumables"]}, {"n": "10", "t": "Spa, Wellness, Fitness & Recreation", "s": "Spa & fitness", "items": ["Spa and wellness accessories", "Gym and fitness equipment", "Massage tables and treatment room accessories", "Sauna and steam room accessories", "Poolside furniture, towel stations and storage", "Lifeguard, rescue and water safety equipment", "Beach, recreational and outdoor sports equipment"]}, {"n": "11", "t": "Landscaping, Gardening & Outdoor", "s": "Landscaping", "items": ["Professional gardening and horticultural tools", "Lawn mowers, grass trimmers and hedge cutters", "Irrigation hoses, sprinklers and watering systems", "Outdoor furniture, umbrellas and shade solutions", "Planters, outdoor waste bins and landscape accessories", "Pest control equipment and accessories"]}, {"n": "12", "t": "Material Handling, Warehouse & Back-of-House", "s": "Warehouse", "items": ["Hydraulic pallet trucks, stackers and lifting equipment", "Platform trolleys, hand trucks and utility carts", "Heavy-duty shelving and warehouse racking", "Storage cabinets, lockers and workbenches", "Material handling and transportation equipment", "Plastic pallets, crates and storage containers", "Customised storage and warehouse solutions"]}, {"n": "13", "t": "Health, Safety, Security & Emergency", "s": "Safety & LOTO", "items": ["Personal protective equipment (PPE)", "Fire safety and emergency response equipment", "First aid kits, AEDs and medical supplies", "Fall protection, confined space and rescue equipment", "Lockout/tagout and electrical safety products", "Safety signage, traffic and parking management", "Security accessories, CCTV and access control", "K-9 handling and operational supplies"]}, {"n": "14", "t": "Waste Management & Sustainability", "s": "Waste", "items": ["Indoor and outdoor waste receptacles", "Recycling and waste segregation stations", "Commercial and industrial waste containers", "Food waste management equipment", "Sanitary waste disposal products", "Environmentally friendly and sustainable alternatives"]}, {"n": "15", "t": "Electrical, Lighting, Electronics & IT", "s": "Electrical & IT", "items": ["Commercial, decorative and industrial lighting", "LED lighting and energy-efficient solutions", "Electrical accessories and distribution equipment", "Extension cables, cable management and connectors", "Batteries, chargers and power backup", "Communication equipment and IT accessories"]}, {"n": "16", "t": "Retail, Entertainment & Events", "s": "Retail & events", "items": ["Retail display fixtures and visual merchandising", "Exhibition and promotional display equipment", "Crowd control and event management equipment", "Portable staging and event accessories", "Entertainment venue maintenance equipment", "Customised signage, display stands and branded products"]}, {"n": "17", "t": "Office, Administration & Laboratory", "s": "Office & lab", "items": ["Office equipment, stationery and consumables", "Label printers and identification systems", "Filing cabinets, office storage and organisation", "Laboratory equipment and testing instruments", "Water quality testing and monitoring equipment", "Laboratory consumables and specialised accessories"]}, {"n": "18", "t": "Customised OS&E & Special Fabrication", "s": "Fabrication", "items": ["Customised stainless steel and metal fabrication", "Bespoke hospitality and service trolleys", "Customised shelving, cabinets and storage systems", "Hotel-branded products and accessories", "Special manufacturing to approved drawings and specifications", "International sourcing of difficult-to-source products"]}]</script>
-<script id="chapters" type="application/json">["Cover", "Who we are", "One group", "Every department", "The lockout range", "Where we've worked", "Who trusts us", "How we deliver", "Back cover"]</script>
+<script id="depts" type="application/json">[{"n": "01", "t": "Engineering & Facility Management", "s": "Engineering", "items": ["Professional hand tools, power tools and workshop equipment", "Electrical, mechanical, plumbing and HVAC supplies", "Testing, measuring and diagnostic instruments", "Welding, fabrication and maintenance equipment", "Ladders, scaffolding and access equipment", "Pumps, motors, compressors and industrial machinery", "Hardware, fasteners, adhesives, lubricants and consumables"], "m": "Drill_01"}, {"n": "02", "t": "Commercial Kitchen & Food Service", "s": "Kitchens", "items": ["Commercial cooking and food preparation equipment", "Refrigeration, freezers and ice-making machines", "Bakery, pastry and butchery equipment", "Stainless steel worktables, sinks and customised fabrication", "Kitchen utensils, cookware, knives and cutting boards", "Food storage containers and temperature monitoring equipment", "Dishwashing, kitchen cleaning and stewarding equipment", "HACCP and food safety supplies"], "m": "pot_enamel_01"}, {"n": "03", "t": "Golf Course, Clubhouse & Turf", "s": "Golf & turf", "items": ["Golf course maintenance machinery and accessories", "Turf care, mowing and landscaping equipment", "Golf carts, utility vehicles and accessories", "Golf clubs, balls, bags and practice equipment", "Driving range equipment, ball collectors and dispensers", "Flags, flagsticks, hole cups, tee markers and bunker rakes", "Irrigation systems and gardening tools", "Course signage, benches and waste bins", "Clubhouse, locker room and golf bag storage"], "m": "garden_sprinkler_01"}, {"n": "04", "t": "Pools, Waterparks, Aquatics & Beaches", "s": "Pools & beach", "items": ["Commercial pool equipment, pumps, filters and circulation", "Pool heating, cooling and temperature control", "Automatic and robotic pool cleaners, vacuums, brushes and skimmers", "Water treatment chemicals and maintenance consumables", "Water testing kits, digital meters and lab instruments", "Automatic dosing, chlorination, UV and purification systems", "Ladders, handrails and stainless steel accessories", "Underwater lighting and electrical accessories", "Pool covers, drainage gratings and anti-slip flooring", "Jacuzzi, spa, sauna and steam room equipment", "Waterpark equipment and aquatic maintenance accessories", "Lifeguard chairs, rescue tubes, lifebuoys and life jackets", "Safety barriers, depth markers and safety signage", "Lane ropes, floats and training equipment", "Sun loungers, umbrellas and outdoor furniture", "Towel stations, racks and collection trolleys", "Beach maintenance and sand cleaning equipment", "Poolside showers, changing rooms and lockers", "Poolside food and beverage service equipment", "Pool spare parts and preventive maintenance supplies"], "m": "lifebuoy"}, {"n": "05", "t": "Housekeeping, Janitorial & Cleaning", "s": "Housekeeping", "items": ["Professional cleaning machines and vacuum cleaners", "Floor scrubbers, polishers, sweepers and carpet extractors", "Housekeeping, linen and janitorial trolleys", "Cleaning chemicals, dispensers and accessories", "Microfibre products, mops, brushes and cleaning tools", "Industrial and commercial waste management", "High-pressure washers and specialised cleaning equipment"], "m": "WetFloorSign_01"}, {"n": "06", "t": "Guestroom, Bathroom & In-Room", "s": "Guestrooms", "items": ["Guestroom accessories and hotel amenities", "Bathroom accessories and dispensers", "Hairdryers, kettles, irons and ironing boards", "Luggage racks, hangers, minibars and electronic safes", "Guestroom waste bins and tissue dispensers", "Hotel linen, bedding, towels and textile accessories", "Customised and branded guestroom products"], "m": "vintage_electric_kettle"}, {"n": "07", "t": "Food & Beverage, Bars & Banqueting", "s": "F&B", "items": ["Buffet equipment and food presentation accessories", "Chinaware, glassware, cutlery and tableware", "Bar accessories and beverage dispensing equipment", "Coffee machines and beverage preparation equipment", "Room service and customised beverage trolleys", "Banquet furniture, tables, chairs and accessories", "Catering equipment and food transportation", "Menu stands, display stands and signage"], "m": "CoffeeCart_01"}, {"n": "08", "t": "Front Office, Concierge & Guest Services", "s": "Front office", "items": ["Bellman and luggage trolleys", "Concierge and reception equipment", "Queue management systems and retractable barriers", "Valet parking equipment and key management systems", "Cash counting machines and counterfeit detectors", "Umbrella stands, brochure holders and information displays", "Guest transportation and accessibility equipment"], "m": "vintage_suitcase"}, {"n": "09", "t": "Laundry & Uniform Management", "s": "Laundry", "items": ["Commercial laundry and pressing equipment", "Laundry and linen transportation trolleys", "Garment racks, hangers and storage systems", "Laundry bags, baskets and sorting equipment", "Staff uniforms, workwear and protective clothing", "Laundry chemicals and consumables"], "m": "wicker_basket_01"}, {"n": "10", "t": "Spa, Wellness, Fitness & Recreation", "s": "Spa & fitness", "items": ["Spa and wellness accessories", "Gym and fitness equipment", "Massage tables and treatment room accessories", "Sauna and steam room accessories", "Poolside furniture, towel stations and storage", "Lifeguard, rescue and water safety equipment", "Beach, recreational and outdoor sports equipment"], "m": "wooden_bucket_01"}, {"n": "11", "t": "Landscaping, Gardening & Outdoor", "s": "Landscaping", "items": ["Professional gardening and horticultural tools", "Lawn mowers, grass trimmers and hedge cutters", "Irrigation hoses, sprinklers and watering systems", "Outdoor furniture, umbrellas and shade solutions", "Planters, outdoor waste bins and landscape accessories", "Pest control equipment and accessories"], "m": "watering_can_metal_01"}, {"n": "12", "t": "Material Handling, Warehouse & Back-of-House", "s": "Warehouse", "items": ["Hydraulic pallet trucks, stackers and lifting equipment", "Platform trolleys, hand trucks and utility carts", "Heavy-duty shelving and warehouse racking", "Storage cabinets, lockers and workbenches", "Material handling and transportation equipment", "Plastic pallets, crates and storage containers", "Customised storage and warehouse solutions"], "m": "hand_truck"}, {"n": "13", "t": "Health, Safety, Security & Emergency", "s": "Safety & LOTO", "items": ["Personal protective equipment (PPE)", "Fire safety and emergency response equipment", "First aid kits, AEDs and medical supplies", "Fall protection, confined space and rescue equipment", "Lockout/tagout and electrical safety products", "Safety signage, traffic and parking management", "Security accessories, CCTV and access control", "K-9 handling and operational supplies"], "m": "korean_fire_extinguisher_01"}, {"n": "14", "t": "Waste Management & Sustainability", "s": "Waste", "items": ["Indoor and outdoor waste receptacles", "Recycling and waste segregation stations", "Commercial and industrial waste containers", "Food waste management equipment", "Sanitary waste disposal products", "Environmentally friendly and sustainable alternatives"], "m": "metal_trash_can"}, {"n": "15", "t": "Electrical, Lighting, Electronics & IT", "s": "Electrical & IT", "items": ["Commercial, decorative and industrial lighting", "LED lighting and energy-efficient solutions", "Electrical accessories and distribution equipment", "Extension cables, cable management and connectors", "Batteries, chargers and power backup", "Communication equipment and IT accessories"], "m": "caged_hanging_light"}, {"n": "16", "t": "Retail, Entertainment & Events", "s": "Retail & events", "items": ["Retail display fixtures and visual merchandising", "Exhibition and promotional display equipment", "Crowd control and event management equipment", "Portable staging and event accessories", "Entertainment venue maintenance equipment", "Customised signage, display stands and branded products"], "m": "Megaphone_01"}, {"n": "17", "t": "Office, Administration & Laboratory", "s": "Office & lab", "items": ["Office equipment, stationery and consumables", "Label printers and identification systems", "Filing cabinets, office storage and organisation", "Laboratory equipment and testing instruments", "Water quality testing and monitoring equipment", "Laboratory consumables and specialised accessories"], "m": "industrial_microscope"}, {"n": "18", "t": "Customised OS&E & Special Fabrication", "s": "Fabrication", "items": ["Customised stainless steel and metal fabrication", "Bespoke hospitality and service trolleys", "Customised shelving, cabinets and storage systems", "Hotel-branded products and accessories", "Special manufacturing to approved drawings and specifications", "International sourcing of difficult-to-source products"], "m": "bench_vice_01"}]</script>
 <script src="vendor/lenis.min.js" defer></script>
-<script type="module" src="app.js?v=96a4b553"></script>
+<script type="module" src="app.js?v=53c55979"></script>
 </body>
 </html>
