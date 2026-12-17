@@ -60,14 +60,14 @@ function stage(kind, p, phone) {
   }
   if (phone && kind === 'dept' && band.dept) {
     const b = band.dept, i = dCur;
-    return { kit: { vis: 0, knoll: 1 }, piece: { id: depts[i].m, x: 0, y: b.y - b.g * .32, s: Math.min(1.4, b.g * 2.35), ry: -0.65 + dCur * Math.PI * 2 + p * .8, vis: 1, center: true } };
+    return { kit: { vis: 0, knoll: 1 }, piece: { id: depts[i].m, x: 0, y: b.y - b.g * .22, s: Math.min(2.2, b.g * 3.3), ry: -0.65 + dCur * Math.PI * 2 + p * .8, vis: 1, center: true } };
   }
   switch (kind) {
     case 'cover': return { kit: { x: X(.46, .02), y: X(.1, .6), s: X(1.28, .54), knoll: 0, vis: 1, cols: 4 }, piece: { vis: 0 } };
     case 'knoll': return { kit: { x: X(-.5, 0), y: X(.05, .62), s: X(.64, .62), knoll: sm(map(p, 0, .4)), vis: 1 - map(p, .84, 1), cols: phone ? 2 : 4 }, piece: { vis: 0 } };
     case 'dept': {
       const i = dCur;
-      return { kit: { vis: 0, knoll: 1 }, piece: { id: depts[i].m, x: X(.24, 0), y: X(-.02, .5), s: X(3.2 * W, 1.25), ry: -0.65 + dCur * Math.PI * 2 + p * .8, vis: 1, center: false } };
+      return { kit: { vis: 0, knoll: 1 }, piece: { id: depts[i].m, x: X(.24, 0), y: X(-.02, .5), s: X(3.7 * W, 1.25), ry: -0.65 + dCur * Math.PI * 2 + p * .8, vis: 1, center: false } };
     }
     case 'deliver': return { kit: { vis: 0 }, piece: { id: 'hand_truck', x: X(-.4, 0), y: X(0, .52), s: X(3.4, 1.5), ry: -0.6 + p * 2.4, vis: 1, center: false } };
     default: return { kit: { vis: 0 }, piece: { vis: 0 } };
@@ -390,28 +390,27 @@ addEventListener('pointerdown', () => { held = true; }, true);
 addEventListener('pointerup', () => { held = false; }, true);
 addEventListener('pointercancel', () => { held = false; }, true);
 addEventListener('blur', () => { held = false; });
+const secAt = y => secs.find(x => y >= x.offsetTop - 2 && y < x.offsetTop + x.offsetHeight);
 function pace(now) {
   const dt = Math.min(250, now - lastPace); lastPace = now;
-  if (queued && !busy()) { const q = queued; queued = 0; go(q); }   // a scroll made during the hold after a stop
-  const live = cur >= 0 && cur < beats.length - 1 && !gliding && !queued && !free(1) && !document.hidden && now - restAt > HOLD;
-  const lim = heroBeats.has(beats[cur]) ? 7800 : STORY;
+  if (queued && !busy()) { const q = queued; queued = 0; go(q); }
+  const rest = cur >= 0 && !gliding && !queued && !document.hidden && now - restAt > HOLD;
+  // how we deliver plays each step in full on arrival, then waits for you
+  if (rest && beats[cur] === delBeat) dvT = Math.min(PLAY, dvT + dt);
+  // the story timer runs only on the two repeating reels: the 18 departments and the featured projects
+  const sc = rest ? secAt(beats[cur]) : null, nx = rest && cur < beats.length - 1 ? secAt(beats[cur + 1]) : null;
+  const atD = rest && beats[cur] === deptBeat;
+  const pzAuto = !!(sc && nx && sc.classList.contains('pz') && nx.classList.contains('pz'));
+  const live = (atD && dCur < 17) || pzAuto;
   if (live && !held) story += dt;
   if (edge) {
-    edge.style.setProperty('--t', live ? Math.min(1, story / lim).toFixed(4) : 0);
+    const t = !live ? 0 : atD ? (dCur + Math.min(1, story / DSTEP)) / 18 : Math.min(1, story / STORY);
+    edge.style.setProperty('--t', t.toFixed(4));
     edge.classList.toggle('held', held && live); edge.classList.toggle('gone', !live);
   }
-  if (live && beats[cur] === delBeat) {
-    if (!held) dvT += dt;
-    if (edge) edge.style.setProperty('--t', ((dvCur + Math.min(1, dvT / (PLAY + REST))) / 6).toFixed(4));
-    if (dvT >= PLAY + REST) { if (dvCur < 5) { dvCur++; dvT = 0; } else { dvT = PLAY; story = 0; go(1); } }
-    return;
-  }
-  const atD = live && beats[cur] === deptBeat;
-  if (atD) {
-    const f = Math.min(1, story / DSTEP); if (dBar[dCur]) dBar[dCur].style.setProperty('--f', f.toFixed(3));
-    if (edge) edge.style.setProperty('--t', ((dCur + f) / 18).toFixed(4));
-    if (story >= DSTEP) { story = 0; if (dCur < 17) setDept(dCur + 1); else go(1); }
-  } else if (live && story >= lim) { story = 0; go(1); }
+  if (atD && dBar[dCur]) dBar[dCur].style.setProperty('--f', live ? Math.min(1, story / DSTEP).toFixed(3) : dCur < 17 ? 0 : 1);
+  if (live && atD && story >= DSTEP) { story = 0; setDept(dCur + 1); }
+  else if (live && pzAuto && story >= STORY) { story = 0; go(1); }
   if (scrollY !== lastSY) { lastSY = scrollY; if (!gliding) { movedAt = now; cur = -1; nudge.classList.remove('on'); } }
   if (gliding || !beats.length) return;
   if (cur < 0 && now - movedAt > 260 && !free(1)) glide(nearest(scrollY));

@@ -60,14 +60,14 @@ function stage(kind, p, phone) {
   }
   if (phone && kind === 'dept' && band.dept) {
     const b = band.dept, i = dCur;
-    return { kit: { vis: 0, knoll: 1 }, piece: { id: depts[i].m, x: 0, y: b.y - b.g * .32, s: Math.min(1.4, b.g * 2.35), ry: -0.65 + dCur * Math.PI * 2 + p * .8, vis: 1, center: true } };
+    return { kit: { vis: 0, knoll: 1 }, piece: { id: depts[i].m, x: 0, y: b.y - b.g * .22, s: Math.min(2.2, b.g * 3.3), ry: -0.65 + dCur * Math.PI * 2 + p * .8, vis: 1, center: true } };
   }
   switch (kind) {
     case 'cover': return { kit: { x: X(.46, .02), y: X(.1, .6), s: X(1.28, .54), knoll: 0, vis: 1, cols: 4 }, piece: { vis: 0 } };
     case 'knoll': return { kit: { x: X(-.5, 0), y: X(.05, .62), s: X(.64, .62), knoll: sm(map(p, 0, .4)), vis: 1 - map(p, .84, 1), cols: phone ? 2 : 4 }, piece: { vis: 0 } };
     case 'dept': {
       const i = dCur;
-      return { kit: { vis: 0, knoll: 1 }, piece: { id: depts[i].m, x: X(.24, 0), y: X(-.02, .5), s: X(3.2 * W, 1.25), ry: -0.65 + dCur * Math.PI * 2 + p * .8, vis: 1, center: false } };
+      return { kit: { vis: 0, knoll: 1 }, piece: { id: depts[i].m, x: X(.24, 0), y: X(-.02, .5), s: X(3.7 * W, 1.25), ry: -0.65 + dCur * Math.PI * 2 + p * .8, vis: 1, center: false } };
     }
     case 'deliver': return { kit: { vis: 0 }, piece: { id: 'hand_truck', x: X(-.4, 0), y: X(0, .52), s: X(3.4, 1.5), ry: -0.6 + p * 2.4, vis: 1, center: false } };
     default: return { kit: { vis: 0 }, piece: { vis: 0 } };
@@ -275,6 +275,8 @@ function buildStops() {
   if (keep) cur = Math.max(0, stops.findIndex(s => s.sec === keep.sec && s.p === keep.p));
 }
 const isHero = s => s && s.sec.classList.contains('ch-sign');
+const isPz = s => s && s.sec.classList.contains('pz');
+const PZSTEP = 2000;
 const isFab = s => s && s.sec.classList.contains('ch-fab');
 const isDept = s => s && s.sec.classList.contains('ch-dept');
 const isDel = s => s && s.sec.classList.contains('ch-del');
@@ -387,24 +389,23 @@ function pace(now) {
   step(now);
   if (queued && !busy()) { const q = queued; queued = 0; go(q); }
   const s = stops[cur];
-  const live = s && cur < stops.length - 1 && !anim && !queued && !document.hidden && now - restAt > HOLD;
-  const lim = isHero(s) ? SIGNHOLD : isFab(s) ? 4600 : STORY;
+  const rest = s && !anim && !queued && !document.hidden && now - restAt > HOLD;
+  // how we deliver plays each step in full on arrival, then waits for you
+  if (rest && isDel(s)) { dvT = Math.min(PLAY, dvT + dt); }
+  // the story timer runs only on the two repeating reels: the 18 departments and the featured projects
+  const nx = stops[cur + 1];
+  const pzAuto = isPz(s) && nx && isPz(nx);
+  const live = rest && (isDept(s) && dCur < 17 || pzAuto);
   if (live && !held) story += dt;
   if (edge) {
-    edge.style.setProperty('--t', live ? Math.min(1, story / lim).toFixed(4) : 0);
+    const t = !live ? 0 : isDept(s) ? (dCur + Math.min(1, story / DSTEP)) / 18 : Math.min(1, story / PZSTEP);
+    edge.style.setProperty('--t', t.toFixed(4));
     edge.classList.toggle('held', held && live); edge.classList.toggle('gone', !live);
   }
-  if (live && isDel(s)) {
-    if (!held) dvT += dt;
-    if (edge) edge.style.setProperty('--t', ((dvCur + Math.min(1, dvT / (PLAY + REST))) / 6).toFixed(4));
-    if (dvT >= PLAY + REST) { if (dvCur < 5) { dvCur++; dvT = 0; } else { dvT = PLAY; story = 0; goTo(cur + 1); } }
-    return;
-  }
-  if (live && isDept(s)) {
-    const f = Math.min(1, story / DSTEP); if (dBar[dCur]) dBar[dCur].style.setProperty('--f', f.toFixed(3));
-    if (edge) edge.style.setProperty('--t', ((dCur + f) / 18).toFixed(4));
-    if (story >= DSTEP) { story = 0; if (dCur < 17) setDept(dCur + 1); else goTo(cur + 1); }
-  } else if (live && story >= lim) { story = 0; go(1); }
+  if (isDept(s) && dBar[dCur]) dBar[dCur].style.setProperty('--f', live ? Math.min(1, story / DSTEP).toFixed(3) : dCur < 17 ? 0 : 1);
+  if (!live) return;
+  if (isDept(s) && story >= DSTEP) { story = 0; setDept(dCur + 1); }
+  else if (pzAuto && story >= PZSTEP) { story = 0; goTo(cur + 1); }
 }
 /* ---------- brand wall: endless rows, tiles that keep changing shape ---------- */
 const rail = sel => {
