@@ -1,0 +1,1059 @@
+[
+{
+"page": 17,
+"x": 22,
+"region": "UAE",
+"head": [
+"MARRIOTT AL FORSAN",
+"KHALIFA CITY, ABU DHABI"
+],
+"bg": "Our first hospitality project brought the hotel’s engineering and pool teams into one supply programme at Al Forsan International Sports Resort.",
+"type": "Sports resort",
+"scope": [
+"Hotel engineering equipment",
+"Lifting and maintenance access",
+"Safety, security and pool supplies"
+],
+"slug": "marriott-al-forsan-17",
+"img": {
+"w": 1280,
+"h": 720,
+"sizes": [
+480,
+960
+]
+}
+},
+{
+"page": 18,
+"x": 24,
+"region": "UAE",
+"head": [
+"ETIHAD TOWERS",
+"ABU DHABI"
+],
+"bg": "The hotel operates within a multi-tower development. Its facilities team needs equipment for work at height as well as supplies for the hotel’s leisure areas.",
+"type": "High-rise hotel",
+"scope": [
+"Building engineering equipment",
+"Lifting and access equipment",
+"Workplace protection and pool supplies"
+],
+"slug": "etihad-towers-18",
+"img": {
+"w": 1144,
+"h": 659,
+"sizes": [
+480,
+960
+]
+}
+},
+{
+"page": 19,
+"x": 26,
+"region": "UAE",
+"head": [
+"SEAWORLD ABU DHABI",
+"YAS ISLAND, ABU DHABI"
+],
+"bg": "Maintenance teams work across the attraction’s technical areas and visitor facilities. The supply brief focuses on the equipment they use to reach and service those areas.",
+"type": "Marine attraction",
+"scope": [
+"Technical tools and equipment",
+"Maintenance access equipment",
+"Safety supplies for facilities staff"
+],
+"slug": "seaworld-abu-dhabi-19",
+"img": {
+"w": 846,
+"h": 393,
+"sizes": [
+480
+]
+}
+},
+{
+"page": 20,
+"x": 28,
+"region": "UAE",
+"head": [
+"MODON VELODROME",
+"HUDAYRIYAT ISLAND, ABU DHABI"
+],
+"bg": "The cycling venue’s maintenance brief connects tools for work around the facility with equipment for the workshop.",
+"type": "Sports venue",
+"scope": [
+"Maintenance hand tools",
+"Workshop equipment"
+],
+"slug": "modon-velodrome-20",
+"img": {
+"w": 1920,
+"h": 2013,
+"sizes": [
+480,
+960
+]
+}
+},
+{
+"page": 21,
+"x": 30,
+"region": "UAE",
+"head": [
+"MUSEUM OF THE FUTURE",
+"DUBAI"
+],
+"bg": "Facilities teams maintain the building’s technical spaces alongside public galleries. Their requirements combine engineering equipment with access and protection for maintenance work.",
+"type": "Museum",
+"scope": [
+"Facilities engineering tools",
+"Access equipment",
+"Workplace safety products"
+],
+"slug": "museum-of-the-future-21",
+"img": {
+"w": 791,
+"h": 398,
+"sizes": [
+480
+]
+}
+},
+{
+"page": 22,
+"x": 32,
+"region": "UAE",
+"head": [
+"THE VIEW AT THE PALM",
+"PALM JUMEIRAH, DUBAI"
+],
+"bg": "The observation attraction’s facilities team needs tools for technical maintenance and equipment to access service areas at the venue.",
+"type": "Observation deck",
+"scope": [
+"Engineering tools",
+"Maintenance access equipment",
+"Workplace protection"
+],
+"slug": "the-view-at-the-palm-22",
+"img": {
+"w": 1600,
+"h": 999,
+"sizes": [
+480,
+960
+]
+}
+},
+{
+"page": 23,
+"x": 34,
+"region": "UAE",
+"head": [
+"KIMPTON DUBAI",
+"BUSINESS BAY, DUBAI"
+],
+"bg": "API Hotels & Resorts and IHG’s 280-room hotel project separates reusable tools and equipment from the materials needed for ongoing maintenance.",
+"type": "Hotel development",
+"scope": [
+"Engineering tools",
+"Technical equipment",
+"Maintenance materials"
+],
+"slug": "kimpton-dubai-23",
+"img": null
+},
+{
+"page": 24,
+"x": 36,
+"region": "UAE",
+"head": [
+"KEMPINSKI RESIDENCES",
+"BUSINESS BAY",
+"DUBAI"
+],
+"bg": "The 65-storey development combines apartments and shared amenities. The supply brief covers both building services and the upkeep of communal leisure areas.",
+"type": "Serviced residences",
+"scope": [
+"Engineering and lifting equipment",
+"Access, safety and security products",
+"Pool operating supplies"
+],
+"slug": "kempinski-residences-24",
+"img": {
+"w": 1677,
+"h": 2560,
+"sizes": [
+480,
+960
+]
+}
+},
+{
+"page": 25,
+"x": 38,
+"region": "UAE",
+"head": [
+"INTERCONTINENTAL",
+"RESIDENCES",
+"BUSINESS BAY, DUBAI"
+],
+"bg": "Apartment upkeep and the maintenance of communal facilities form two parts of the technical brief for this API and IHG development.",
+"type": "Serviced residences",
+"scope": [
+"Engineering and maintenance equipment",
+"Lifting and access equipment",
+"Safety products and pool supplies"
+],
+"slug": "intercontinental-25",
+"img": {
+"w": 1200,
+"h": 675,
+"sizes": [
+480,
+960
+]
+}
+},
+{
+"page": 26,
+"x": 40,
+"region": "UAE",
+"head": [
+"HYDE DUBAI",
+"BUSINESS BAY, DUBAI"
+],
+"bg": "The hotel combines accommodation, restaurants and social spaces. Technical teams need equipment to move materials through service areas and maintain guest facilities.",
+"type": "Lifestyle hotel",
+"scope": [
+"Engineering tools",
+"Lifting and access equipment",
+"Security, safety and pool supplies"
+],
+"slug": "hyde-dubai-26",
+"img": {
+"w": 1800,
+"h": 1200,
+"sizes": [
+480,
+960
+]
+}
+},
+{
+"page": 27,
+"x": 42,
+"region": "UAE",
+"head": [
+"MAMA SHELTER DUBAI",
+"BUSINESS BAY, DUBAI"
+],
+"bg": "Dining and social areas share back-of-house services with the accommodation floors. The brief includes equipment for moving materials and maintaining these spaces.",
+"type": "Lifestyle hotel",
+"scope": [
+"Technical equipment",
+"Access and material handling",
+"Safety products and pool supplies"
+],
+"slug": "mama-shelter-dubai-27",
+"img": {
+"w": 1200,
+"h": 1600,
+"sizes": [
+480,
+960
+]
+}
+},
+{
+"page": 28,
+"x": 44,
+"region": "UAE",
+"head": [
+"HOTEL INDIGO DUBAI",
+"DOWNTOWN",
+"BUSINESS BAY, DUBAI"
+],
+"bg": "The property’s engineering team looks after guest spaces and building services. The leisure team has a separate requirement for pool operations.",
+"type": "Boutique hotel",
+"scope": [
+"Engineering tools and equipment",
+"Maintenance access and security",
+"Workplace safety and pool supplies"
+],
+"slug": "hotel-indigo-dubai-28",
+"img": {
+"w": 800,
+"h": 951,
+"sizes": [
+480
+]
+}
+},
+{
+"page": 29,
+"x": 46,
+"region": "UAE",
+"head": [
+"DAMAC PARAMOUNT",
+"BUSINESS BAY, DUBAI"
+],
+"bg": "Behind the cinema-inspired interiors, the hotel’s technical brief covers workshop tasks, lifting and day-to-day access to service areas.",
+"type": "Hotel and entertainment",
+"scope": [
+"Hotel engineering equipment",
+"Lifting and access equipment",
+"Safety, security and pool supplies"
+],
+"slug": "damac-paramount-29",
+"img": {
+"w": 206,
+"h": 341,
+"sizes": [
+480
+]
+}
+},
+{
+"page": 30,
+"x": 48,
+"region": "UAE",
+"head": [
+"PREMIER INN IBN BATTUTA",
+"DUBAI"
+],
+"bg": "The hotel connects to Ibn Battuta Mall and nearby transport links. Its maintenance brief covers technical work in the hotel and the movement of equipment between service areas.",
+"type": "City hotel",
+"scope": [
+"Engineering tools",
+"Access and handling equipment",
+"Safety products and pool supplies"
+],
+"slug": "premier-inn-ibn-battuta-30",
+"img": {
+"w": 522,
+"h": 560,
+"sizes": [
+480
+]
+}
+},
+{
+"page": 31,
+"x": 50,
+"region": "UAE",
+"head": [
+"DOUBLETREE BY HILTON AL",
+"JADAF",
+"DUBAI"
+],
+"bg": "The hotel sits between the airport and Downtown Dubai. The supply schedule groups building maintenance and material handling alongside the hotel’s leisure requirements.",
+"type": "City hotel",
+"scope": [
+"Engineering and handling equipment",
+"Maintenance access equipment",
+"Security, safety and pool supplies"
+],
+"slug": "doubletree-by-hilton-al-31",
+"img": {
+"w": 362,
+"h": 452,
+"sizes": [
+480
+]
+}
+},
+{
+"page": 32,
+"x": 52,
+"region": "UAE",
+"head": [
+"KHALIDIA PALACE HOTEL",
+"DEIRA, DUBAI"
+],
+"bg": "The Deira property combines guest accommodation with shared facilities. Maintenance teams require lifting and access equipment for building services, while the pool team manages water recreation areas.",
+"type": "City hotel",
+"scope": [
+"Engineering equipment",
+"Lifting and maintenance access",
+"Hotel safety and pool care supplies"
+],
+"slug": "khalidia-palace-hotel-32",
+"img": {
+"w": 723,
+"h": 729,
+"sizes": [
+480
+]
+}
+},
+{
+"page": 33,
+"x": 54,
+"region": "UAE",
+"head": [
+"SO/ UPTOWN DUBAI",
+"UPTOWN DISTRICT, DUBAI"
+],
+"bg": "Accommodation, dining and guest facilities occupy a high-rise setting. The engineering brief combines tools for building services with equipment for maintenance access.",
+"type": "Tower hotel",
+"scope": [
+"Engineering tools",
+"Lifting and access equipment",
+"Workplace safety and pool supplies"
+],
+"slug": "so-uptown-dubai-33",
+"img": {
+"w": 782,
+"h": 768,
+"sizes": [
+480
+]
+}
+},
+{
+"page": 34,
+"x": 56,
+"region": "UAE",
+"head": [
+"CENTARA MIRAGE BEACH",
+"RESORT",
+"DUBAI"
+],
+"bg": "The resort combines hotel rooms with outdoor water attractions. Its supply programme covers accommodation upkeep and the equipment needed for pool operations.",
+"type": "Family resort",
+"scope": [
+"Resort engineering equipment",
+"Access, safety and security products",
+"Pool operating supplies"
+],
+"slug": "centara-mirage-beach-34",
+"img": {
+"w": 512,
+"h": 640,
+"sizes": [
+480
+]
+}
+},
+{
+"page": 35,
+"x": 58,
+"region": "UAE",
+"head": [
+"MÖVENPICK RESORT AL",
+"MARJAN ISLAND",
+"RAS AL KHAIMAH"
+],
+"bg": "Rooms, suites, dining venues and family pools share a beachfront site. The supply brief combines resort maintenance with a dedicated pool operations category.",
+"type": "Beach resort",
+"scope": [
+"Engineering tools",
+"Access and safety equipment",
+"Pool maintenance supplies"
+],
+"slug": "movenpick-resort-al-35",
+"img": {
+"w": 888,
+"h": 375,
+"sizes": [
+480
+]
+}
+},
+{
+"page": 36,
+"x": 60,
+"region": "UAE",
+"head": [
+"HAMPTON BY HILTON MARJAN",
+"ISLAND",
+"RAS AL KHAIMAH"
+],
+"bg": "The hotel’s family accommodation and beachfront facilities require tools for everyday maintenance and equipment for moving materials in service areas.",
+"type": "Beachfront hotel",
+"scope": [
+"Tools and operating equipment",
+"Lifting and access equipment",
+"Workplace protection and pool supplies"
+],
+"slug": "hampton-by-hilton-marjan-36",
+"img": {
+"w": 780,
+"h": 431,
+"sizes": [
+480
+]
+}
+},
+{
+"page": 37,
+"x": 62,
+"region": "UAE",
+"head": [
+"SAIJ MOUNTAIN LODGE BY",
+"MANTIS",
+"JEBEL JAIS, RAS AL KHAIMAH"
+],
+"bg": "The mountain setting brings material handling and access into the same plan as engineering work and daily hotel operations.",
+"type": "Mountain lodge",
+"scope": [
+"Engineering tools and equipment",
+"Material handling and access",
+"Safety and hospitality operating supplies"
+],
+"slug": "saij-mountain-lodge-by-37",
+"img": {
+"w": 2000,
+"h": 1125,
+"sizes": [
+480,
+960
+]
+}
+},
+{
+"page": 38,
+"x": 64,
+"region": "UAE",
+"head": [
+"ROVE AL MARJAN ISLAND",
+"RAS AL KHAIMAH"
+],
+"bg": "The children’s facilities have a dedicated supply list. Activity materials, furniture and storage are grouped for the staff who manage supervised play.",
+"type": "Family facilities",
+"scope": [
+"Games, puzzles and craft supplies",
+"Child-sized tables and seating",
+"Toy bins and activity organisers"
+],
+"slug": "rove-al-marjan-island-38",
+"img": {
+"w": 1920,
+"h": 1080,
+"sizes": [
+480,
+960
+]
+}
+},
+{
+"page": 39,
+"x": 66,
+"region": "UAE",
+"head": [
+"SOFITEL AL HAMRA BEACH",
+"RESORT",
+"RAS AL KHAIMAH"
+],
+"bg": "Technical service areas and outdoor leisure facilities share a beachfront property. The maintenance schedule combines equipment for building upkeep with pool operations.",
+"type": "Beach resort",
+"scope": [
+"Engineering equipment",
+"Lifting and access equipment",
+"Safety products and pool supplies"
+],
+"slug": "sofitel-al-hamra-beach-39",
+"img": {
+"w": 1900,
+"h": 1063,
+"sizes": [
+480,
+960
+]
+}
+},
+{
+"page": 40,
+"x": 68,
+"region": "UAE",
+"head": [
+"SO/ RAS AL KHAIMAH",
+"AL MARJAN ISLAND, RAS AL KHAIMAH"
+],
+"bg": "The resort has two distinct supply schedules. The team keeps children’s activity materials and medical equipment separate during selection, packing and client inspection.",
+"type": "Coastal resort",
+"scope": [
+"Children’s activity supplies",
+"Family facility accessories",
+"Hotel medical equipment"
+],
+"slug": "so-ras-al-khaimah-40",
+"img": {
+"w": 577,
+"h": 768,
+"sizes": [
+480
+]
+}
+},
+{
+"page": 41,
+"x": 70,
+"region": "SAUDI ARABIA",
+"head": [
+"W HOTEL KAFD",
+"KING ABDULLAH FINANCIAL DISTRICT, RIYADH"
+],
+"bg": "The hotel’s 15 departmental categories range from loss prevention and engineering supervision to laundry, pool care and office supplies.",
+"type": "Hotel development",
+"scope": [
+"Plumbing, HVAC, electrical and kitchen service tools",
+"Carpentry, painting and workshop equipment",
+"Cleaning, laundry, tailoring and pool supplies",
+"Loss prevention, office and general supplies"
+],
+"slug": "w-hotel-kafd-41",
+"img": {
+"w": 660,
+"h": 517,
+"sizes": [
+480
+]
+}
+},
+{
+"page": 42,
+"x": 72,
+"region": "SAUDI ARABIA",
+"head": [
+"VOCO MAKKAH",
+"MAKKAH"
+],
+"bg": "The hotel accommodates individual travellers, families and groups. Its facilities teams require tools to service guest areas and maintain the building’s operating systems.",
+"type": "City hotel",
+"scope": [
+"Engineering equipment",
+"Maintenance access equipment",
+"Safety products and pool supplies"
+],
+"slug": "voco-makkah-42",
+"img": {
+"w": 789,
+"h": 536,
+"sizes": [
+480
+]
+}
+},
+{
+"page": 43,
+"x": 74,
+"region": "SAUDI ARABIA",
+"head": [
+"NOVOTEL DHAHRAN HOTEL &",
+"RESIDENCES",
+"AMAAD BUSINESS PARK, DHAHRAN"
+],
+"bg": "Hotel rooms and serviced apartments share dining, meeting and leisure facilities. The supply brief covers technical upkeep across these areas.",
+"type": "Hotel and residences",
+"scope": [
+"Technical tools and equipment",
+"Access, safety and security products",
+"Pool operating supplies"
+],
+"slug": "novotel-dhahran-hotel-43",
+"img": {
+"w": 1024,
+"h": 768,
+"sizes": [
+480,
+960
+]
+}
+},
+{
+"page": 44,
+"x": 9,
+"region": "SAUDI ARABIA",
+"head": [
+"QIDDIYA GOLF COURSE",
+"RIYADH"
+],
+"bg": "The course facilities require technical maintenance, lifting and workplace protection. The wider Qiddiya Investment Company brief also includes hospitality operating supplies and equipment.",
+"type": "Golf and leisure",
+"scope": [
+"Engineering and maintenance equipment",
+"Lifting and access equipment",
+"Workplace protection"
+],
+"slug": "qiddiya-golf-course-44",
+"img": {
+"w": 950,
+"h": 534,
+"sizes": [
+480
+]
+}
+},
+{
+"page": 45,
+"x": 77,
+"region": "SAUDI ARABIA",
+"head": [
+"THE RITZ-CARLTON, AMAALA",
+"RED SEA COAST"
+],
+"bg": "The hotel brief covers engineering and leisure facilities at the coastal resort. The destination’s medical equipment follows a separate programme across the development.",
+"type": "Luxury resort",
+"scope": [
+"Hotel engineering equipment",
+"Handling and maintenance access",
+"Safety and pool operating supplies"
+],
+"slug": "the-ritz-carlton-amaala-45",
+"img": {
+"w": 1200,
+"h": 800,
+"sizes": [
+480,
+960
+]
+}
+},
+{
+"page": 46,
+"x": 79,
+"region": "SAUDI ARABIA",
+"head": [
+"AMAALA YACHT CLUB",
+"RED SEA COAST"
+],
+"bg": "The waterfront facility needs tools for technical upkeep and equipment to move materials through marina service areas.",
+"type": "Marina and hospitality",
+"scope": [
+"Engineering tools",
+"Material handling and maintenance access",
+"Safety products for service teams"
+],
+"slug": "amaala-yacht-club-46",
+"img": {
+"w": 1363,
+"h": 681,
+"sizes": [
+480,
+960
+]
+}
+},
+{
+"page": 47,
+"x": 81,
+"region": "SAUDI ARABIA",
+"head": [
+"CORALLIUM MARINE LIFE",
+"INSTITUTE",
+"AMAALA, RED SEA COAST"
+],
+"bg": "The laboratory team specifies instruments and consumables separately from engineering tools. Each specialist item remains identifiable during packing, delivery and inspection.",
+"type": "Marine research",
+"scope": [
+"Laboratory instruments and equipment",
+"Specialist laboratory consumables",
+"Engineering tools and equipment"
+],
+"slug": "corallium-marine-life-47",
+"img": {
+"w": 1200,
+"h": 769,
+"sizes": [
+480,
+960
+]
+}
+},
+{
+"page": 48,
+"x": 83,
+"region": "SAUDI ARABIA",
+"head": [
+"CLINIQUE LA PRAIRIE",
+"AMAALA, RED SEA COAST"
+],
+"bg": "The wellness resort’s facilities brief covers building maintenance, access and staff safety. Medical equipment is coordinated separately across the destination.",
+"type": "Health resort",
+"scope": [
+"Engineering equipment",
+"Lifting and maintenance access",
+"Workplace safety products"
+],
+"slug": "clinique-la-prairie-48",
+"img": {
+"w": 1200,
+"h": 824,
+"sizes": [
+480,
+960
+]
+}
+},
+{
+"page": 49,
+"x": 85,
+"region": "SAUDI ARABIA",
+"head": [
+"SEVEN ABHA",
+"ABHA"
+],
+"bg": "The site’s heavy-duty equipment list includes a ride-on pallet truck rated for 3,000 kg. The maintenance list also specifies lubricants and bonding products.",
+"type": "Entertainment destination",
+"scope": [
+"3,000 kg ride-on pallet truck",
+"Maintenance lubricants",
+"Loctite products"
+],
+"slug": "seven-abha-49",
+"img": {
+"w": 581,
+"h": 436,
+"sizes": [
+480
+]
+}
+},
+{
+"page": 50,
+"x": 87,
+"region": "SAUDI ARABIA",
+"head": [
+"SEVEN AL HAMRA",
+"AL HAMRA"
+],
+"bg": "This site forms part of Saudi Entertainment Ventures’ five-location programme. Across the programme, ride maintenance teams require testing tools, lubricants and ride test dummies.",
+"type": "Entertainment destination",
+"scope": [
+"Site scope • Engineering supplies",
+"Site scope • Heavy-duty equipment"
+],
+"slug": "seven-al-hamra-50",
+"img": {
+"w": 581,
+"h": 392,
+"sizes": [
+480
+]
+}
+},
+{
+"page": 51,
+"x": 89,
+"region": "SAUDI ARABIA",
+"head": [
+"SEVEN YANBU",
+"YANBU"
+],
+"bg": "The site’s maintenance list specifies separate lubricants for gearboxes and chains, alongside fastening products for technical teams.",
+"type": "Entertainment destination",
+"scope": [
+"Industrial grease and gearbox oil",
+"Chain lubricant and safety lock wire",
+"Loctite 243"
+],
+"slug": "seven-yanbu-51",
+"img": {
+"w": 582,
+"h": 392,
+"sizes": [
+480
+]
+}
+},
+{
+"page": 52,
+"x": 91,
+"region": "SAUDI ARABIA",
+"head": [
+"SEVEN TABUK",
+"TABUK"
+],
+"bg": "The warehouse brief includes shelving measuring 2,000 × 2,000 × 600 mm, with a specified load of 300 kg per shelf. Installation planning covers rack locations and access to the stores.",
+"type": "Entertainment destination",
+"scope": [
+"Heavy-duty shelving and racking",
+"Engineering supplies",
+"Heavy-duty equipment"
+],
+"slug": "seven-tabuk-52",
+"img": {
+"w": 900,
+"h": 506,
+"sizes": [
+480
+]
+}
+},
+{
+"page": 53,
+"x": 93,
+"region": "SAUDI ARABIA",
+"head": [
+"SEVEN MADINAH",
+"MADINAH"
+],
+"bg": "This site is part of the five-location entertainment programme. Shared workshop requirements across the programme include cabinets, trolleys, racking and spill containment equipment.",
+"type": "Entertainment destination",
+"scope": [
+"Site scope • Engineering supplies",
+"Site scope • Heavy-duty equipment"
+],
+"slug": "seven-madinah-53",
+"img": {
+"w": 900,
+"h": 506,
+"sizes": [
+480
+]
+}
+},
+{
+"page": 54,
+"x": 95,
+"region": "QATAR",
+"head": [
+"WALDORF ASTORIA DOHA",
+"LUSAIL",
+"LUSAIL"
+],
+"bg": "The property brings rooms, villas and family pools together on a private beach. Engineering and pool teams have distinct requirements for maintenance and leisure operations.",
+"type": "Beach resort",
+"scope": [
+"Hotel tools and equipment",
+"Lifting and maintenance access",
+"Safety, security and pool supplies"
+],
+"slug": "waldorf-astoria-doha-54",
+"img": {
+"w": 836,
+"h": 560,
+"sizes": [
+480
+]
+}
+},
+{
+"page": 55,
+"x": 97,
+"region": "QATAR",
+"head": [
+"CENTURY MARINA HOTEL",
+"LUSAIL",
+"LUSAIL"
+],
+"bg": "The hotel’s engineering team uses workshop equipment for technical upkeep and access equipment for work around the property. The pool team has its own supply category.",
+"type": "City hotel",
+"scope": [
+"Engineering and workshop equipment",
+"Access and safety equipment",
+"Pool operating supplies"
+],
+"slug": "century-marina-hotel-55",
+"img": {
+"w": 543,
+"h": 353,
+"sizes": [
+480
+]
+}
+},
+{
+"page": 56,
+"x": 99,
+"region": "QATAR",
+"head": [
+"RIXOS HOTEL GROUP",
+"QATAR"
+],
+"bg": "Each property follows its own material schedule. Hotel departments identify their requirements for engineering work, handling, staff protection and pool operations.",
+"type": "Hotel portfolio",
+"scope": [
+"Engineering tools",
+"Access and handling equipment",
+"Safety, security and pool supplies"
+],
+"slug": "rixos-hotel-group-56",
+"img": {
+"w": 845,
+"h": 480,
+"sizes": [
+480
+]
+}
+},
+{
+"page": 57,
+"x": 101,
+"region": "QATAR",
+"head": [
+"KITE BEACH RESORT",
+"QATAR"
+],
+"bg": "The resort’s supply brief covers accommodation upkeep and leisure maintenance. The pool category runs alongside access equipment and protection for the technical team.",
+"type": "Beach resort",
+"scope": [
+"Resort tools and equipment",
+"Lifting and access equipment",
+"Safety products and pool supplies"
+],
+"slug": "kite-beach-resort-57",
+"img": {
+"w": 695,
+"h": 228,
+"sizes": [
+480
+]
+}
+},
+{
+"page": 58,
+"x": 103,
+"region": "AFRICA",
+"head": [
+"KEMPINSKI HOTEL",
+"BRAZZAVILLE",
+"BRAZZAVILLE, REPUBLIC OF THE CONGO"
+],
+"bg": "The property sits on the Congo River. Its four supply categories bring engineering, access, workplace protection and leisure operations into one hotel schedule.",
+"type": "Riverside hotel",
+"scope": [
+"Engineering tools and equipment",
+"Lifting and access equipment",
+"Safety, security and pool supplies"
+],
+"slug": "kempinski-hotel-58",
+"img": {
+"w": 2000,
+"h": 1333,
+"sizes": [
+480,
+960
+]
+}
+},
+{
+"page": 59,
+"x": 105,
+"region": "AFRICA",
+"head": [
+"WALDORF ASTORIA",
+"SEYCHELLES PLATTE ISLAND",
+"SEYCHELLES"
+],
+"bg": "The team tracks medical equipment separately from the island resort’s operating supplies and prepares each consignment around the receiving arrangements on the island.",
+"type": "Private island resort",
+"scope": [
+"Engineering and access equipment",
+"Safety products and pool supplies",
+"Hotel medical equipment"
+],
+"slug": "waldorf-astoria-59",
+"img": {
+"w": 1900,
+"h": 1063,
+"sizes": [
+480,
+960
+]
+}
+}
+]
