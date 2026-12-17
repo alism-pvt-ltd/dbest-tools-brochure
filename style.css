@@ -247,6 +247,12 @@ h2{font-size:clamp(30px,3.3vw,52px);line-height:1.06;font-weight:680;font-stretc
 .st-b span{display:block;font-size:14.5px;color:var(--mute);max-height:0;overflow:hidden;transition:max-height .5s var(--ease)}
 .steps li.now .st-b span{max-height:64px}
 
+/* ---------- pacing cue ---------- */
+.folio-r{display:flex;align-items:center}
+.fo-nudge{width:0;height:20px;margin-left:0;border-radius:50%;background:var(--red);position:relative;overflow:hidden;transition:width .4s var(--ease),margin .4s var(--ease)}
+.fo-nudge::after{content:"";position:absolute;left:50%;top:50%;width:6px;height:6px;border-right:2px solid #fff;border-bottom:2px solid #fff;translate:-50% -70%;rotate:45deg;animation:nud 1.3s ease-in-out infinite}
+.fo-nudge.on{width:20px;margin-left:10px}
+@keyframes nud{50%{translate:-50% -30%}}
 /* ---------- 07 sign-off: the mark builds itself ---------- */
 .ch-sign .stick{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(24px,5vh,48px)}
 .frag{position:absolute;inset:0;width:100%;height:100%}
@@ -285,20 +291,21 @@ h2{font-size:clamp(30px,3.3vw,52px);line-height:1.06;font-weight:680;font-stretc
 }
 
 /* ---------- phone: object above, page text below ---------- */
-@media (max-width:699px){
+@media (max-width:699px), (max-aspect-ratio:4/5) and (max-width:1199px){
   body{font-size:16px}
   .folio{padding:12px 16px}
   .lg-dbest{height:22px}
   .folio-r{font-size:12px}
   #fo-t{max-width:44vw;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .folio-bar{left:16px;right:16px}
-  .pane{left:20px!important;right:20px!important;width:auto;top:auto;bottom:0;justify-content:flex-end;padding:0 0 26px}
-  .pane::before{content:"";position:absolute;left:-20px;right:-20px;bottom:0;top:-70px;z-index:-1;background:linear-gradient(rgba(243,241,236,0),var(--paper) 70px)}
+  .pane{left:20px!important;right:20px!important;width:auto;top:42svh;bottom:0;justify-content:flex-end;padding:0 0 22px}
+  .ch-dept .pane{top:46svh}
+  .pane::before{content:"";position:absolute;left:-20px;right:-20px;bottom:0;top:-24px;z-index:-1;background:linear-gradient(rgba(243,241,236,0),var(--paper) 24px)}
   .cn{margin-bottom:12px;font-size:13px}
   h2{font-size:27px}
-  .ch-cover .stick{padding:0 20px 28px}
+  .ch-cover .stick{padding:42svh 20px 26px}
   .cv{max-width:none}
-  .cv-h{font-size:clamp(40px,12.4vw,58px)}
+  .cv-h{font-size:clamp(38px,min(12.4vw,7.4svh),60px)}
   .cv-s{font-size:16px}
   .cue{display:none}
   .scrub{font-size:21px;line-height:1.2}
@@ -353,12 +360,18 @@ h2{font-size:clamp(30px,3.3vw,52px);line-height:1.06;font-weight:680;font-stretc
   .st-b b{font-size:15.5px}
   .st-b span{font-size:13px}
   .lead{font-size:14px;margin-top:4px}
-  .dv{left:12px;right:12px;width:auto;top:58px;bottom:auto;height:44vh}
+  .dv{left:12px;right:12px;width:auto;top:54px;bottom:auto;height:46svh}
+  .dv-pane{top:calc(54px + 46svh + 6px)!important;justify-content:flex-start}
+  .dv-pane .lead{display:none}
+  .dv-pane .steps li:not(.now){display:none}
+  .dv-pane .steps{padding-left:0;margin-top:8px}.dv-pane .steps::before,.dv-pane .steps::after{display:none}
+  .dv-pane .st-n{display:none}
+  .dv-pane .steps li.now .st-b b{font-size:19px}
+  .dv-pane .steps li.now .st-b span{font-size:14.5px;max-height:none}
+  .vg .t-b{font-size:21px}.vg .t-k{font-size:16px}
   .dv-k{font-size:13px;height:26px}.dv-k b{height:22px;min-width:34px;font-size:11px}
   .dv-pane h2{font-size:22px}
   .dv-pane .cn{display:none}
-  .dv-pane .st-b span{font-size:12.5px}
-  .dv-pane .steps li:not(.now) .st-b b{font-size:13.5px}
   .sign-logo{width:86vw}
   .sign-t{font-size:17px;gap:8px}
   .card-g{grid-template-columns:1fr}
@@ -366,9 +379,38 @@ h2{font-size:clamp(30px,3.3vw,52px);line-height:1.06;font-weight:680;font-stretc
 }
 
 .gl-off #gl{display:none}
+/* tall tablets: the stacked layout, set larger */
+@media (min-width:700px) and (max-width:1199px) and (max-aspect-ratio:4/5){
+  .pane{left:6vw!important;right:6vw!important}
+  h2{font-size:40px}.cn{font-size:15px}
+  .cv-h{font-size:clamp(60px,10vw,104px)}.cv-s{font-size:20px;max-width:40ch}
+  .ch-cover .stick{padding-left:6vw;padding-right:6vw}
+  .scrub{font-size:32px}.stats dt{font-size:40px}.stats dd{font-size:15px}.pillars b{font-size:15px}
+  .d-head{font-size:28px}#d-n{font-size:84px}#d-t{font-size:30px}#d-i li{font-size:17px}
+  .work-h{font-size:72px}
+  .pz-n{font-size:72px}.pz-sc li{font-size:18px}.pz-bg{display:block}
+  .br-head h2{font-size:38px}.bg-g ul{grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}.bg-g li{height:64px}.bl{height:calc(var(--h,24px) * .8)}.mk-type.bl{font-size:12px}.bg-h{font-size:15px}
+  .pa-p{font-size:19px}.rg li{font-size:15px}.pa-c{font-size:16px}
+  .dv{left:6vw;right:6vw;height:56svh}.dv-pane{top:calc(54px + 56svh + 14px)!important}.dv-pane h2{font-size:34px}.dv-pane .steps li.now .st-b b{font-size:26px}.dv-pane .steps li.now .st-b span{font-size:18px}
+  .back h2{font-size:56px}
+}
+/* short, wide screens: phones held sideways, small laptop windows */
+@media (max-height:520px) and (min-width:700px){
+  .folio{padding:8px var(--pad) 8px}
+  .cue{display:none}
+  .pane{padding:52px 0 14px}
+  .ch-brands .stick{padding:50px var(--pad) 10px}
+  .br-head h2{font-size:22px}.br-head .cn{display:none}
+  .brands{margin-top:8px}
+  .bg-g{padding:3px 0}
+  .bg-g li{height:32px;padding:4px 8px;border-radius:8px}
+  .bl{height:calc(var(--h,24px) * .62)}
+  .ch-parent .stick{padding:48px var(--pad) 10px}
+  .dv{top:46px;bottom:10px}
+}
 @media (prefers-reduced-motion:reduce){
   [data-in]{transition:none;filter:none}
   .cue-l::after,.dept.flip *{animation:none!important}
   .rg li,.bg-g li,.pz-meta>*,.pz-side>*,.vg{transition:none}
-  .vg *{animation:none!important}
+  .vg *,.fo-nudge::after{animation:none!important}
 }

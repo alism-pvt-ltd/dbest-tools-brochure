@@ -33,13 +33,13 @@ let scene = null;
 })();
 
 function stage(kind, p, phone) {
-  const X = (d, m) => (phone ? m : d);
+  const X = (d, m) => (phone ? m : d), W = Math.min(1, 1.75 / (innerWidth / innerHeight));
   switch (kind) {
-    case 'cover': return { kit: { x: X(.46, .04), y: X(.04, .74), s: X(1.4, .46), knoll: 0, vis: 1, cols: 4 }, piece: { vis: 0 } };
-    case 'knoll': return { kit: { x: X(-.5, 0), y: X(.05, .5), s: X(.64, .56), knoll: sm(map(p, 0, .4)), vis: 1 - map(p, .84, 1), cols: phone ? 2 : 4 }, piece: { vis: 0 } };
+    case 'cover': return { kit: { x: X(.46, .02), y: X(.04, .6), s: X(1.4, .54), knoll: 0, vis: 1, cols: 4 }, piece: { vis: 0 } };
+    case 'knoll': return { kit: { x: X(-.5, 0), y: X(.05, .62), s: X(.64, .62), knoll: sm(map(p, 0, .4)), vis: 1 - map(p, .84, 1), cols: phone ? 2 : 4 }, piece: { vis: 0 } };
     case 'dept': {
       const i = Math.min(17, Math.floor(clamp(p * 1.04 - .01) * 18));
-      return { kit: { vis: 0, knoll: 1 }, piece: { id: depts[i].m, x: X(.24, 0), y: X(-.02, .4), s: X(3.6, 1.9), ry: p * 18 - .5, vis: 1 } };
+      return { kit: { vis: 0, knoll: 1 }, piece: { id: depts[i].m, x: X(.24, 0), y: X(-.02, .5), s: X(3.6 * W, 1.25), ry: p * 18 - .5, vis: 1 } };
     }
     case 'deliver': return { kit: { vis: 0 }, piece: { id: 'hand_truck', x: X(-.4, 0), y: X(0, .52), s: X(3.4, 1.5), ry: -0.6 + p * 2.4, vis: 1 } };
     default: return { kit: { vis: 0 }, piece: { vis: 0 } };
@@ -57,6 +57,7 @@ function showDept(i) {
     (d.items.length > 5 ? `<li class="more" style="--i:5">+ ${d.items.length - 5} more lines</li>` : '');
   dIdx.forEach((li, k) => li.classList.toggle('on', k === i));
   dPanel.classList.remove('flip'); void dPanel.offsetWidth; dPanel.classList.add('flip');
+  fitAll();
 }
 
 /* ---------- 06 how we deliver: six drawn scenes, each scrubbed by its own share of the scroll ---------- */
@@ -78,6 +79,7 @@ function deliver(p) {
   if (s !== lastStep) {
     lastStep = s; dvN.textContent = String(s + 1).padStart(2, '0'); dvL.textContent = DV[s];
     dvK.classList.remove('flip'); void dvK.offsetWidth; dvK.classList.add('flip');
+    fitAll();
   }
 }
 
@@ -90,7 +92,7 @@ const frag = (() => {
   function build() {
     dpr = Math.min(2, devicePixelRatio || 1);
     W = innerWidth; H = innerHeight; cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    const lw = Math.min(W * (W < 700 ? .86 : .72), 980), lh = lw * 632 / 2088;
+    const lw = Math.min(W * (W < 700 || W / H <= .8 ? .86 : .72), 980), lh = lw * 632 / 2088;
     const cell = Math.max(4, Math.round(lw / (W < 700 ? 95 : 150)));
     const oc = document.createElement('canvas'); oc.width = Math.ceil(lw); oc.height = Math.ceil(lh);
     const o = oc.getContext('2d'); o.drawImage(img, 0, 0, lw, lh);
@@ -137,7 +139,7 @@ const counter = $('.ct');
 let lastSec = null;
 
 function tick() {
-  const vh = innerHeight, phone = innerWidth < 700;
+  const vh = innerHeight, phone = innerWidth < 700 || (innerWidth < 1200 && innerWidth / innerHeight <= .8);
   let active = secs[0], activeP = 0, activeZ = 0;
   for (const sec of secs) {
     const r = sec.getBoundingClientRect();
@@ -177,7 +179,99 @@ function tick() {
   if (scene) { scene.set(stage(active.dataset.scene || 'none', activeP, phone)); scene.frame(); }
 }
 
-function raf(t) { lenis && lenis.raf(t); tick(); requestAnimationFrame(raf); }
+/* ---------- fit: every text block shrinks to fit the screen it is on, never overflowing or overlapping ---------- */
+const fits = $$('[data-fit]');
+function fitAll() {
+  const vh = innerHeight;
+  for (const el of fits) {
+    el.style.zoom = '';
+    const mode = el.dataset.fit;
+    let need, avail;
+    if (mode === 'self') {
+      const cs = getComputedStyle(el);
+      avail = el.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom);
+      need = 0;
+      for (const k of el.children) {
+        const c = getComputedStyle(k);
+        if (c.position === 'absolute' || c.display === 'none') continue;
+        need += k.offsetHeight + parseFloat(c.marginTop) + parseFloat(c.marginBottom);
+      }
+    } else if (mode === 'abs') {
+      avail = vh - 72 - parseFloat(getComputedStyle(el).bottom || 0);
+      need = el.offsetHeight;
+    } else {
+      const box = el.parentElement, cs = getComputedStyle(box);
+      avail = box.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom);
+      need = el.offsetHeight;
+    }
+    const z = Math.max(.45, Math.min(1, (avail - 6) / Math.max(1, need)));
+    if (z < .995) el.style.zoom = z.toFixed(3);
+  }
+}
+
+/* ---------- pacing: each chapter has stop points; when you pause near one, the page settles onto it ---------- */
+const nudge = $('#nudge');
+let beats = [];
+function buildBeats() {
+  beats = [];
+  for (const sec of secs) {
+    const b = sec.dataset.beats; if (b == null) continue;
+    const span = Math.max(0, sec.offsetHeight - innerHeight), top = sec.offsetTop;
+    let ps;
+    if (b === 'dept') ps = Array.from({ length: 18 }, (_, i) => ((i + .5) / 18 + .01) / 1.04);
+    else if (b === 'del') ps = Array.from({ length: 6 }, (_, i) => .03 + (i + .86) / 6 * .92);
+    else ps = b.split(',').map(Number);
+    for (const p of ps) beats.push(Math.round(top + p * span));
+  }
+  beats.sort((a, b) => a - b);
+}
+let lastMove = performance.now(), lastY = scrollY, dir = 1, vel = 0, touching = false, snapping = false, restAt = 0, settled = -1;
+const mark = () => { lastMove = performance.now(); snapping = false; settled = -1; nudge.classList.remove('on'); };
+addEventListener('wheel', mark, { passive: true });
+addEventListener('touchstart', () => { touching = true; mark(); }, { passive: true });
+addEventListener('touchend', () => { touching = false; lastMove = performance.now(); }, { passive: true });
+addEventListener('keydown', mark);
+function pace(now) {
+  const y = scrollY, dy = y - lastY; lastY = y;
+  vel = vel * .8 + dy * .2;
+  if (Math.abs(dy) > .5) { if (!snapping) { lastMove = now; settled = -1; nudge.classList.remove('on'); } dir = Math.sign(dy) || dir; }
+  if (calm || touching || snapping || !beats.length) return;
+  if (now - lastMove < 240 || Math.abs(vel) > .6) return;
+  if (settled >= 0) {
+    // resting on a stop point: after a moment, show a quiet cue that there is more
+    if (now - restAt > 2200 && settled < beats.length - 1) nudge.classList.add('on');
+    return;
+  }
+  // past the last stop (the back cover) you read freely
+  if (y > beats[beats.length - 1] + 4) { settled = -2; return; }
+  // every gesture moves you one stop in the direction you scrolled; a tiny nudge falls back
+  let ahead = -1, behind = -1;
+  if (dir > 0) {
+    ahead = beats.findIndex(b => b > y + 2);
+    for (let i = 0; i < beats.length; i++) if (beats[i] <= y + 2) behind = i;
+  } else {
+    for (let i = 0; i < beats.length; i++) if (beats[i] < y - 2) ahead = i;
+    behind = beats.findIndex(b => b >= y - 2);
+  }
+  const back = behind >= 0 ? Math.abs(y - beats[behind]) : 1e9;
+  const best = back < 48 || ahead < 0 ? behind : ahead;
+  if (best < 0) return;
+  const target = beats[best], dist = Math.abs(target - y);
+  settled = best; restAt = now;
+  if (dist < 3) return;
+  snapping = true;
+  const dur = Math.min(1.4, Math.max(.6, .45 + dist / 1400));
+  const done = () => { snapping = false; restAt = performance.now(); lastY = scrollY; };
+  if (lenis) lenis.scrollTo(target, { duration: dur, easing: t => 1 - Math.pow(1 - t, 3), onComplete: done });
+  else { scrollTo({ top: target, behavior: 'smooth' }); setTimeout(done, dur * 1000 + 120); }
+}
+function layout() { fitAll(); buildBeats(); }
+addEventListener('resize', () => { clearTimeout(layout.t); layout.t = setTimeout(layout, 150); });
+addEventListener('load', layout);
+document.fonts && document.fonts.ready.then(layout);
+layout();
+
+function raf(t) { lenis && lenis.raf(t); tick(); pace(performance.now()); requestAnimationFrame(raf); }
 requestAnimationFrame(raf);
 
 const clock = $('#clock');

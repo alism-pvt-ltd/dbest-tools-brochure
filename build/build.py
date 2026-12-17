@@ -80,17 +80,17 @@ def zoom(n, page, key, role):
     sc = "".join(f'<li style="--i:{i}">{e(s)}</li>' for i, s in enumerate(p["scope"]))
     brand = p["name"].split(",")[0]
     return f"""
-<section class="ch pz" data-n="03" data-t="The work · {n:02d} / {len(FEATURED)}" style="--len:200vh" aria-label="{e(p['name'])}">
+<section class="ch pz" data-n="03" data-t="The work · {n:02d} / {len(FEATURED)}" style="--len:170vh" data-beats=".6" aria-label="{e(p['name'])}">
   <div class="stick">
     <figure class="pz-ph"><img src="img/{p['slug']}-full.webp" alt="{e(p['name'])}, {e(p['loc'])}" width="{p['img']['w']}" height="{p['img']['h']}" loading="lazy" decoding="async"></figure>
     <div class="pz-shade"></div>
     <p class="pz-card">{e(p['name'])}<span>{e(p['loc'])}</span></p>
-    <div class="pz-meta">
+    <div class="pz-meta" data-fit="abs">
       <p class="pz-k"><b>{n:02d}</b> / {len(FEATURED)} &nbsp;·&nbsp; {e(p['type'])} &nbsp;·&nbsp; {e(labels[p['region']])}</p>
       <h3 class="pz-n">{e(p['name'])}</h3>
       <p class="pz-l">{e(p['loc'])}</p>
     </div>
-    <div class="pz-side">
+    <div class="pz-side" data-fit="abs">
       <div class="pz-mark"><span class="pz-role">{role}</span>{mark(key, brand, "pz-logo")}</div>
       <p class="pz-h">What DBEST supplied</p>
       <ul class="pz-sc">{sc}</ul>
@@ -153,15 +153,15 @@ page = f"""<!doctype html>
 
 <header class="folio" aria-label="Profile">
   <span class="folio-l">{logo("brand/dbest.svg", "lg-dbest", "DBEST Tools")}</span>
-  <span class="folio-r" aria-hidden="true"><span id="fo-n">00</span><span class="fo-sep">/</span><span id="fo-t">Cover</span></span>
+  <span class="folio-r" aria-hidden="true"><span id="fo-n">00</span><span class="fo-sep">/</span><span id="fo-t">Cover</span><i class="fo-nudge" id="nudge"></i></span>
   <span class="folio-bar" aria-hidden="true"><span id="fo-bar"></span></span>
 </header>
 
 <main id="main">
 
-<section class="ch ch-cover" data-n="00" data-t="Cover" data-scene="cover" style="--len:170vh" aria-labelledby="cv-h">
+<section class="ch ch-cover" data-n="00" data-t="Cover" data-scene="cover" style="--len:150vh" data-beats="0" aria-labelledby="cv-h">
   <div class="stick">
-    <div class="cv">
+    <div class="cv" data-fit>
       <p class="cv-k" data-in="0"><b>DBEST Tools</b> <span class="mute">· Company Profile 2026 · Hospitality Group</span></p>
       <h1 id="cv-h" class="cv-h" data-in="0"><span>Every tool.</span> <span>Every department.</span> <span><em>One roof.</em></span></h1>
       <p class="cv-s" data-in="0">An industrial supply house and master procurer in Dubai. <span class="mute">Hand and power tools, hardware and the specialised products every hotel department runs on, sourced, checked and handed over on site.</span></p>
@@ -170,9 +170,9 @@ page = f"""<!doctype html>
   </div>
 </section>
 
-<section class="ch" data-n="01" data-t="One roof" data-scene="knoll" style="--len:260vh" aria-labelledby="c1-h">
+<section class="ch" data-n="01" data-t="One roof" data-scene="knoll" style="--len:240vh" data-beats=".48,.84" aria-labelledby="c1-h">
   <div class="stick">
-    <div class="pane pane-r">
+    <div class="pane pane-r" data-fit="self">
       <p class="cn" data-in="0"><span>01</span>One roof</p>
       <h2 id="c1-h" class="scrub" data-scrub="0,.5">A hotel sends us one list. Behind it are 18 departments and hundreds of specialised products. We source all of it, check every item and hand it over as one order.</h2>
       <dl class="stats">
@@ -186,9 +186,9 @@ page = f"""<!doctype html>
   </div>
 </section>
 
-<section class="ch ch-dept" data-n="02" data-t="Every department" data-scene="dept" style="--len:{18*45+60}vh" aria-labelledby="c2-h">
+<section class="ch ch-dept" data-n="02" data-t="Every department" data-scene="dept" style="--len:{18*40+40}vh" data-beats="dept" aria-labelledby="c2-h">
   <div class="stick">
-    <div class="pane pane-l">
+    <div class="pane pane-l" data-fit="self">
       <p class="cn" data-in="0"><span>02</span>Every department</p>
       <h2 id="c2-h" class="d-head" data-in="0">Eighteen departments. <span class="mute">One procurer.</span></h2>
       <div class="dept" aria-live="polite">
@@ -201,9 +201,9 @@ page = f"""<!doctype html>
   </div>
 </section>
 
-<section class="ch ch-work" data-n="03" data-t="The work" data-scene="none" style="--len:200vh" aria-labelledby="c3-h">
+<section class="ch ch-work" data-n="03" data-t="The work" data-scene="none" style="--len:150vh" data-beats=".5" aria-labelledby="c3-h">
   <div class="stick">
-    <div class="work">
+    <div class="work" data-fit>
       <p class="cn" data-in="0"><span>03</span>The work</p>
       <h2 id="c3-h" class="work-h" data-in="0"><b class="ct" data-to="{total}">0</b> hotels, resorts <br>and destinations.</h2>
       <p class="work-s" data-in=".25">From a velodrome in Abu Dhabi to a private island in the Seychelles. <span class="mute">Fourteen of them, up close.</span></p>
@@ -213,7 +213,7 @@ page = f"""<!doctype html>
 </section>
 {"".join(zoom(i + 1, *f) for i, f in enumerate(FEATURED))}
 
-<section class="ch ch-wall" data-n="03" data-t="The full list" data-scene="none" style="--len:260vh" aria-labelledby="c4-h">
+<section class="ch ch-wall" data-n="03" data-t="The full list" data-scene="none" style="--len:220vh" data-beats=".72" aria-labelledby="c4-h">
   <div class="stick">
     <div class="wall-h">
       <h2 id="c4-h" data-in=".35">And the full list. <span class="mute">{len(projects)} projects across the region.</span></h2>
@@ -222,19 +222,21 @@ page = f"""<!doctype html>
   </div>
 </section>
 
-<section class="ch ch-brands" data-n="04" data-t="The brands" data-scene="none" style="--len:220vh" aria-labelledby="c5-h">
+<section class="ch ch-brands" data-n="04" data-t="The brands" data-scene="none" style="--len:150vh" data-beats=".35" aria-labelledby="c5-h">
   <div class="stick">
+    <div class="br-wrap" data-fit>
     <div class="br-head">
       <p class="cn" data-in="0"><span>04</span>The brands</p>
       <h2 id="c5-h" data-in="0">The brands your engineers already trust. <span class="mute">All through one order.</span></h2>
     </div>
     <div class="brands">{brands()}</div>
+    </div>
   </div>
 </section>
 
-<section class="ch ch-parent" data-n="05" data-t="Our parent company" data-scene="none" style="--len:200vh" aria-labelledby="c6-h">
+<section class="ch ch-parent" data-n="05" data-t="Our parent company" data-scene="none" style="--len:150vh" data-beats=".5" aria-labelledby="c6-h">
   <div class="stick">
-    <div class="parent">
+    <div class="parent" data-fit>
       <p class="cn" data-in="0"><span>05</span>Our parent company</p>
       {logo("brand/loto.svg", "pa-logo", "LOTO Safety Company")}
       <h2 id="c6-h" data-in=".05">Backed by LOTO Safety Company. <span class="mute">The lockout/tagout specialist behind DBEST.</span></h2>
@@ -245,14 +247,14 @@ page = f"""<!doctype html>
   </div>
 </section>
 
-<section class="ch ch-del" data-n="06" data-t="How we deliver" data-scene="none" style="--len:660vh" aria-labelledby="c7-h">
+<section class="ch ch-del" data-n="06" data-t="How we deliver" data-scene="none" style="--len:600vh" data-beats="del" aria-labelledby="c7-h">
   <div class="stick">
     <div class="dv" aria-hidden="true">
       <p class="dv-k"><b id="dv-n">01</b><span id="dv-l">{DV_LABELS[0]}</span></p>
       <div class="dv-s">{scenes_html()}</div>
       <ol class="dv-dots">{"".join(f'<li style="--i:{i}"></li>' for i in range(6))}</ol>
     </div>
-    <div class="pane pane-r dv-pane">
+    <div class="pane pane-r dv-pane" data-fit="self">
       <p class="cn" data-in="0"><span>06</span>How we deliver</p>
       <h2 id="c7-h" data-in="0">Sourced. Checked. <em>Handed over.</em></h2>
       <p class="lead" data-in="0">Every hotel's list is different. Our role ends at your signature, not at dispatch.</p>
@@ -261,7 +263,7 @@ page = f"""<!doctype html>
   </div>
 </section>
 
-<section class="ch ch-sign" data-n="07" data-t="One roof" data-scene="none" style="--len:230vh" aria-label="DBEST Tools">
+<section class="ch ch-sign" data-n="07" data-t="One roof" data-scene="none" style="--len:200vh" data-beats=".78" aria-label="DBEST Tools">
   <div class="stick">
     <canvas class="frag" id="frag" aria-hidden="true"></canvas>
     <img class="sign-logo" src="brand/dbest.svg" alt="DBEST Tools" width="2088" height="632">
@@ -269,7 +271,7 @@ page = f"""<!doctype html>
   </div>
 </section>
 
-<section class="ch ch-back" data-n="08" data-t="Back cover" data-scene="none" aria-labelledby="c8-h">
+<section class="ch ch-back" data-n="08" data-t="Back cover" data-scene="none" data-beats="0" aria-labelledby="c8-h">
   <div class="back">
     <p class="cn"><span>08</span>Back cover</p>
     <h2 id="c8-h">Send us your department list. <span class="mute">We'll take it from there, item by item.</span></h2>
