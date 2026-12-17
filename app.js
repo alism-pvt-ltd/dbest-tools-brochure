@@ -264,7 +264,9 @@ function fitAll() {
 const nudge = $('#nudge');
 let beats = [];
 let deptBeat = -1;
+const heroBeats = new Set();   // the one-time showpieces: how we deliver, and the logo assembling
 function buildBeats() {
+  heroBeats.clear();
   beats = [];
   for (const sec of secs) {
     const b = sec.dataset.beats; if (b == null) continue;
@@ -272,7 +274,7 @@ function buildBeats() {
     let ps;
     if (b === 'del') ps = Array.from({ length: 6 }, (_, i) => .03 + (i + .86) / 6 * .92);
     else ps = b.split(',').map(Number);
-    for (const p of ps) beats.push(Math.round(top + p * span));
+    for (const p of ps) { const y = Math.round(top + p * span); beats.push(y); if (sec.matches('.ch-del,.ch-sign')) heroBeats.add(y); }
     if (sec.classList.contains('ch-dept')) deptBeat = Math.round(top + ps[0] * span);
   }
   beats.sort((a, b) => a - b);
@@ -292,7 +294,8 @@ function glide(to) {
   if (calm) { scrollTo(0, y1); restAt = performance.now(); return; }
   // pace: long enough to read the motion, never a wait
   const up = y1 < y0;
-  const dur = up ? Math.min(750, Math.max(420, 380 + dist / innerHeight * 160)) : Math.min(1600, Math.max(900, 780 + dist / innerHeight * 320));
+  const hero = !up && heroBeats.has(y1);
+  const dur = hero ? Math.min(3400, Math.max(2400, 2000 + dist / innerHeight * 500)) : up ? Math.min(750, Math.max(420, 380 + dist / innerHeight * 160)) : Math.min(1600, Math.max(900, 780 + dist / innerHeight * 320));
   const t0 = performance.now(); gliding = true;
   const step = now => {
     const t = Math.min(1, (now - t0) / dur);
@@ -368,9 +371,10 @@ function pace(now) {
   const dt = Math.min(100, now - lastPace); lastPace = now;
   if (queued && !busy()) { const q = queued; queued = 0; go(q); }   // a scroll made during the hold after a stop
   const live = cur >= 0 && cur < beats.length - 1 && !gliding && !queued && !free(1) && !document.hidden && now - restAt > HOLD;
+  const lim = heroBeats.has(beats[cur]) ? 5500 : STORY;
   if (live && !held) story += dt;
   if (edge) {
-    edge.style.setProperty('--t', live ? Math.min(1, story / STORY).toFixed(4) : 0);
+    edge.style.setProperty('--t', live ? Math.min(1, story / lim).toFixed(4) : 0);
     edge.classList.toggle('held', held && live); edge.classList.toggle('gone', !live);
   }
   const atD = live && beats[cur] === deptBeat;
@@ -378,7 +382,7 @@ function pace(now) {
     const f = Math.min(1, story / DSTEP); if (dBar[dCur]) dBar[dCur].style.setProperty('--f', f.toFixed(3));
     if (edge) edge.style.setProperty('--t', ((dCur + f) / 18).toFixed(4));
     if (story >= DSTEP) { story = 0; if (dCur < 17) setDept(dCur + 1); else go(1); }
-  } else if (live && story >= STORY) { story = 0; go(1); }
+  } else if (live && story >= lim) { story = 0; go(1); }
   if (scrollY !== lastSY) { lastSY = scrollY; if (!gliding) { movedAt = now; cur = -1; nudge.classList.remove('on'); } }
   if (gliding || !beats.length) return;
   if (cur < 0 && now - movedAt > 260 && !free(1)) glide(nearest(scrollY));
